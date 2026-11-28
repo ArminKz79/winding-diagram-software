@@ -82,7 +82,6 @@ label.mtog input{position:absolute;opacity:0;width:0;height:0}
 label.mtog:has(input:checked){border-color:var(--ac)}
 label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
 #custf{padding:12px 14px;border:1px dashed var(--ac);border-radius:14px}
-.mhelp{color:var(--mut);font-size:14px;line-height:1.8;margin-bottom:10px}
 </style></head><body>
 <main class="wrap">
 <div class="hdr"><h1>طراحی و ترسیم دیاگرام الکتروموتور</h1><button id="theme" class="theme" type="button" aria-label="تغییر تم"></button></div>
@@ -96,7 +95,6 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
   <div class="f full" id="gbox"><label>تعداد گروه‌بندی کلاف‌ها</label><div id="ggopts"></div></div>
   <div class="f full" id="custrow"><label for="cust">حالت دستی</label><label class="chk mtog" for="cust"><input type="checkbox" id="cust"><span class="sw" aria-hidden="true"></span><span class="mtx">وارد کردن گام کلاف ها بصورت دستی</span></label></div>
   <div class="f full" id="custf" style="display:none">
-    <div class="mhelp">گام هر کلاف یعنی شمارهٔ شیار پایانی آن؛ مثلاً ۷ یعنی کلاف از شیار ۱ تا ۷. با دکمهٔ + می‌توانید برای هر گروه چند کلاف هم‌مرکز اضافه کنید. در این حالت گزینه‌های «نسبت کلاف‌ها» و «گروه‌بندی» استفاده نمی‌شوند.</div>
    <div class="sub" id="subm"><label id="lblm">سیم‌پیچ اصلی (گام هر کلاف)</label><span id="mrows"></span><button type="button" class="sec sm" id="madd">+</button></div>
    <div class="sub" id="suba"><label>سیم‌پیچ کمکی (گام هر کلاف)</label><span id="arows"></span><button type="button" class="sec sm" id="aadd">+</button></div>
   </div>
