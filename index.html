@@ -177,7 +177,8 @@ function calc(){
  const cp=ph==3?(()=>{const tx=[0,1,2].map(gtx);return tx[0]==tx[1]&&tx[1]==tx[2]?tx[0]:['U','V','W'].map((n,i)=>n+' '+tx[i]).join('، ')})():'اصلی '+gtx(0)+'، کمکی '+gtx(1);
  return{P,S,ph,two,alt:!two,spp,q,m,pitch,coils,cp};
 }
-function draw(L){
+function draw(L){const x=scrollX,y=scrollY;try{draw0(L)}finally{scrollTo({left:x,top:y,behavior:'instant'})}}
+function draw0(L){
  st=calc();$('vis').style.display='none';cOn=!!L;$('cc').classList.toggle('on',cOn);$('conn').style.display='none';
  if(st.err){$('info').innerHTML=`<span class="err">${st.err}</span>`;$('map').innerHTML='';$('zb').style.display='none';return}
  const{P,S,ph,two,spp,q,m,pitch,coils}=st,sw=38,M=(()=>{let n=0;coils.forEach(c=>{if(c.b<c.a){const sp=(c.b-c.a+S)%S;n=Math.max(n,sw*(sp/2-c.b-.5),sw*(c.a+sp/2+.5-S))}});return Math.max(24,Math.ceil(n)+10)})(),W=S*sw+2*M,cy=175,col=ph==3?C3:C1,nm=ph==3?N3:N1;let H=215;
