@@ -23,15 +23,14 @@ select{min-height:45px;appearance:none;-webkit-appearance:none;padding-inline-st
 #slotsx{margin-top:8px}
 label.chk{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--fg);cursor:pointer}
 input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--ac);margin:0}
-#gopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-#ggopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-#gopts label{display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:45px;font-size:16px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);cursor:pointer}
-#ggopts label{display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:45px;font-size:16px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);cursor:pointer}
-#gopts label:has(input:checked){border-color:var(--ac)}
-#gopts.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
-#gopts.r3 label{min-width:0;padding:8px 8px;gap:6px;white-space:nowrap}
-@media (max-width:380px){#gopts.r3{gap:6px}#gopts.r3 label{padding:8px 6px;gap:5px}#gopts.r3 input{width:16px;height:16px;flex:none}}
-#ggopts label:has(input:checked){border-color:var(--ac)}
+#gopts,#ggopts{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:1px solid var(--bd);border-radius:14px;background:var(--fld)}
+#gopts label,#ggopts label{flex:1 1 140px;display:flex;align-items:center;gap:8px;padding:6px 12px;min-height:37px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--card);cursor:pointer;transition:background .12s,border-color .12s,box-shadow .12s}
+#gopts input,#ggopts input{accent-color:var(--ac)}
+#gopts label:hover,#ggopts label:hover{border-color:var(--ac)}
+#gopts label:has(input:checked),#ggopts label:has(input:checked){background:color-mix(in srgb,var(--ac) 12%,var(--card));border-color:var(--ac);box-shadow:0 0 0 1px var(--ac);font-weight:700}
+#gopts.r3{flex-wrap:nowrap}
+#gopts.r3 label{flex:1 1 0;min-width:0;padding:6px 8px;gap:6px;white-space:nowrap}
+@media (max-width:380px){#gopts.r3 label{padding:6px 5px;gap:5px}#gopts.r3 input{width:16px;height:16px;flex:none}}
 .sub{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--fld);margin-bottom:8px}
 .sub>label{display:block;font-size:17px;font-weight:700;color:var(--fg);margin-bottom:8px}
 .cr{display:inline-flex;gap:4px;align-items:center;margin:2px 0 2px 8px}.cr input{width:70px;padding:8px 10px}
@@ -58,6 +57,8 @@ button.sm{padding:5px 12px;border-radius:10px}
 #info:empty,#map:empty{display:none}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px}
 @media (max-width:380px){.grid{grid-template-columns:1fr}}
+@media (min-width:760px){.grid{column-gap:32px}#optbox,#gbox{grid-column:auto}#optbox.solo{grid-column:1/-1}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}#optbox,#gbox,#cmbox,#custrow{grid-column:span 2}#optbox.solo{grid-column:1/-1}#custf{order:1}}
 .theme{position:absolute;top:50%;left:0;transform:translateY(-50%);width:36px;height:36px;padding:0;border-radius:50%;background:var(--st);color:var(--fg);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex:none}
 .theme svg{width:20px;height:20px}
 .cset>summary{list-style:none;cursor:pointer;color:var(--ac);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;padding:2px 0;user-select:none;-webkit-user-select:none}
@@ -69,6 +70,19 @@ button.sm{padding:5px 12px;border-radius:10px}
 .cbody>div:last-child{text-align:center}
 .cit{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);font-size:16px}
 .cit input[type=color]{width:42px;height:32px;padding:0;border:1px solid var(--bd);border-radius:8px;background:transparent;cursor:pointer}
+.f.off{opacity:.45;pointer-events:none}
+label.mtog{display:flex;align-items:center;gap:12px;width:100%;min-height:45px;margin:0;padding:6px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);cursor:pointer;font-size:16px;font-weight:400;position:relative;transition:border-color .12s}
+label.mtog input{position:absolute;opacity:0;width:0;height:0}
+.mtog .sw{flex:none;width:40px;height:22px;border-radius:11px;background:var(--bd);position:relative;transition:background .15s}
+.mtog .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.mtog input:checked+.sw{background:var(--ac)}
+.mtog input:checked+.sw::after{inset-inline-start:21px}
+.mtog .mtx{font-size:15px;color:var(--mut)}
+.mtog:has(input:checked) .mtx{color:var(--fg)}
+label.mtog:has(input:checked){border-color:var(--ac)}
+label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+#custf{padding:12px 14px;border:1px dashed var(--ac);border-radius:14px}
+.mhelp{color:var(--mut);font-size:14px;line-height:1.8;margin-bottom:10px}
 </style></head><body>
 <main class="wrap">
 <div class="hdr"><h1>طراحی و ترسیم دیاگرام الکتروموتور</h1><button id="theme" class="theme" type="button" aria-label="تغییر تم"></button></div>
@@ -80,12 +94,13 @@ button.sm{padding:5px 12px;border-radius:10px}
   <div class="f"><label for="slots">تعداد شیار</label><select id="slots"></select><input type="number" id="slotsx" min="1" step="1" placeholder="تعداد شیار" style="display:none"></div>
   <div class="f full" id="optbox"><label id="gtitle"></label><div id="gopts"></div></div>
   <div class="f full" id="gbox"><label>تعداد گروه‌بندی کلاف‌ها</label><div id="ggopts"></div></div>
-  <div class="f full" id="custrow"><label class="chk"><input type="checkbox" id="cust"> حالت دستی</label></div>
+  <div class="f full" id="custrow"><label for="cust">حالت دستی</label><label class="chk mtog" for="cust"><input type="checkbox" id="cust"><span class="sw" aria-hidden="true"></span><span class="mtx">وارد کردن گام کلاف بصورت دستی</span></label></div>
   <div class="f full" id="custf" style="display:none">
+    <div class="mhelp">گام هر کلاف یعنی شمارهٔ شیار پایانی آن؛ مثلاً ۷ یعنی کلاف از شیار ۱ تا ۷. با دکمهٔ + می‌توانید برای هر گروه چند کلاف هم‌مرکز اضافه کنید. در این حالت گزینه‌های «نسبت کلاف‌ها» و «گروه‌بندی» استفاده نمی‌شوند.</div>
    <div class="sub" id="subm"><label id="lblm">سیم‌پیچ اصلی (گام هر کلاف)</label><span id="mrows"></span><button type="button" class="sec sm" id="madd">+</button></div>
    <div class="sub" id="suba"><label>سیم‌پیچ کمکی (گام هر کلاف)</label><span id="arows"></span><button type="button" class="sec sm" id="aadd">+</button></div>
   </div>
-  <div class="f full"><label for="cmode">سربندی گروه‌ها</label><select id="cmode"><option value="1">سری</option></select></div>
+  <div class="f full" id="cmbox"><label for="cmode">سربندی گروه‌ها</label><select id="cmode"><option value="1">سری</option></select></div>
  </div>
  <div class="btns"><button id="draw">رسم نقشه</button><button id="cc" class="out">اتصال کلاف‌ها</button><button id="clr" class="sec">پاک کردن</button><button id="pdf" class="sec">خروجی PDF</button></div>
 </section>
@@ -131,6 +146,7 @@ function nTwo(spp,dv){const cap=Math.max(1,Math.floor(spp/2)),sw=c=>dv=='d12'?[c
 function calc(){
  const P=6000/+$('rpm').value,S=curS,ph=+rv('ph'),two=rv('ly')=='2',wt=$('wt').value,sty=wt[1];
  if(!Number.isInteger(S)||S<4)return{err:'تعداد شیار نامعتبر است.'};
+ if(!$('cust').checked){const miss=[];if(!gv())miss.push($('gtitle').textContent);if($('gbox').style.display!='none'&&!gg())miss.push('تعداد گروه‌بندی کلاف‌ها');if(miss.length)return{err:'لطفاً «'+miss.join('» و «')+'» را انتخاب کنید.'}}
  const spp=S/P;if(S%P||(ph==3&&spp%3)||(ph==1&&spp<2))return fracCalc(S,P,ph);
  if($('cust').checked){
   const rowsOf=id=>[...document.querySelectorAll('#'+id+' input')].map(e=>+e.value),mS=rowsOf('mrows'),aS=ph==3?mS:rowsOf('arows'),cs=[],use={},N3=Math.floor(spp*2/3);
@@ -242,13 +258,13 @@ function fillSlots(pick){const s=$('slots'),x=$('slotsx');
  s.innerHTML=L.map(n=>`<option value="${n}" ${n==curS?'selected':''}>${n} شیار</option>`).join('')+`<option value="x" ${inL?'':'selected'}>عدد دلخواه…</option>`;
  x.style.display=inL?'none':'';x.value=inL?'':curS}
 const gv=()=>{const e=document.querySelector('[name=gp]:checked');return e?e.value:''};
-const gg=()=>{const e=document.querySelector('[name=gg]:checked');return e?e.value:'t'};
+const gg=()=>{const e=document.querySelector('[name=gg]:checked');return e?e.value:''};
 function ggo(){const show=rv('ph')=='1'&&rv('ly')=='1',prev=gg(),L=[['t','گروه‌بندی تکی'],['j','گروه‌بندی جفتی']];
- $('gbox').style.display=show?'':'none';
+ $('gbox').style.display=show?'':'none';$('optbox').classList.toggle('solo',!show);
  $('ggopts').innerHTML=L.map(o=>`<label><input type="radio" name="gg" value="${o[0]}" ${o[0]==prev?'checked':''}> ${o[1]}</label>`).join('')}
 function opts(){const one=rv('ph')=='1',two=rv('ly')=='2',prev=gv();
  const L=one?[['d21','بیشتر'],['d11','مساوی'],['d12','کمتر']]:two?[['f','گام کامل'],['p23','2/3 گام کامل'],['p45','4/5 گام کامل'],['p56','5/6 گام کامل'],['p67','6/7 گام کامل']]:[['f','گام کامل'],['r','گام کوتاه']];
- const cur=L.some(o=>o[0]==prev)?prev:L[0][0];
+ const cur=L.some(o=>o[0]==prev)?prev:'';
  $('optbox').style.display='';$('gtitle').textContent=one?'نسبت تعداد کلاف‌های اصلی به کمکی':'گام سیم‌پیچ';
  $('gopts').classList.toggle('r3',one);
  $('gopts').innerHTML=L.map(o=>`<label><input type="radio" name="gp" value="${o[0]}" ${o[0]==cur?'checked':''}> ${o[1]}</label>`).join('')}
@@ -258,7 +274,7 @@ function connOpts(){const sel=$('cmode'),prev=sel.value||'1',s=calc();let g=1,L=
  const O=[];L.forEach(a=>{if(a==1||a==g)O.push([String(a),a==1?'سری (۱ مسیر)':'پارالل ('+a+' مسیر)']);else{O.push([String(a),'ترکیبی سری-موازی ('+a+' مسیر، هر مسیر '+(g/a)+' گروه مجاور)']);O.push([a+':h','نیمه‌پارالل '+a+' پایه (پل‌کشی، هر مسیر '+(g/a)+' گروه هم‌فاصله)'])}});
  const v=O.some(o=>o[0]==prev)?prev:'1';
  sel.innerHTML=O.map(o=>`<option value="${o[0]}" ${o[0]==v?'selected':''}>${o[1]}</option>`).join('')}
-function ui(e){if(e&&e.type=='change'&&e.target&&e.target.id!='cmode')clearAll();fillSlots(!!(e&&e.target&&e.target.id=='slots'));const cr=true,p3=rv('ph')=='3';$('suba').style.display=p3?'none':'';$('lblm').textContent=p3?'گام کلاف‌های هر فاز (برای هر سه فاز یکسان)':'سیم‌پیچ اصلی (گام هر کلاف)';$('custrow').style.display=cr?'':'none';$('custf').style.display=cr&&$('cust').checked?'':'none';opts();ggo();connOpts();cvis()}
+function ui(e){if(e&&e.type=='change'&&e.target&&e.target.id!='cmode')clearAll();fillSlots(!!(e&&e.target&&e.target.id=='slots'));const cr=true,p3=rv('ph')=='3';$('suba').style.display=p3?'none':'';$('lblm').textContent=p3?'گام کلاف‌های هر فاز (برای هر سه فاز یکسان)':'سیم‌پیچ اصلی (گام هر کلاف)';$('custrow').style.display=cr?'':'none';$('custf').style.display=cr&&$('cust').checked?'':'none';['optbox','gbox'].forEach(id=>$(id).classList.toggle('off',$('cust').checked));opts();ggo();connOpts();cvis()}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',ui));
 $('draw').onclick=()=>{hid.clear();draw()};$('vis').addEventListener('change',e=>{if(e.target.type!='checkbox')return;const p=+e.target.dataset.p;if(e.target.checked)hid.delete(p);else hid.add(p);draw(cOn)});$('slotsx').addEventListener('input',()=>{curS=+$('slotsx').value||curS;clearAll()});$('gopts').addEventListener('change',()=>{clearAll();connOpts()});$('ggopts').addEventListener('change',()=>{clearAll();connOpts()});$('custf').addEventListener('input',clearAll);$('custf').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')clearAll()});$('cmode').addEventListener('change',()=>{if(cOn)draw(true)});$('cc').onclick=conn;
 $('clr').onclick=clearAll;
@@ -317,13 +333,11 @@ if(MQ){if(MQ.addEventListener)MQ.addEventListener('change',syncTheme);else if(MQ
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ovr)applyTheme(sysTheme())});
 addEventListener('pageshow',()=>{if(!ovr)applyTheme(sysTheme())});
 applyTheme(sysTheme());
-const DEF1=C1.slice(),DEF3=C3.slice(),CK='diag-colors',HX=/^#[0-9a-f]{6}$/i;
-function saveCols(){try{localStorage.setItem(CK,JSON.stringify({c1:C1,c3:C3}))}catch(_){}}
+const DEF1=C1.slice(),DEF3=C3.slice();
 function buildCols(){[['cg1',C1,N1],['cg3',C3,N3]].forEach(([id,a,n])=>{$(id).innerHTML=n.map((t,i)=>`<label class="cit">${t}<input type="color" data-g="${id}" data-i="${i}" value="${a[i]}"></label>`).join('')})}
 function cvis(){const p3=rv('ph')=='3';$('cg1').style.display=p3?'none':'';$('cg3').style.display=p3?'':'none'}
-$('cset').addEventListener('input',e=>{const t=e.target;if(t.type!='color')return;(t.dataset.g=='cg1'?C1:C3)[+t.dataset.i]=t.value;saveCols();if(st&&!st.err)draw(cOn)});
-$('cdef').onclick=()=>{DEF1.forEach((c,i)=>C1[i]=c);DEF3.forEach((c,i)=>C3[i]=c);saveCols();buildCols();if(st&&!st.err)draw(cOn)};
-try{const o=JSON.parse(localStorage.getItem(CK)||'null');if(o){(o.c1||[]).forEach((c,i)=>{if(i<C1.length&&HX.test(c))C1[i]=c});(o.c3||[]).forEach((c,i)=>{if(i<C3.length&&HX.test(c))C3[i]=c})}}catch(_){}
+$('cset').addEventListener('input',e=>{const t=e.target;if(t.type!='color')return;(t.dataset.g=='cg1'?C1:C3)[+t.dataset.i]=t.value;if(st&&!st.err)draw(cOn)});
+$('cdef').onclick=()=>{DEF1.forEach((c,i)=>C1[i]=c);DEF3.forEach((c,i)=>C3[i]=c);buildCols();if(st&&!st.err)draw(cOn)};
 buildCols();
 const ZMIN=.05,ZMAX=4;
 function curZ(){return zfit?Math.min(1,Math.max(ZMIN,($('map').clientWidth-8)/st.w)):zv}
