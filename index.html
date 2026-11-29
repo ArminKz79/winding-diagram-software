@@ -288,41 +288,61 @@ document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change'
 $('draw').onclick=()=>{hid.clear();draw()};$('vis').addEventListener('change',e=>{if(e.target.type!='checkbox')return;const p=+e.target.dataset.p;if(e.target.checked)hid.delete(p);else hid.add(p);drawKeep(cOn)});$('slotsx').addEventListener('input',()=>{curS=+$('slotsx').value||curS;clearAll()});$('gopts').addEventListener('change',()=>{clearAll();connOpts()});$('ggopts').addEventListener('change',()=>{clearAll();connOpts()});$('custf').addEventListener('input',clearAll);$('custf').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')clearAll()});$('cmode').addEventListener('change',()=>{if(cOn)draw(true)});$('cc').onclick=conn;
 $('clr').onclick=clearAll;
 function wrap(c,t,m){const L=[];let cur='';for(const w of t.split(' ')){const x=cur?cur+' '+w:w;if(c.measureText(x).width>m&&cur){L.push(cur);cur=w}else cur=x}if(cur)L.push(cur);return L}
-function mkpdf(jpg,w,h,pw,ph){const en=new TextEncoder(),parts=[],off=[];let len=0;const add=x=>{const b=typeof x=='string'?en.encode(x):x;parts.push(b);len+=b.length};
+function mkpdf(im,w,h,pw,ph){const en=new TextEncoder(),parts=[],off=[];let len=0;const add=x=>{const b=typeof x=='string'?en.encode(x):x;parts.push(b);len+=b.length};
  const obj=(n,body,s)=>{off[n]=len;add(n+' 0 obj\n'+body+'\n');if(s){add('stream\n');add(s);add('\nendstream\n')}add('endobj\n')};
  const ct='q '+pw+' 0 0 '+ph+' 0 0 cm /Im0 Do Q';
  add('%PDF-1.4\n');
  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
- obj(4,'<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>',jpg);
+ obj(4,'<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /'+im.filter+' /Length '+im.data.length+' >>',im.data);
  obj(5,'<< /Length '+ct.length+' >>',ct);
  const xo=len;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(off[n]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
  return new Blob(parts,{type:'application/pdf'})}
+async function encodeCanvas(cv){
+ if(typeof CompressionStream!='undefined'){try{
+  const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,n=cv.width*cv.height,rgb=new Uint8Array(n*3);
+  for(let i=0,j=0,q=0;i<n;i++,q+=4){rgb[j++]=d[q];rgb[j++]=d[q+1];rgb[j++]=d[q+2]}
+  const cs=new CompressionStream('deflate'),wr=cs.writable.getWriter();wr.write(rgb);wr.close();
+  return{data:new Uint8Array(await new Response(cs.readable).arrayBuffer()),filter:'FlateDecode'}
+ }catch(_){}}
+ const b=atob(cv.toDataURL('image/jpeg',.98).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+ return{data:u,filter:'DCTDecode'}}
 function saveBlob(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000)}
 async function pdf(){
  if(!st||st.err||!$('map').innerHTML){$('info').innerHTML='<span class="err">نقشه‌ای رسم نشده است.</span>';return}
  const was=cOn;draw(true);if(st.err){draw(was);return}
  let dl=null;try{dl=window.claude?await claude.use('downloads'):null}catch(_){}
  try{
-  try{await Promise.all([document.fonts.load('18px Vazirmatn'),document.fonts.load('bold 26px Vazirmatn')])}catch(_){}
-  const{P,S,spp,coils,pitch}=st,k=Math.min(2,12000/Math.max(st.w,900));
-  const svg=$('map').innerHTML.replace(/^(<svg[^>]*?)\sstyle=\"[^\"]*\"/,'$1').replace(/var\(--st\)/g,'#eef0f3').replace(/var\(--bd\)/g,'#999').replace(/var\(--fg\)/g,'#000');
-  const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
-  const W=st.w,CW=Math.max(W,900),cv=document.createElement('canvas'),c=cv.getContext('2d');
-  const info=st.ip;
-  const tx=$('conn').innerText.split('\n').map(s=>s.trim()).filter(Boolean);
-  c.font='18px Vazirmatn, Tahoma, sans-serif';
-  const Li=wrap(c,info,CW-40),Lc=[].concat(...tx.map(t=>wrap(c,t,CW-40)));
-  const yd=60+Li.length*26+10,CH=yd+st.h+20+Lc.length*24+20;
-  cv.width=CW*k;cv.height=CH*k;const g=cv.getContext('2d');
-  g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,CW,CH);g.fillStyle='#000';g.direction='rtl';g.textAlign='right';
-  g.font='bold 26px Vazirmatn, Tahoma, sans-serif';g.fillText('طراحی و ترسیم دیاگرام الکتروموتور',CW-20,40);
-  g.font='18px Vazirmatn, Tahoma, sans-serif';Li.forEach((t,i)=>g.fillText(t,CW-20,80+i*26));
-  g.drawImage(img,(CW-W)/2,yd,W,st.h);
-  Lc.forEach((t,i)=>g.fillText(t,CW-20,yd+st.h+40+i*24));
-  const b=atob(cv.toDataURL('image/jpeg',0.92).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-  const blob=mkpdf(u,cv.width,cv.height,+(CW*.75).toFixed(2),+(CH*.75).toFixed(2));
+  try{await Promise.all([document.fonts.load('12px Vazirmatn'),document.fonts.load('bold 26px Vazirmatn')])}catch(_){}
+  const{P,S}=st,W=st.w,H=st.h,M=34,FN='Vazirmatn, Tahoma, sans-serif';
+  const svg0=$('map').innerHTML.replace(/^(<svg[^>]*?)\sstyle="[^"]*"/,'$1').replace(/var\(--st\)/g,'#eef0f3').replace(/var\(--bd\)/g,'#999').replace(/var\(--fg\)/g,'#000');
+  let bb={x:0,y:0,width:W,height:H};
+  try{const r=$('map').querySelector('svg').getBBox();if(r.width>0&&r.height>0)bb={x:r.x-4,y:r.y-4,width:r.width+8,height:r.height+8}}catch(_){}
+  const mc=document.createElement('canvas').getContext('2d');mc.font='12px '+FN;
+  const info=st.ip,tx=$('conn').innerText.split('\n').map(s=>s.trim()).filter(Boolean);
+  const T=M+26,I0=T+48;
+  const lay=(PW,PH)=>{const cw=PW-2*M,Li=wrap(mc,info,cw),Lc=[].concat(...tx.map(t=>wrap(mc,t,cw)));
+   const bl=[];if(st.cm)bl.push({t:'سربندی: '+st.cm,f:'bold 14px '+FN,h:24});Lc.forEach(t=>bl.push({t,f:'12px '+FN,h:19}));
+   let y=PH-58;for(let i=bl.length-1;i>=0;i--){bl[i].y=y;y-=bl[i].h}
+   const top=I0+Math.max(0,Li.length-1)*20+22,bot=bl.length?bl[0].y-26:PH-M;
+   const s=Math.max(.05,Math.min(cw/bb.width,(bot-top)/bb.height,1.5));
+   return{PW,PH,Li,bl,s,x:PW/2-(bb.x+bb.width/2)*s,y:(top+bot)/2-(bb.y+bb.height/2)*s}};
+  const la=lay(841.89,595.28),lb=lay(595.28,841.89),Lo=lb.s>la.s*1.15?lb:la;
+  const{PW,PH,Li,bl,s}=Lo,dw=W*s,dh=H*s;
+  let enc=null,cw=0,ch=0;
+  for(const dpi of[300,200,150]){try{
+   const k=dpi/72;cw=Math.round(PW*k);ch=Math.round(PH*k);
+   const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg0.replace(/^<svg width="[^"]*" height="[^"]*"/,'<svg width="'+Math.round(dw*k)+'" height="'+Math.round(dh*k)+'"'))});
+   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');
+   g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.fillStyle='#000';g.direction='rtl';
+   g.textAlign='center';g.font='bold 26px '+FN;g.fillText('دیاگرام الکتروموتور',PW/2,T);
+   g.textAlign='right';g.font='12px '+FN;Li.forEach((t,i)=>g.fillText(t,PW-M,I0+i*20));
+   g.drawImage(img,Lo.x,Lo.y,dw,dh);
+   g.textAlign='center';bl.forEach(o=>{g.font=o.f;g.fillText(o.t,PW/2,o.y)});
+   enc=await encodeCanvas(cv);break}catch(_){enc=null}}
+  if(!enc)throw new Error('encode');
+  const blob=mkpdf(enc,cw,ch,+PW.toFixed(2),+PH.toFixed(2));
   const fn=`winding-${P}pole-${S}slot.pdf`;if(dl)await dl.save({filename:fn,data:blob});else saveBlob(blob,fn);
  }catch(e){if(!e||e.code!=='declined')alert('ساخت PDF ناموفق بود.')}finally{draw(was)}
 }
