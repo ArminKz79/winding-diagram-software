@@ -9,8 +9,9 @@
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0b1020;--fg:#e9edf6;--mut:#9aa7c0;--card:#141b2e;--bd:#2a3550;--ac:#6ea0ff;--st:#1b2540;--fld:#0d1424}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1020;--fg:#e9edf6;--mut:#9aa7c0;--card:#141b2e;--bd:#2a3550;--ac:#6ea0ff;--st:#1b2540;--fld:#0d1424}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 'Vazirmatn',Tahoma,system-ui,sans-serif;padding:14px}
-.wrap{max-width:1200px;margin:0 auto;position:relative}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 'Vazirmatn',Tahoma,system-ui,sans-serif;padding:14px;box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.wrap{max-width:1200px;width:100%;margin:0 auto;position:relative;flex:1 0 auto}
+.foot{width:100%;max-width:1200px;margin:24px auto 0;padding:10px 16px;text-align:center;font-size:14px;color:var(--mut);background:var(--card);border:1px solid var(--bd);border-radius:14px;box-sizing:border-box}
 .hdr{position:relative;display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 44px;margin:4px 0 16px}
 h1{font-size:20px;font-weight:700;margin:0;text-align:center}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
@@ -119,6 +120,7 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
 </section>
 <div id="conn" class="card" style="margin-top:10px;display:none"></div>
 </main>
+<footer class="foot">طراحی و توسعه با ❤️ توسط آرمین کریم‌زاده</footer>
 <script>
 const $=id=>document.getElementById(id),RPM=[3000,1500,1000,750,600,500,375,300,250,200,120,60];
 $('rpm').innerHTML=RPM.map(r=>`<option value="${r}" ${r==1500?'selected':''}>${r} دور (${6000/r} قطب)</option>`).join('');
