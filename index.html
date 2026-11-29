@@ -84,6 +84,34 @@ button.sm{padding:5px 12px;border-radius:10px}
 .cit{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);font-size:16px}
 .cit input[type=color]{width:42px;height:32px;padding:0;border:1px solid var(--bd);border-radius:8px;background:transparent;cursor:pointer}
 .f.off{opacity:.45;pointer-events:none}
+
+.f{position:relative}
+.nsel{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;margin:0!important;overflow:hidden}
+.ddt{display:flex;align-items:center;width:100%;min-height:45px;margin:0;padding:8px 12px;padding-inline-end:36px;background:var(--fld) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b97b0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 12px center;color:var(--fg);border:1px solid var(--bd);border-radius:12px;font:inherit;font-size:16px;text-align:start;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.ddt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddt:hover,.ddt[aria-expanded="true"]{border-color:var(--ac)}
+.ddt[aria-expanded="true"]{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.ddt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ddp{position:fixed;inset:0;z-index:90}
+.ddp[hidden]{display:none}
+.dd-bk{position:absolute;inset:0;background:rgba(10,14,25,0);transition:background .22s}
+.ddp.sheet.open .dd-bk{background:rgba(10,14,25,.5)}
+.dd-sh{position:absolute;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--bd);box-shadow:0 14px 44px rgba(0,0,0,.3);overflow:hidden;color:var(--fg)}
+.ddp:not(.sheet) .dd-sh{border-radius:14px;max-height:340px;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s}
+.ddp:not(.sheet).open .dd-sh{opacity:1;transform:none}
+.ddp.sheet .dd-sh{left:0;right:0;bottom:0;max-height:78vh;border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.ddp.sheet.open .dd-sh{transform:none}
+.dd-hd{display:none;flex:none;padding:10px 20px 8px;text-align:center}
+.ddp.sheet .dd-hd{display:block}
+.dd-hd::before{content:"";display:block;width:40px;height:4px;margin:0 auto 12px;border-radius:2px;background:var(--bd)}
+.dd-t{font-size:17px;font-weight:700}
+.dd-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 8px 10px;display:flex;flex-direction:column;gap:2px}
+.dd-o{display:flex;align-items:center;gap:12px;flex:none;width:100%;min-height:50px;margin:0;padding:10px 14px;border:0;border-radius:12px;background:transparent;color:var(--fg);font:inherit;font-size:16px;text-align:start;cursor:pointer}
+.dd-o span{flex:1;line-height:1.6}
+.dd-o svg{width:20px;height:20px;flex:none;color:var(--ac);opacity:0}
+.dd-o:hover{background:var(--st)}
+.dd-o.on{background:color-mix(in srgb,var(--ac) 12%,transparent);font-weight:700}
+.dd-o.on svg{opacity:1}
 .swb{width:42px;height:32px;padding:0;border:1px solid var(--bd);border-radius:8px;cursor:pointer}
 .cpk{position:fixed;z-index:80;width:min(340px,calc(100vw - 16px));background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.28);overflow:hidden;direction:ltr;color:var(--fg)}
 .cpk[hidden]{display:none}
@@ -142,6 +170,7 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
 </section>
 <div id="conn" class="card" style="margin-top:10px;display:none"></div>
 </main>
+<div id="ddp" class="ddp" hidden><div class="dd-bk" id="ddbk"></div><div class="dd-sh" role="dialog"><div class="dd-hd"><div class="dd-t" id="ddt"></div></div><div class="dd-list" id="ddl" role="listbox"></div></div></div>
 <div id="cpk" class="cpk" hidden role="dialog" aria-label="انتخاب رنگ">
  <div class="cpk-sv" id="cpsv"><div class="cpk-th" id="cpsvt"></div></div>
  <div class="cpk-row"><span class="cpk-pv" id="cppv"></span><div class="cpk-hue" id="cphue"><div class="cpk-th" id="cphuet"></div></div></div>
@@ -415,6 +444,24 @@ $('cdef').onclick=()=>{DEF1.forEach((c,i)=>C1[i]=c);DEF3.forEach((c,i)=>C3[i]=c)
 const LW0=LW,lwShow=()=>{$('lwv').textContent=(+$('lw').value).toLocaleString('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1})};
 $('lw').addEventListener('input',()=>{LW=+$('lw').value;lwShow();if(st&&!st.err)drawKeep(cOn)});
 $('lwdef').onclick=()=>{LW=LW0;$('lw').value=LW0;lwShow();if(st&&!st.err)drawKeep(cOn)};
+(()=>{const ddp=$('ddp'),sh=ddp.querySelector('.dd-sh'),dl=$('ddl'),dt=$('ddt');let cs=null,cb=null,tm=0;
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const lab=s=>{const o=s.options[s.selectedIndex];return o?o.text:''};
+function close(){if(ddp.hidden)return;clearTimeout(tm);ddp.classList.remove('open');if(cb)cb.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';tm=setTimeout(()=>{ddp.hidden=true},ddp.classList.contains('sheet')?260:160);cs=null;cb=null}
+function open(s,b,title){clearTimeout(tm);cs=s;cb=b;dt.textContent=title;dl.textContent='';
+ [...s.options].forEach((o,i)=>{const r=document.createElement('button'),sp=document.createElement('span');r.type='button';r.className='dd-o'+(i==s.selectedIndex?' on':'');r.setAttribute('role','option');r.setAttribute('aria-selected',i==s.selectedIndex);sp.textContent=o.text;r.appendChild(sp);r.insertAdjacentHTML('beforeend',CK);
+  r.onclick=()=>{const ch=s.selectedIndex!=i;s.selectedIndex=i;close();if(ch)s.dispatchEvent(new Event('change',{bubbles:true}))};dl.appendChild(r)});
+ const sheet=innerWidth<640;ddp.classList.toggle('sheet',sheet);ddp.classList.remove('open');ddp.hidden=false;b.setAttribute('aria-expanded','true');
+ if(sheet){document.documentElement.style.overflow='hidden';sh.style.cssText=''}
+ else{const r=b.getBoundingClientRect(),w=Math.max(r.width,220);sh.style.width=w+'px';sh.style.left=Math.min(innerWidth-w-8,Math.max(8,r.left))+'px';sh.style.right='auto';sh.style.bottom='auto';let tp=r.bottom+6;const h=sh.offsetHeight;if(tp+h>innerHeight-8&&r.top-6-h>8)tp=r.top-6-h;sh.style.top=Math.max(8,tp)+'px'}
+ requestAnimationFrame(()=>{ddp.classList.add('open');const on=dl.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})}
+['phs','wt','rpm','slots','cmode'].forEach(id=>{const s=$(id),b=document.createElement('button'),sp=document.createElement('span');b.type='button';b.className='ddt';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.appendChild(sp);
+ s.classList.add('nsel');s.tabIndex=-1;s.setAttribute('aria-hidden','true');s.insertAdjacentElement('afterend',b);
+ const L=document.querySelector('label[for='+id+']'),sync=()=>{sp.textContent=lab(s)},title=()=>L?L.textContent.replace(/:$/,''):'';
+ sync();new MutationObserver(sync).observe(s,{childList:true,subtree:true});s.addEventListener('change',sync);
+ b.onclick=()=>{if(!ddp.hidden&&cb===b)close();else open(s,b,title())};
+ if(L)L.addEventListener('click',e=>{e.preventDefault();b.click()})});
+$('ddbk').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w0){w0=innerWidth;close()}})})();
 const cpk=$('cpk'),cpsv=$('cpsv'),cphue=$('cphue'),CPI=['cpr','cpg','cpb','cphx'];
 let cpA=null,cpI=0,cpB=null,cH=0,cS=1,cV=1,cpRaf=0;
 const hex2=n=>n.toString(16).padStart(2,'0'),clamp01=v=>Math.min(1,Math.max(0,v));
