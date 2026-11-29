@@ -5,15 +5,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>طراحی و ترسیم دیاگرام الکتروموتور</title>
 <style>
-:root{color-scheme:light;--bg:#f3f5fa;--fg:#161a22;--mut:#5b6577;--card:#fff;--bd:#d5dbe7;--ac:#2563eb;--st:#eaeef6;--fld:#f4f6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--inset:0px;color-scheme:light;--bg:#f3f5fa;--fg:#161a22;--mut:#5b6577;--card:#fff;--bd:#d5dbe7;--ac:#2563eb;--st:#eaeef6;--fld:#f4f6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0b1020;--fg:#e9edf6;--mut:#9aa7c0;--card:#141b2e;--bd:#2a3550;--ac:#6ea0ff;--st:#1b2540;--fld:#0d1424}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1020;--fg:#e9edf6;--mut:#9aa7c0;--card:#141b2e;--bd:#2a3550;--ac:#6ea0ff;--st:#1b2540;--fld:#0d1424}}
+@media (max-width:759px){:root{--inset:0px}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 'Vazirmatn',Tahoma,system-ui,sans-serif;padding:14px;box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-.wrap{max-width:1200px;width:100%;margin:0 auto;position:relative;flex:1 0 auto}
-.foot{width:100%;max-width:1200px;margin:24px auto 0;padding:10px 16px;text-align:center;font-size:14px;color:var(--mut);background:var(--card);border:1px solid var(--bd);border-radius:14px;box-sizing:border-box}
+.wrap{max-width:1430px;width:100%;margin:0 auto;position:relative;flex:1 0 auto}
+.foot{width:100%;max-width:1430px;margin:24px auto 0;padding:10px 16px;text-align:center;font-size:14px;color:var(--mut);background:var(--card);border:1px solid var(--bd);border-radius:14px;box-sizing:border-box}
 .hdr{position:relative;display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 44px;margin:4px 0 16px}
 h1{font-size:20px;font-weight:700;margin:0;text-align:center}
+.card.fcard{--pad:calc(40px + var(--inset));padding-inline-start:var(--pad);padding-inline-end:max(0px,calc(var(--pad) - var(--inset)))}
+@media (max-width:759px){.card.fcard{--pad:16px}}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .full{grid-column:1/-1}
@@ -25,13 +28,13 @@ select{min-height:45px;appearance:none;-webkit-appearance:none;padding-inline-st
 #slotsx[aria-invalid=true]{border-color:#dc2626;box-shadow:0 0 0 3px color-mix(in srgb,#dc2626 18%,transparent)}
 label.chk{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--fg);cursor:pointer}
 input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--ac);margin:0}
-#gopts,#ggopts{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:1px solid var(--bd);border-radius:14px;background:var(--fld)}
-#gopts label,#ggopts label{flex:1 1 140px;display:flex;align-items:center;gap:8px;padding:6px 12px;min-height:37px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--card);cursor:pointer;transition:background .12s,border-color .12s,box-shadow .12s}
+#gopts,#ggopts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;min-height:45px;padding:4px 6px;border:1px solid var(--bd);border-radius:12px;background:var(--fld)}
+#gopts label,#ggopts label{flex:1 1 140px;display:flex;align-items:center;gap:8px;padding:0 10px;min-height:35px;font-size:16px;border:1px solid transparent;border-radius:9px;background:transparent;cursor:pointer;transition:background .12s,border-color .12s,box-shadow .12s}
 #gopts input,#ggopts input{accent-color:var(--ac)}
-#gopts label:hover,#ggopts label:hover{border-color:var(--ac)}
-#gopts label:has(input:checked),#ggopts label:has(input:checked){background:color-mix(in srgb,var(--ac) 6%,var(--card));border-color:var(--ac)}
+#gopts label:hover,#ggopts label:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+#gopts label:has(input:checked),#ggopts label:has(input:checked){background:color-mix(in srgb,var(--ac) 13%,transparent)}
 #gopts.r3{flex-wrap:nowrap}
-#gopts.r3 label{flex:1 1 0;min-width:0;padding:6px 8px;gap:6px;white-space:nowrap}
+#gopts.r3 label{flex:1 1 0;min-width:0;padding:0 8px;gap:6px;white-space:nowrap}
 @media (max-width:380px){#gopts.r3 label{padding:6px 5px;gap:5px}#gopts.r3 input{width:16px;height:16px;flex:none}}
 .sub{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--fld);margin-bottom:8px}
 .sub>label{display:block;font-size:17px;font-weight:700;color:var(--fg);margin-bottom:8px}
@@ -41,8 +44,10 @@ button.sec{background:var(--st);color:var(--fg);border-color:var(--bd)}
 button.out{background:transparent;color:var(--ac);border-color:var(--ac)}
 button.out.on{background:var(--ac);color:#fff}
 button.sm{padding:5px 12px;border-radius:10px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btns button{flex:1 1 130px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;width:calc(100% - var(--inset))}
+.btns button{flex:1 1 130px;min-height:45px;padding-top:6px;padding-bottom:6px}
+.bg{display:contents}
+@media (min-width:760px){.btns{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:10px}.bg{display:flex;gap:10px;width:calc(100% - var(--inset))}.bg button{flex:1 1 0;min-width:0}}
 #map{overflow-x:auto;direction:ltr;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:8px 0}
 #map svg{display:block;margin:0 auto}
 .zb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px}
@@ -59,7 +64,7 @@ button.sm{padding:5px 12px;border-radius:10px}
 #info:empty,#map:empty{display:none}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px}
 @media (max-width:380px){.grid{grid-template-columns:1fr}}
-@media (min-width:760px){.grid{column-gap:32px}#optbox,#gbox{grid-column:auto}#optbox.solo{grid-column:1/-1}}
+@media (min-width:760px){.grid{column-gap:40px}#optbox,#gbox{grid-column:auto}#optbox.solo{grid-column:1/-1}}
 @media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}#optbox,#gbox,#cmbox,#custrow{grid-column:span 2}#optbox.solo{grid-column:1/-1}#custf{order:1}}
 .theme{position:absolute;top:50%;left:0;transform:translateY(-50%);width:36px;height:36px;padding:0;border-radius:50%;background:var(--st);color:var(--fg);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex:none}
 .theme svg{width:20px;height:20px}
@@ -88,7 +93,7 @@ button.sm{padding:5px 12px;border-radius:10px}
 
 .f{position:relative}
 .nsel{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;margin:0!important;overflow:hidden}
-.ddt{display:flex;align-items:center;width:100%;min-height:45px;margin:0;padding:8px 12px;padding-inline-end:36px;background:var(--fld) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b97b0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 12px center;color:var(--fg);border:1px solid var(--bd);border-radius:12px;font:inherit;font-size:16px;text-align:start;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.ddt{display:flex;align-items:center;width:calc(100% - var(--inset));height:45px;min-height:45px;margin:0;padding:0 12px;padding-inline-end:36px;background:var(--fld) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b97b0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 12px center;color:var(--fg);border:1px solid var(--bd);border-radius:12px;font:inherit;font-size:16px;text-align:start;cursor:pointer;transition:border-color .12s,box-shadow .12s}
 .ddt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ddt:hover,.ddt[aria-expanded="true"]{border-color:var(--ac)}
 .ddt[aria-expanded="true"]{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
@@ -135,7 +140,7 @@ button.sm{padding:5px 12px;border-radius:10px}
 .lwbox input[type=range]{flex:1;min-width:120px;height:28px;margin:0;accent-color:var(--ac);cursor:pointer;direction:ltr;touch-action:pan-y}
 .lwv{min-width:34px;text-align:center;font-weight:700;color:var(--fg)}
 #cdef,#lwdef{margin:2px 3px}
-label.mtog{display:flex;align-items:center;gap:12px;width:100%;min-height:45px;margin:0;padding:6px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);cursor:pointer;font-size:16px;font-weight:400;position:relative;transition:border-color .12s}
+label.mtog{display:flex;align-items:center;gap:12px;width:calc(100% - var(--inset));min-height:45px;margin:0;padding:6px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);cursor:pointer;font-size:16px;font-weight:400;position:relative;transition:border-color .12s}
 label.mtog input{position:absolute;opacity:0;width:0;height:0}
 .mtog .sw{flex:none;width:40px;height:22px;border-radius:11px;background:var(--bd);position:relative;transition:background .15s}
 .mtog .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
@@ -149,7 +154,7 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
 </style></head><body>
 <main class="wrap">
 <div class="hdr"><h1>طراحی و ترسیم دیاگرام الکتروموتور</h1><button id="theme" class="theme" type="button" aria-label="تغییر تم" aria-haspopup="menu" aria-expanded="false"></button><div id="tmenu" class="tmenu" role="menu" hidden></div></div>
-<section class="card">
+<section class="card fcard">
  <div class="grid">
   <div class="f"><label for="phs">نوع موتور</label><select id="phs"><option value="1">تک فاز</option><option value="3">سه فاز</option></select></div>
   <div class="f"><label for="wt">نوع سیم‌پیچی</label><select id="wt"><option value="1k" selected>یک‌لایه زنجیره‌ای</option><option value="1c">یک‌لایه هم‌مرکز</option><option value="2k">دولایه زنجیره‌ای</option><option value="2c">دولایه هم‌مرکز</option></select></div>
@@ -164,7 +169,7 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
   </div>
   <div class="f full" id="cmbox"><label for="cmode">سربندی گروه‌ها</label><select id="cmode"><option value="1">سری</option></select></div>
  </div>
- <div class="btns"><button id="draw">رسم نقشه</button><button id="cc" class="out">اتصال کلاف‌ها</button><button id="clr" class="sec">پاک کردن</button><button id="pdf" class="sec">خروجی PDF</button></div>
+ <div class="btns"><div class="bg"><button id="draw">رسم نقشه</button><button id="cc" class="out">اتصال کلاف‌ها</button></div><div class="bg"><button id="clr" class="sec">پاک کردن</button><button id="pdf" class="sec">خروجی PDF</button></div></div>
 </section>
 <section id="info" class="card"></section>
 <div id="zb" class="zb" style="display:none"><button type="button" class="out" id="zout" aria-label="کوچک‌نمایی">−</button><span id="zl">۱۰۰٪</span><button type="button" class="out" id="zin" aria-label="بزرگ‌نمایی">+</button><button type="button" class="out" id="zfit">متناسب با عرض</button><button type="button" class="out" id="z11">1:1</button></div>
@@ -320,7 +325,7 @@ function conn_old(){
  $('conn').innerHTML='<b>اتصال کلاف‌ها</b>'+out.join('');$('conn').style.display='block';
 }
 let curS=24;
-const COM={1:[12,16,18,24,28,32,36,40,48],3:[12,18,24,27,30,36,42,48,54,60,72,90,108]};
+const COM={1:[12,16,18,24,28,32,36,40,48],3:[12,18,24,30,36,42,48,54,60,72,90,108]};
 function slotsOK(show){const x=$('slotsx');if(x.style.display=='none'){slotsErr(false);return true}const v=+x.value,ok=x.value!==''&&Number.isInteger(v)&&v>=2&&v%2==0;slotsErr(!ok&&show!==false);return ok}
 function slotsErr(on){const x=$('slotsx');$('slotserr').style.display=on?'':'none';if(on)x.setAttribute('aria-invalid','true');else x.removeAttribute('aria-invalid')}
 function fillSlots(pick){const s=$('slots'),x=$('slotsx');slotsErr(false);
