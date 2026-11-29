@@ -61,6 +61,13 @@ button.sm{padding:5px 12px;border-radius:10px}
 @media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}#optbox,#gbox,#cmbox,#custrow{grid-column:span 2}#optbox.solo{grid-column:1/-1}#custf{order:1}}
 .theme{position:absolute;top:50%;left:0;transform:translateY(-50%);width:36px;height:36px;padding:0;border-radius:50%;background:var(--st);color:var(--fg);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex:none}
 .theme svg{width:20px;height:20px}
+.tmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:50;min-width:176px;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.tmenu[hidden]{display:none}
+.tmenu button{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--fg);font:inherit;font-size:16px;font-weight:400;text-align:start;cursor:pointer}
+.tmenu button:hover{background:var(--st)}
+.tmenu button.on{font-weight:700}
+.tmenu svg{width:20px;height:20px;flex:none}
+.tmenu .ck{margin-inline-start:auto;color:var(--ac)}
 .cset>summary{list-style:none;cursor:pointer;color:var(--ac);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;padding:2px 0;user-select:none;-webkit-user-select:none}
 .cset>summary::-webkit-details-marker{display:none}
 .cset>summary::before{content:"◄";font-size:15px;transition:transform .15s}
@@ -84,7 +91,7 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
 #custf{padding:12px 14px;border:1px dashed var(--ac);border-radius:14px}
 </style></head><body>
 <main class="wrap">
-<div class="hdr"><h1>طراحی و ترسیم دیاگرام الکتروموتور</h1><button id="theme" class="theme" type="button" aria-label="تغییر تم"></button></div>
+<div class="hdr"><h1>طراحی و ترسیم دیاگرام الکتروموتور</h1><button id="theme" class="theme" type="button" aria-label="تغییر تم" aria-haspopup="menu" aria-expanded="false"></button><div id="tmenu" class="tmenu" role="menu" hidden></div></div>
 <section class="card">
  <div class="grid">
   <div class="f"><label for="phs">نوع موتور</label><select id="phs"><option value="1">تک فاز</option><option value="3">سه فاز</option></select></div>
@@ -178,6 +185,7 @@ function calc(){
  return{P,S,ph,two,alt:!two,spp,q,m,pitch,coils,cp};
 }
 function draw(L){const x=scrollX,y=scrollY;try{draw0(L)}finally{scrollTo({left:x,top:y,behavior:'instant'})}}
+function drawKeep(L){const a=$('vis'),t0=a.offsetParent?a.getBoundingClientRect().top:null;draw(L);if(t0!==null&&a.offsetParent){const d=a.getBoundingClientRect().top-t0;if(d)scrollBy({left:0,top:d,behavior:'instant'})}}
 function draw0(L){
  st=calc();$('vis').style.display='none';cOn=!!L;$('cc').classList.toggle('on',cOn);$('conn').style.display='none';
  if(st.err){$('info').innerHTML=`<span class="err">${st.err}</span>`;$('map').innerHTML='';$('zb').style.display='none';return}
@@ -275,7 +283,7 @@ function connOpts(){const sel=$('cmode'),prev=sel.value||'1',s=calc();let g=1,L=
  sel.innerHTML=O.map(o=>`<option value="${o[0]}" ${o[0]==v?'selected':''}>${o[1]}</option>`).join('')}
 function ui(e){if(e&&e.type=='change'&&e.target&&e.target.id!='cmode')clearAll();fillSlots(!!(e&&e.target&&e.target.id=='slots'));const cr=true,p3=rv('ph')=='3';$('suba').style.display=p3?'none':'';$('lblm').textContent=p3?'گام کلاف‌های هر فاز (برای هر سه فاز یکسان)':'سیم‌پیچ اصلی (گام هر کلاف)';$('custrow').style.display=cr?'':'none';$('custf').style.display=cr&&$('cust').checked?'':'none';['optbox','gbox'].forEach(id=>$(id).classList.toggle('off',$('cust').checked));opts();ggo();connOpts();cvis()}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',ui));
-$('draw').onclick=()=>{hid.clear();draw()};$('vis').addEventListener('change',e=>{if(e.target.type!='checkbox')return;const p=+e.target.dataset.p;if(e.target.checked)hid.delete(p);else hid.add(p);draw(cOn)});$('slotsx').addEventListener('input',()=>{curS=+$('slotsx').value||curS;clearAll()});$('gopts').addEventListener('change',()=>{clearAll();connOpts()});$('ggopts').addEventListener('change',()=>{clearAll();connOpts()});$('custf').addEventListener('input',clearAll);$('custf').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')clearAll()});$('cmode').addEventListener('change',()=>{if(cOn)draw(true)});$('cc').onclick=conn;
+$('draw').onclick=()=>{hid.clear();draw()};$('vis').addEventListener('change',e=>{if(e.target.type!='checkbox')return;const p=+e.target.dataset.p;if(e.target.checked)hid.delete(p);else hid.add(p);drawKeep(cOn)});$('slotsx').addEventListener('input',()=>{curS=+$('slotsx').value||curS;clearAll()});$('gopts').addEventListener('change',()=>{clearAll();connOpts()});$('ggopts').addEventListener('change',()=>{clearAll();connOpts()});$('custf').addEventListener('input',clearAll);$('custf').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')clearAll()});$('cmode').addEventListener('change',()=>{if(cOn)draw(true)});$('cc').onclick=conn;
 $('clr').onclick=clearAll;
 function wrap(c,t,m){const L=[];let cur='';for(const w of t.split(' ')){const x=cur?cur+' '+w:w;if(c.measureText(x).width>m&&cur){L.push(cur);cur=w}else cur=x}if(cur)L.push(cur);return L}
 function mkpdf(jpg,w,h,pw,ph){const en=new TextEncoder(),parts=[],off=[];let len=0;const add=x=>{const b=typeof x=='string'?en.encode(x):x;parts.push(b);len+=b.length};
@@ -323,20 +331,28 @@ $('madd').onclick=()=>{const l=$('mrows').lastElementChild;addRow('mrows',l?l.qu
 $('aadd').onclick=()=>{const l=$('arows').lastElementChild;addRow('arows',l?l.querySelector('input').value:'')};
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-let ovr=null;
+const MONITOR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',CHECK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const TMK='theme-mode',TM=[['system','سیستم',MONITOR],['light','روشن',SUN],['dark','تاریک',MOON]];
+let tmode='system';
+try{const v=localStorage.getItem(TMK);if(v=='light'||v=='dark'||v=='system')tmode=v}catch(_){}
 const sysTheme=()=>MQ&&MQ.matches?'dark':'light';
-function applyTheme(m){document.documentElement.setAttribute('data-theme',m);$('theme').innerHTML=m=='dark'?MOON:SUN;$('theme').title=m=='dark'?'تم تاریک':'تم روشن'}
-function syncTheme(){ovr=null;applyTheme(sysTheme())}
-$('theme').onclick=()=>{ovr=document.documentElement.getAttribute('data-theme')=='dark'?'light':'dark';applyTheme(ovr)};
+function buildMenu(){$('tmenu').innerHTML=TM.map(([k,t,ic])=>`<button type="button" role="menuitemradio" aria-checked="${k==tmode}" data-m="${k}"${k==tmode?' class="on"':''}>${ic}<span>${t}</span>${k==tmode?CHECK:''}</button>`).join('')}
+function applyTheme(){const m=tmode=='system'?sysTheme():tmode;document.documentElement.setAttribute('data-theme',m);$('theme').innerHTML=m=='dark'?MOON:SUN;$('theme').title='تم: '+TM.find(x=>x[0]==tmode)[1];buildMenu()}
+function menuOpen(o){$('tmenu').hidden=!o;$('theme').setAttribute('aria-expanded',o)}
+$('theme').onclick=e=>{e.stopPropagation();menuOpen($('tmenu').hidden)};
+$('tmenu').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;e.stopPropagation();tmode=b.dataset.m;try{localStorage.setItem(TMK,tmode)}catch(_){}applyTheme();menuOpen(false)};
+document.addEventListener('click',()=>menuOpen(false));
+document.addEventListener('keydown',e=>{if(e.key=='Escape')menuOpen(false)});
+const syncTheme=()=>{if(tmode=='system')applyTheme()};
 if(MQ){if(MQ.addEventListener)MQ.addEventListener('change',syncTheme);else if(MQ.addListener)MQ.addListener(syncTheme)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ovr)applyTheme(sysTheme())});
-addEventListener('pageshow',()=>{if(!ovr)applyTheme(sysTheme())});
-applyTheme(sysTheme());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncTheme()});
+addEventListener('pageshow',syncTheme);
+applyTheme();
 const DEF1=C1.slice(),DEF3=C3.slice();
 function buildCols(){[['cg1',C1,N1],['cg3',C3,N3]].forEach(([id,a,n])=>{$(id).innerHTML=n.map((t,i)=>`<label class="cit">${t}<input type="color" data-g="${id}" data-i="${i}" value="${a[i]}"></label>`).join('')})}
 function cvis(){const p3=rv('ph')=='3';$('cg1').style.display=p3?'none':'';$('cg3').style.display=p3?'':'none'}
-$('cset').addEventListener('input',e=>{const t=e.target;if(t.type!='color')return;(t.dataset.g=='cg1'?C1:C3)[+t.dataset.i]=t.value;if(st&&!st.err)draw(cOn)});
-$('cdef').onclick=()=>{DEF1.forEach((c,i)=>C1[i]=c);DEF3.forEach((c,i)=>C3[i]=c);buildCols();if(st&&!st.err)draw(cOn)};
+$('cset').addEventListener('input',e=>{const t=e.target;if(t.type!='color')return;(t.dataset.g=='cg1'?C1:C3)[+t.dataset.i]=t.value;if(st&&!st.err)drawKeep(cOn)});
+$('cdef').onclick=()=>{DEF1.forEach((c,i)=>C1[i]=c);DEF3.forEach((c,i)=>C3[i]=c);buildCols();if(st&&!st.err)drawKeep(cOn)};
 buildCols();
 const ZMIN=.05,ZMAX=4;
 function curZ(){return zfit?Math.min(1,Math.max(ZMIN,($('map').clientWidth-8)/st.w)):zv}
