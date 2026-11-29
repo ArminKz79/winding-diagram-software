@@ -208,7 +208,7 @@ for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,
     for(let i=0;i<na;i++){const Gs=(il?gl.filter((_,j)=>j%na==i):gl.slice(i*per,(i+1)*per)).map(g=>{const r=g.l[0].neg!==undefined?g.l[0].neg:(two||st.alt)&&g.k%2==1,spn=c=>(c.b-c.a+S)%S||S,inn=g.l.reduce((u,c)=>spn(c)<spn(u)?c:u),out=g.l.reduce((u,c)=>spn(c)>spn(u)?c:u),cc=spn(inn)!=spn(out),fc=g.l[0],lc=g.l[g.l.length-1];return cc?(r?{en:inn.b+d,ex:out.a-d,r}:{en:inn.a-d,ex:out.b+d,r}):(r?{en:lc.b+d,ex:fc.a-d,r}:{en:fc.a-d,ex:lc.b+d,r})});
      for(let j=0;j+1<Gs.length;j++)links.push({xs:[Gs[j].ex,Gs[j+1].en],p,fr:!!Gs[j].r!==!!Gs[j+1].r});
      E.push(Gs[0].en);Xs.push(Gs[Gs.length-1].ex)}
-   if(na>1){links.push({xs:E,p});links.push({xs:Xs,p})}
+   if(na>1){links.push({xs:E,p,bus:0,t:E[0]});links.push({xs:Xs,p,bus:1,t:Xs[na-1]})}
    ends.push([E[0],Xs[na-1]])});
   links.forEach(l=>{const lo=Math.min(...l.xs),hi=Math.max(...l.xs);l.wrap=l.xs.length==2&&hi-lo>S/2;l.sg=l.wrap?[[hi,S+1],[-2,lo]]:[[lo,hi]];l.len=l.sg.reduce((u,g)=>u+g[1]-g[0],0)});
   {const nf=links.filter(l=>l.fr===true).length,nn=links.filter(l=>l.fr===false).length;
@@ -216,21 +216,20 @@ for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,
    st.ctd=nf&&!nn?'اتصال دور: برای سیم‌بندی به‌ازای قطب با گام کوتاه؛ کلاف‌های مجاور یک فاز از هم فاصله ندارند و جهت گروه‌ها یکی‌درمیان عوض می‌شود.':nn&&!nf?'اتصال نزدیک: برای سیم‌بندی به‌ازای جفت‌قطب با گام کامل؛ گروه‌های یک فاز یک گام قطبی از هم فاصله دارند و همگی هم‌جهت‌اند.':''}
   st.lk=links;st.en=ends;links.sort((u,v)=>u.len-v.len);const lanes=[];
   links.forEach(l=>{let n=0;for(;;n++){const ln=lanes[n]||(lanes[n]=[]);if(!ln.some(o=>o.sg.some(g=>l.sg.some(h=>g[0]<h[1]+.4&&h[0]<g[1]+.4))))break}lanes[n].push(l);l.ln=n});
-  const LY=14,y0=cy+34,ly=y0+Math.max(lanes.length-1,0)*LY+30;H=ly+44;
-  const R=6,Y=cy+12,legs=[],hp=[],hopP=(x,yl,k)=>`<path d="M${x-R-3},${yl} L${x-R},${yl} A${R},${R} 0 0 1 ${x+R},${yl} L${x+R+3},${yl}" ${k}/>`;
+  const LY=20,y0=cy+40,ly=y0+Math.max(lanes.length-1,0)*LY+40;H=ly+44;
+  const R=6,GP=4,Y=cy+12,legs=[],hp=[],hopP=(x,yl,k)=>`<path d="M${x-R-3},${yl} L${x-R},${yl} A${R},${R} 0 0 1 ${x+R},${yl} L${x+R+3},${yl}" ${k}/>`;
   links.forEach(l=>{l.yl=y0+l.ln*LY;const lo=Math.min(...l.xs),hi=Math.max(...l.xs);(l.wrap?[hi,lo]:l.xs).forEach(x=>legs.push({x:X(x),y2:l.yl,id:l}))});
   names.forEach((n,p)=>{if(ends[p])ends[p].forEach(i=>legs.push({x:X(i),y2:ly,id:'L'+p+'_'+i}))});
-  const crs=(x1,x2,yl,own)=>{const r=[];legs.filter(g=>g.id!==own&&g.y2>yl&&g.x>x1+R+2&&g.x<x2-R-2).map(g=>g.x).sort((u,v)=>u-v).forEach(x=>{if(!r.length||x-r[r.length-1]>2*R+3)r.push(x)});return r};
-  const hd=(x2,yl,cr)=>cr.map(x=>' L'+(x-R)+','+yl+' A'+R+','+R+' 0 0 1 '+(x+R)+','+yl).join('')+' L'+x2+','+yl;
+  const crs=(x1,x2,yl,own)=>{const r=[];legs.filter(g=>g.id!==own&&g.y2>yl&&g.x>x1+GP+1&&g.x<x2-GP-1).map(g=>g.x).sort((u,v)=>u-v).forEach(x=>{if(!r.length||x-r[r.length-1]>2*GP+1)r.push(x)});return r},crx=(x1,x2,yl,own)=>{const r=[];legs.filter(g=>g.id!==own&&g.y2>yl&&g.x>x1&&g.x<x2).map(g=>g.x).sort((u,v)=>u-v).forEach(x=>{if(!r.length||x-r[r.length-1]>1)r.push(x)});return r};
+  const hd=(x2,yl,cr)=>cr.map(x=>' L'+(x-GP)+','+yl+' M'+(x+GP)+','+yl).join('')+' L'+x2+','+yl;
+  const arw=(x1,x2,yl,dr,c,own)=>{const bd=[x1+4].concat(...crx(x1,x2,yl,own).map(x=>[x-GP-3,x+GP+3]),[x2-4]),sg=[];for(let i=0;i<bd.length;i+=2)sg.push([bd[i],bd[i+1]]);const vs=sg.filter(g=>g[1]-g[0]>=24),ok=vs.length>1?[vs[0],vs[vs.length-1]]:vs;return ok.map(g=>{const m=(g[0]+g[1])/2;return `<polygon points="${m-6*dr},${yl-4.5} ${m-6*dr},${yl+4.5} ${m+6*dr},${yl}" fill="${c}"/>`}).join('')};
   links.forEach(l=>{const yl=l.yl,lo=Math.min(...l.xs),hi=Math.max(...l.xs),k2=`fill="none" stroke="${col[l.p]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
    if(l.wrap){const e1=M+S*sw,c1=crs(X(hi),e1,yl,l),c2=crs(M,X(lo),yl,l);
-    [...c1,...c2].forEach(x=>hp.push(hopP(x,yl,k2)));
-    s+=`<path d="M${X(hi)},${Y} L${X(hi)},${yl}${hd(e1,yl,c1)}" ${k2}/><path d="M${M},${yl}${hd(X(lo),yl,c2)} L${X(lo)},${Y}" ${k2}/>`;return}
-   const x1=X(lo),x2=X(hi),cr=crs(x1,x2,yl,l);cr.forEach(x=>hp.push(hopP(x,yl,k2)));
+    
+    s+=`<path d="M${X(hi)},${Y} L${X(hi)},${yl}${hd(e1,yl,c1)}" ${k2}/><path d="M${M},${yl}${hd(X(lo),yl,c2)} L${X(lo)},${Y}" ${k2}/>`;if(l.xs.length==2){const wd=l.xs[0]>l.xs[1]?1:-1;s+=arw(X(hi),e1,yl,wd,col[l.p],l)+arw(M,X(lo),yl,wd,col[l.p],l)}return}
+   const x1=X(lo),x2=X(hi),cr=crs(x1,x2,yl,l);
    s+=`<path d="M${x1},${Y} L${x1},${yl}${hd(x2,yl,cr)} L${x2},${Y}" ${k2}/>`+l.xs.filter(x=>x!==lo&&x!==hi).map(x=>`<path d="M${X(x)},${Y} L${X(x)},${yl}" ${k2}/>`).join('');
-   if(l.xs.length==2){const dr=l.xs[1]>l.xs[0]?1:-1,bd=[x1+4].concat(...cr.map(x=>[x-R-3,x+R+3]),[x2-4]),sg=[];for(let i=0;i<bd.length;i+=2)sg.push([bd[i],bd[i+1]]);
-    let ok=sg.filter(g=>g[1]-g[0]>=40);if(!ok.length){const best=sg.slice().sort((u,v)=>(v[1]-v[0])-(u[1]-u[0]))[0];if(best&&best[1]-best[0]>=24)ok=[best]}
-    ok.forEach(g=>{const m=(g[0]+g[1])/2;s+=`<polygon points="${m-6*dr},${yl-4.5} ${m-6*dr},${yl+4.5} ${m+6*dr},${yl}" fill="${col[l.p]}"/>`})}});
+   if(l.xs.length==2)s+=arw(x1,x2,yl,l.xs[1]>l.xs[0]?1:-1,col[l.p],l);else if(l.t!==undefined){const u=[...new Set(l.xs)].sort((a,b)=>a-b);for(let i=0;i+1<u.length;i++){const aw=(u[i]+u[i+1])/2>l.t?1:-1;s+=arw(X(u[i]),X(u[i+1]),yl,l.bus?-aw:aw,col[l.p],l)}}});
   names.forEach((n,p)=>{if(!ends[p])return;[[ends[p][0],n[0],0],[ends[p][1],n[1],1]].forEach(([i,t,e])=>{const ax=X(i),ay=ly-13;s+=`<line x1="${ax}" y1="${Y}" x2="${ax}" y2="${ly}" stroke="${col[p]}" stroke-width="1.8" stroke-linecap="round"/><polygon points="${e?`${ax-4.5},${ay-5} ${ax+4.5},${ay-5} ${ax},${ay+5}`:`${ax-4.5},${ay+5} ${ax+4.5},${ay+5} ${ax},${ay-5}`}" fill="${col[p]}"/><text x="${ax}" y="${ly+22}" text-anchor="middle" font-size="16" font-weight="bold" fill="${col[p]}">${t}</text>`})});s+=hp.join('')}
  st.h=H;st.w=W;$('map').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn,Tahoma,sans-serif">`+s+'</svg>';$('zb').style.display='flex';zoomApply();
  $('vlist').innerHTML='<b>نمایش سیم‌پیچ‌ها</b>'+nm.slice(0,ph==3?3:2).map((n,p)=>`<label class="chk"><input type="checkbox" data-p="${p}" ${hid.has(p)?'':'checked'}><span class="dot" style="background:${col[p]}"></span>${n}</label>`).join('');$('vis').style.display='';
