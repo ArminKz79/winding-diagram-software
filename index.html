@@ -79,6 +79,10 @@ button.sm{padding:5px 12px;border-radius:10px}
 .cit{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);font-size:16px}
 .cit input[type=color]{width:42px;height:32px;padding:0;border:1px solid var(--bd);border-radius:8px;background:transparent;cursor:pointer}
 .f.off{opacity:.45;pointer-events:none}
+.lwbox{flex:1 1 320px;max-width:460px}
+.lwbox input[type=range]{flex:1;min-width:120px;height:28px;margin:0;accent-color:var(--ac);cursor:pointer;direction:ltr;touch-action:pan-y}
+.lwv{min-width:34px;text-align:center;font-weight:700;color:var(--fg)}
+#cdef,#lwdef{margin:2px 3px}
 label.mtog{display:flex;align-items:center;gap:12px;width:100%;min-height:45px;margin:0;padding:6px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);cursor:pointer;font-size:16px;font-weight:400;position:relative;transition:border-color .12s}
 label.mtog input{position:absolute;opacity:0;width:0;height:0}
 .mtog .sw{flex:none;width:40px;height:22px;border-radius:11px;background:var(--bd);position:relative;transition:background .15s}
@@ -114,8 +118,8 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
 <div id="zb" class="zb" style="display:none"><button type="button" class="out" id="zout" aria-label="کوچک‌نمایی">−</button><span id="zl">۱۰۰٪</span><button type="button" class="out" id="zin" aria-label="بزرگ‌نمایی">+</button><button type="button" class="out" id="zfit">متناسب با عرض</button><button type="button" class="out" id="z11">1:1</button></div>
 <div id="map"></div>
 <section id="vis" class="card" style="display:none"><div id="vlist"></div>
-<details class="cset" id="cset"><summary>تنظیمات رنگ خطوط دیاگرام</summary>
-   <div class="cbody"><div class="crow" id="cg1"></div><div class="crow" id="cg3"></div><div><button type="button" class="sec sm" id="cdef">بازگشت به رنگ‌های پیش‌فرض</button></div></div>
+<details class="cset" id="cset"><summary>تنظیمات خطوط دیاگرام</summary>
+   <div class="cbody"><div class="crow" id="cg1"></div><div class="crow" id="cg3"></div><div class="crow"><label class="cit lwbox" for="lw">ضخامت خطوط<input type="range" id="lw" min="1" max="5" step="0.1" value="2"><span id="lwv" class="lwv">۲٫۰</span></label></div><div><button type="button" class="sec sm" id="cdef">بازگشت به رنگ‌های پیش‌فرض</button> <button type="button" class="sec sm" id="lwdef">بازگشت به ضخامت پیش‌فرض</button></div></div>
   </details>
 </section>
 <div id="conn" class="card" style="margin-top:10px;display:none"></div>
@@ -195,7 +199,7 @@ function draw0(L){
  let s='';
  const X=i=>M+i*sw+sw/2;
 const GM={};coils.forEach(c=>{const s=(c.b-c.a+S)%S||S,k=c.p+','+c.k;GM[k]=Math.max(GM[k]||0,s)});
-for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,a=X(c.a-dd),b=X(c.b+dd),sp=(c.b-c.a+S)%S||S,T=cy-38,Y0=cy-12,ay=T-112*sp/gm,k1=`fill="none" stroke="${col[c.p]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,a=X(c.a-dd),b=X(c.b+dd),sp=(c.b-c.a+S)%S||S,T=cy-38,Y0=cy-12,ay=T-112*sp/gm,k1=`fill="none" stroke="${col[c.p]}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round"`;
  if(c.b<c.a)s+=`<polyline points="${a},${Y0} ${a},${T} ${a+sp*sw/2},${ay}" ${k1}/><polyline points="${b-sp*sw/2},${ay} ${b},${T} ${b},${Y0}" ${k1}/>`;
  else s+=`<polyline points="${a},${Y0} ${a},${T} ${(a+b)/2},${ay} ${b},${T} ${b},${Y0}" ${k1}/>`}
  for(let i=0;i<S;i++)s+=`<rect x="${M+i*sw}" y="${cy-12}" width="${sw}" height="24" fill="var(--st)" stroke="var(--bd)"/><text x="${X(i)}" y="${cy+5}" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">${i+1}</text>`;
@@ -217,20 +221,20 @@ for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,
   st.lk=links;st.en=ends;links.sort((u,v)=>u.len-v.len);const lanes=[];
   links.forEach(l=>{let n=0;for(;;n++){const ln=lanes[n]||(lanes[n]=[]);if(!ln.some(o=>o.sg.some(g=>l.sg.some(h=>g[0]<h[1]+.4&&h[0]<g[1]+.4))))break}lanes[n].push(l);l.ln=n});
   const LY=20,y0=cy+40,ly=y0+Math.max(lanes.length-1,0)*LY+40;H=ly+44;
-  const R=6,GP=4,Y=cy+12,legs=[],hp=[],hopP=(x,yl,k)=>`<path d="M${x-R-3},${yl} L${x-R},${yl} A${R},${R} 0 0 1 ${x+R},${yl} L${x+R+3},${yl}" ${k}/>`;
+  const R=6,GP=+(LW+2.2).toFixed(2),Y=cy+12,legs=[],hp=[],hopP=(x,yl,k)=>`<path d="M${x-R-3},${yl} L${x-R},${yl} A${R},${R} 0 0 1 ${x+R},${yl} L${x+R+3},${yl}" ${k}/>`;
   links.forEach(l=>{l.yl=y0+l.ln*LY;const lo=Math.min(...l.xs),hi=Math.max(...l.xs);(l.wrap?[hi,lo]:l.xs).forEach(x=>legs.push({x:X(x),y2:l.yl,id:l}))});
   names.forEach((n,p)=>{if(ends[p])ends[p].forEach(i=>legs.push({x:X(i),y2:ly,id:'L'+p+'_'+i}))});
   const crs=(x1,x2,yl,own)=>{const r=[];legs.filter(g=>g.id!==own&&g.y2>yl&&g.x>x1+GP+1&&g.x<x2-GP-1).map(g=>g.x).sort((u,v)=>u-v).forEach(x=>{if(!r.length||x-r[r.length-1]>2*GP+1)r.push(x)});return r},crx=(x1,x2,yl,own)=>{const r=[];legs.filter(g=>g.id!==own&&g.y2>yl&&g.x>x1&&g.x<x2).map(g=>g.x).sort((u,v)=>u-v).forEach(x=>{if(!r.length||x-r[r.length-1]>1)r.push(x)});return r};
   const hd=(x2,yl,cr)=>cr.map(x=>' L'+(x-GP)+','+yl+' M'+(x+GP)+','+yl).join('')+' L'+x2+','+yl;
-  const arw=(x1,x2,yl,dr,c,own)=>{const bd=[x1+4].concat(...crx(x1,x2,yl,own).map(x=>[x-GP-3,x+GP+3]),[x2-4]),sg=[];for(let i=0;i<bd.length;i+=2)sg.push([bd[i],bd[i+1]]);const vs=sg.filter(g=>g[1]-g[0]>=24),ok=vs.length>1?[vs[0],vs[vs.length-1]]:vs;return ok.map(g=>{const m=(g[0]+g[1])/2;return `<polygon points="${m-6*dr},${yl-4.5} ${m-6*dr},${yl+4.5} ${m+6*dr},${yl}" fill="${c}"/>`}).join('')};
-  links.forEach(l=>{const yl=l.yl,lo=Math.min(...l.xs),hi=Math.max(...l.xs),k2=`fill="none" stroke="${col[l.p]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+  const arw=(x1,x2,yl,dr,c,own)=>{const bd=[x1+4].concat(...crx(x1,x2,yl,own).map(x=>[x-GP-3,x+GP+3]),[x2-4]),sg=[];for(let i=0;i<bd.length;i+=2)sg.push([bd[i],bd[i+1]]);const ak=LW/2,hl=6*ak,hw=4.5*(.5+.5*ak),vs=sg.filter(g=>g[1]-g[0]>=2*hl+12),ok=vs.length>1?[vs[0],vs[vs.length-1]]:vs;return ok.map(g=>{const m=(g[0]+g[1])/2;return `<polygon points="${m-hl*dr},${yl-hw} ${m-hl*dr},${yl+hw} ${m+hl*dr},${yl}" fill="${c}"/>`}).join('')};
+  links.forEach(l=>{const yl=l.yl,lo=Math.min(...l.xs),hi=Math.max(...l.xs),k2=`fill="none" stroke="${col[l.p]}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round"`;
    if(l.wrap){const e1=M+S*sw,c1=crs(X(hi),e1,yl,l),c2=crs(M,X(lo),yl,l);
     
     s+=`<path d="M${X(hi)},${Y} L${X(hi)},${yl}${hd(e1,yl,c1)}" ${k2}/><path d="M${M},${yl}${hd(X(lo),yl,c2)} L${X(lo)},${Y}" ${k2}/>`;if(l.xs.length==2){const wd=l.xs[0]>l.xs[1]?1:-1;s+=arw(X(hi),e1,yl,wd,col[l.p],l)+arw(M,X(lo),yl,wd,col[l.p],l)}return}
    const x1=X(lo),x2=X(hi),cr=crs(x1,x2,yl,l);
    s+=`<path d="M${x1},${Y} L${x1},${yl}${hd(x2,yl,cr)} L${x2},${Y}" ${k2}/>`+l.xs.filter(x=>x!==lo&&x!==hi).map(x=>`<path d="M${X(x)},${Y} L${X(x)},${yl}" ${k2}/>`).join('');
    if(l.xs.length==2)s+=arw(x1,x2,yl,l.xs[1]>l.xs[0]?1:-1,col[l.p],l);else if(l.t!==undefined){const u=[...new Set(l.xs)].sort((a,b)=>a-b);for(let i=0;i+1<u.length;i++){const aw=(u[i]+u[i+1])/2>l.t?1:-1;s+=arw(X(u[i]),X(u[i+1]),yl,l.bus?-aw:aw,col[l.p],l)}}});
-  names.forEach((n,p)=>{if(!ends[p])return;[[ends[p][0],n[0],0],[ends[p][1],n[1],1]].forEach(([i,t,e])=>{const ax=X(i),ay=ly-13;s+=`<line x1="${ax}" y1="${Y}" x2="${ax}" y2="${ly}" stroke="${col[p]}" stroke-width="1.8" stroke-linecap="round"/><polygon points="${e?`${ax-4.5},${ay-5} ${ax+4.5},${ay-5} ${ax},${ay+5}`:`${ax-4.5},${ay+5} ${ax+4.5},${ay+5} ${ax},${ay-5}`}" fill="${col[p]}"/><text x="${ax}" y="${ly+22}" text-anchor="middle" font-size="16" font-weight="bold" fill="${col[p]}">${t}</text>`})});s+=hp.join('')}
+  names.forEach((n,p)=>{if(!ends[p])return;[[ends[p][0],n[0],0],[ends[p][1],n[1],1]].forEach(([i,t,e])=>{const ax=X(i),ak=LW/2,th=5*ak,tw=4.5*(.5+.5*ak),ay=ly-8-th;s+=`<line x1="${ax}" y1="${Y}" x2="${ax}" y2="${ly}" stroke="${col[p]}" stroke-width="${LW}" stroke-linecap="round"/><polygon points="${e?`${ax-tw},${ay-th} ${ax+tw},${ay-th} ${ax},${ay+th}`:`${ax-tw},${ay+th} ${ax+tw},${ay+th} ${ax},${ay-th}`}" fill="${col[p]}"/><text x="${ax}" y="${ly+22}" text-anchor="middle" font-size="16" font-weight="bold" fill="${col[p]}">${t}</text>`})});s+=hp.join('')}
  st.h=H;st.w=W;$('map').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn,Tahoma,sans-serif">`+s+'</svg>';$('zb').style.display='flex';zoomApply();
  $('vlist').innerHTML='<b>نمایش سیم‌پیچ‌ها</b>'+nm.slice(0,ph==3?3:2).map((n,p)=>`<label class="chk"><input type="checkbox" data-p="${p}" ${hid.has(p)?'':'checked'}><span class="dot" style="background:${col[p]}"></span>${n}</label>`).join('');$('vis').style.display='';
  const leg=nm.slice(0,ph==3?3:2).map((n,i)=>`<span class="dot" style="background:${col[i]}"></span>${n}`).join(' &nbsp; ');
@@ -241,7 +245,7 @@ for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,
  st.ip=ipl.map(([l,v])=>l+': '+v).join(' | ');
  $('info').innerHTML=ipl.map(([l,v])=>l+': <b>'+v+'</b>').join(' | ')+`<br>${leg}${cOn&&st.cm?' | سربندی: <b>'+st.cm+'</b>'+(st.ct?' | '+st.ct:''):''}${st.warn?'<br><span class="err">'+st.warn+'</span>':''}${st.emp&&st.emp.length?'<br><span class="err">⚠ شیارهای خالی: '+st.emp.join('، ')+'</span>':''}`;
 }
-let cOn=false;const hid=new Set(),vis=p=>!hid.has(p);
+let LW=2;let cOn=false;const hid=new Set(),vis=p=>!hid.has(p);
 function clearAll(){st=null;zfit=true;$('zb').style.display='none';cOn=false;hid.clear();$('map').innerHTML='';$('info').innerHTML='';$('vis').style.display='none';$('conn').style.display='none';$('cc').classList.remove('on')}
 function conn(){draw(!cOn)}
 function conn_old(){
@@ -282,7 +286,7 @@ function connOpts(){const sel=$('cmode'),prev=sel.value||'1',s=calc();let g=1,L=
  const O=[];L.forEach(a=>{if(a==1||a==g)O.push([String(a),a==1?'سری (۱ مسیر)':'پارالل ('+a+' مسیر)']);else{O.push([String(a),'ترکیبی سری-موازی ('+a+' مسیر، هر مسیر '+(g/a)+' گروه مجاور)']);O.push([a+':h','نیمه‌پارالل '+a+' پایه (پل‌کشی، هر مسیر '+(g/a)+' گروه هم‌فاصله)'])}});
  const v=O.some(o=>o[0]==prev)?prev:'1';
  sel.innerHTML=O.map(o=>`<option value="${o[0]}" ${o[0]==v?'selected':''}>${o[1]}</option>`).join('')}
-function ui(e){if(e&&e.type=='change'&&e.target&&e.target.id!='cmode')clearAll();fillSlots(!!(e&&e.target&&e.target.id=='slots'));const cr=true,p3=rv('ph')=='3';$('suba').style.display=p3?'none':'';$('lblm').textContent=p3?'گام کلاف‌های هر فاز (برای هر سه فاز یکسان)':'سیم‌پیچ اصلی (گام هر کلاف)';$('custrow').style.display=cr?'':'none';$('custf').style.display=cr&&$('cust').checked?'':'none';['optbox','gbox'].forEach(id=>$(id).classList.toggle('off',$('cust').checked));opts();ggo();connOpts();cvis()}
+function ui(e){if(e&&e.target&&e.target.id=='lw')return;if(e&&e.type=='change'&&e.target&&e.target.id!='cmode')clearAll();fillSlots(!!(e&&e.target&&e.target.id=='slots'));const cr=true,p3=rv('ph')=='3';$('suba').style.display=p3?'none':'';$('lblm').textContent=p3?'گام کلاف‌های هر فاز (برای هر سه فاز یکسان)':'سیم‌پیچ اصلی (گام هر کلاف)';$('custrow').style.display=cr?'':'none';$('custf').style.display=cr&&$('cust').checked?'':'none';['optbox','gbox'].forEach(id=>$(id).classList.toggle('off',$('cust').checked));opts();ggo();connOpts();cvis()}
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',ui));
 $('draw').onclick=()=>{hid.clear();draw()};$('vis').addEventListener('change',e=>{if(e.target.type!='checkbox')return;const p=+e.target.dataset.p;if(e.target.checked)hid.delete(p);else hid.add(p);drawKeep(cOn)});$('slotsx').addEventListener('input',()=>{curS=+$('slotsx').value||curS;clearAll()});$('gopts').addEventListener('change',()=>{clearAll();connOpts()});$('ggopts').addEventListener('change',()=>{clearAll();connOpts()});$('custf').addEventListener('input',clearAll);$('custf').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')clearAll()});$('cmode').addEventListener('change',()=>{if(cOn)draw(true)});$('cc').onclick=conn;
 $('clr').onclick=clearAll;
@@ -374,6 +378,9 @@ function buildCols(){[['cg1',C1,N1],['cg3',C3,N3]].forEach(([id,a,n])=>{$(id).in
 function cvis(){const p3=rv('ph')=='3';$('cg1').style.display=p3?'none':'';$('cg3').style.display=p3?'':'none'}
 $('cset').addEventListener('input',e=>{const t=e.target;if(t.type!='color')return;(t.dataset.g=='cg1'?C1:C3)[+t.dataset.i]=t.value;if(st&&!st.err)drawKeep(cOn)});
 $('cdef').onclick=()=>{DEF1.forEach((c,i)=>C1[i]=c);DEF3.forEach((c,i)=>C3[i]=c);buildCols();if(st&&!st.err)drawKeep(cOn)};
+const LW0=LW,lwShow=()=>{$('lwv').textContent=(+$('lw').value).toLocaleString('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1})};
+$('lw').addEventListener('input',()=>{LW=+$('lw').value;lwShow();if(st&&!st.err)drawKeep(cOn)});
+$('lwdef').onclick=()=>{LW=LW0;$('lw').value=LW0;lwShow();if(st&&!st.err)drawKeep(cOn)};
 buildCols();
 const ZMIN=.05,ZMAX=4;
 function curZ(){return zfit?Math.min(1,Math.max(ZMIN,($('map').clientWidth-8)/st.w)):zv}
