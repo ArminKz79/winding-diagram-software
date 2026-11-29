@@ -247,7 +247,7 @@ for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,
  if(st.frac)ipl.push(['نوع','کسری‌شیار، دولایه']);
  if(ph==1){const a=cn(0),b=cn(1),g=gcd(a,b)||1,x=a/g,y=b/g,wd=['','','دو','سه','چهار','پنج','شش','هفت','هشت'];ipl.splice(5,0,['نسبت کلاف‌های اصلی به کمکی',x==y?'اصلی مساوی کمکی':y==1&&wd[x]?'اصلی '+wd[x]+' برابر کمکی':x==1&&wd[y]?'کمکی '+wd[y]+' برابر اصلی':'اصلی '+x+' به '+y+' کمکی'])}
  if(st.cp)ipl.push(['گام',st.cp]);
- st.ip=ipl.map(([l,v])=>l+': '+v).join(' | ');
+ st.ipl=ipl;st.ip=ipl.map(([l,v])=>l+': '+v).join(' | ');
  $('info').innerHTML=ipl.map(([l,v])=>l+': <b>'+v+'</b>').join(' | ')+`<br>${leg}${cOn&&st.cm?' | سربندی: <b>'+st.cm+'</b>'+(st.ct?' | '+st.ct:''):''}${st.warn?'<br><span class="err">'+st.warn+'</span>':''}${st.emp&&st.emp.length?'<br><span class="err">⚠ شیارهای خالی: '+st.emp.join('، ')+'</span>':''}`;
 }
 let LW=2;let cOn=false;const hid=new Set(),vis=p=>!hid.has(p);
@@ -328,16 +328,26 @@ async function pdf(){
   let bb={x:0,y:0,width:W,height:H};
   try{const r=$('map').querySelector('svg').getBBox();if(r.width>0&&r.height>0)bb={x:r.x-4,y:r.y-4,width:r.width+8,height:r.height+8}}catch(_){}
   const mc=document.createElement('canvas').getContext('2d');mc.font='12px '+FN;
-  const info=st.ip,tx=$('conn').innerText.split('\n').map(s=>s.trim()).filter(Boolean);
   const T=M+26,I0=T+48;
-  const lay=(PW,PH)=>{const cw=PW-2*M,Li=wrap(mc,info,cw),Lc=[].concat(...tx.map(t=>wrap(mc,t,cw)));
-   const bl=[];if(st.cm)bl.push({t:'سربندی: '+st.cm,f:'bold 14px '+FN,h:24});Lc.forEach(t=>bl.push({t,f:'12px '+FN,h:19}));
-   let y=PH-58;for(let i=bl.length-1;i>=0;i--){bl[i].y=y;y-=bl[i].h}
-   const top=I0+Math.max(0,Li.length-1)*20+22,bot=bl.length?bl[0].y-26:PH-M;
+  const pad=14,LH=22,cardY=T+24,col=st.ph==3?C3:C1,nm=st.ph==3?N3:N1;
+  const aw=a=>{if(a.dot)return 13;mc.font=(a.b?'bold ':'')+'12px '+FN;return mc.measureText(a.t).width};
+  const rich=maxW=>{const parts=[];(st.ipl||[]).forEach(([l,v],i)=>{if(i)parts.push({t:' | '});parts.push({t:l+': '},{t:String(v),b:1})});
+   parts.push({nl:1});nm.forEach((n,i)=>{parts.push({dot:col[i],pre:i?14:0},{t:n})});
+   if(st.cm){parts.push({t:' | سربندی: '},{t:st.cm,b:1});if(st.ct)parts.push({t:' | '+st.ct})}
+   if(st.warn)parts.push({nl:1},{t:st.warn,c:'#dc2626'});
+   if(st.emp&&st.emp.length)parts.push({nl:1},{t:'⚠ شیارهای خالی: '+st.emp.join('، '),c:'#dc2626'});
+   const atoms=[];let ps=false;
+   parts.forEach(q=>{if(q.nl){atoms.push({nl:1});ps=false;return}if(q.dot){atoms.push({dot:q.dot,pre:q.pre});ps=false;return}
+    q.t.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){ps=true;return}atoms.push({t:w,b:q.b,c:q.c,sp:ps});ps=false})});
+   mc.font='12px '+FN;const spW=mc.measureText(' ').width,L=[[]];let cx=0;
+   atoms.forEach(a=>{if(a.nl){L.push([]);cx=0;return}const ln=L[L.length-1];a.w=aw(a);const gp=ln.length?(a.sp?spW:0)+(a.pre||0):0;
+    if(ln.length&&cx+gp+a.w>maxW){L.push([a]);a.gap=0;cx=a.w}else{a.gap=gp;ln.push(a);cx+=gp+a.w}});
+   return L};
+  const lay=(PW,PH)=>{const cw=PW-2*M,Li=rich(cw-2*pad),cardH=Li.length*LH+2*pad-6,top=cardY+cardH+24,bot=PH-M;
    const s=Math.max(.05,Math.min(cw/bb.width,(bot-top)/bb.height,1.5));
-   return{PW,PH,Li,bl,s,x:PW/2-(bb.x+bb.width/2)*s,y:(top+bot)/2-(bb.y+bb.height/2)*s}};
+   return{PW,PH,Li,cardH,s,x:PW/2-(bb.x+bb.width/2)*s,y:(top+bot)/2-(bb.y+bb.height/2)*s}};
   const la=lay(841.89,595.28),lb=lay(595.28,841.89),Lo=lb.s>la.s*1.15?lb:la;
-  const{PW,PH,Li,bl,s}=Lo,dw=W*s,dh=H*s;
+  const{PW,PH,Li,cardH,s}=Lo,dw=W*s,dh=H*s;
   let enc=null,cw=0,ch=0;
   for(const dpi of[300,200,150]){try{
    const k=dpi/72;cw=Math.round(PW*k);ch=Math.round(PH*k);
@@ -345,9 +355,10 @@ async function pdf(){
    const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');
    g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.fillStyle='#000';g.direction='rtl';
    g.textAlign='center';g.font='bold 26px '+FN;g.fillText('دیاگرام الکتروموتور',PW/2,T);
-   g.textAlign='right';g.font='12px '+FN;Li.forEach((t,i)=>g.fillText(t,PW-M,I0+i*20));
+   {const rx=M,ry=cardY,rw=PW-2*M,r=10;g.beginPath();g.moveTo(rx+r,ry);g.arcTo(rx+rw,ry,rx+rw,ry+cardH,r);g.arcTo(rx+rw,ry+cardH,rx,ry+cardH,r);g.arcTo(rx,ry+cardH,rx,ry,r);g.arcTo(rx,ry,rx+rw,ry,r);g.closePath();g.fillStyle='#fff';g.fill();g.strokeStyle='#d5dbe7';g.lineWidth=1;g.stroke();
+   g.textAlign='right';Li.forEach((ln,i)=>{let x=PW-M-pad;const by=cardY+pad+i*LH+LH/2-1;ln.forEach(a=>{x-=a.gap;if(a.dot){g.fillStyle=a.dot;g.beginPath();g.arc(x-4.5,by-4,4.5,0,7);g.fill()}else{g.font=(a.b?'bold ':'')+'12px '+FN;g.fillStyle=a.c||'#161a22';g.fillText(a.t,x,by)}x-=a.w})})}
    g.drawImage(img,Lo.x,Lo.y,dw,dh);
-   g.textAlign='center';bl.forEach(o=>{g.font=o.f;g.fillText(o.t,PW/2,o.y)});
+   
    enc=await encodeCanvas(cv);break}catch(_){enc=null}}
   if(!enc)throw new Error('encode');
   const blob=mkpdf(enc,cw,ch,+PW.toFixed(2),+PH.toFixed(2));
