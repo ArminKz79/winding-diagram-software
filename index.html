@@ -69,10 +69,15 @@ button.sm{padding:5px 12px;border-radius:10px}
 .tmenu button.on{font-weight:700}
 .tmenu svg{width:20px;height:20px;flex:none}
 .tmenu .ck{margin-inline-start:auto;color:var(--ac)}
-.cset>summary{list-style:none;cursor:pointer;color:var(--ac);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;padding:2px 0;user-select:none;-webkit-user-select:none}
+.cset>summary{list-style:none;cursor:pointer;color:var(--ac);font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;padding:2px 0;user-select:none;-webkit-user-select:none;position:relative;border-radius:10px}
 .cset>summary::-webkit-details-marker{display:none}
-.cset>summary::before{content:"◄";font-size:15px;transition:transform .15s}
-.cset[open]>summary::before{transform:rotate(-90deg)}
+.cset>summary .chv{flex:none;width:26px;height:26px;display:block;overflow:visible}
+.chv circle{fill:color-mix(in srgb,var(--ac) 12%,transparent);stroke:color-mix(in srgb,var(--ac) 30%,transparent);stroke-width:1;transition:fill .15s,stroke .15s}
+.chv path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform-origin:13px 13px;transition:transform .22s ease,stroke .15s}
+.cset>summary:hover .chv circle{fill:color-mix(in srgb,var(--ac) 20%,transparent);stroke:var(--ac)}
+.cset[open]>summary .chv circle{fill:var(--ac);stroke:var(--ac)}
+.cset[open]>summary .chv path{transform:rotate(-90deg);stroke:#fff}
+.cset>summary:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .cbody{margin-top:12px;display:flex;flex-direction:column;gap:12px}
 .crow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .cbody>div:last-child{text-align:center}
@@ -118,7 +123,7 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
 <div id="zb" class="zb" style="display:none"><button type="button" class="out" id="zout" aria-label="کوچک‌نمایی">−</button><span id="zl">۱۰۰٪</span><button type="button" class="out" id="zin" aria-label="بزرگ‌نمایی">+</button><button type="button" class="out" id="zfit">متناسب با عرض</button><button type="button" class="out" id="z11">1:1</button></div>
 <div id="map"></div>
 <section id="vis" class="card" style="display:none"><div id="vlist"></div>
-<details class="cset" id="cset"><summary>تنظیمات خطوط دیاگرام</summary>
+<details class="cset" id="cset"><summary><svg class="chv" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.5"/><path d="M15 9L11 13L15 17"/></svg>تنظیمات خطوط دیاگرام</summary>
    <div class="cbody"><div class="crow" id="cg1"></div><div class="crow" id="cg3"></div><div class="crow"><label class="cit lwbox" for="lw">ضخامت خطوط<input type="range" id="lw" min="1" max="5" step="0.1" value="2"><span id="lwv" class="lwv">۲٫۰</span></label></div><div><button type="button" class="sec sm" id="cdef">بازگشت به رنگ‌های پیش‌فرض</button> <button type="button" class="sec sm" id="lwdef">بازگشت به ضخامت پیش‌فرض</button></div></div>
   </details>
 </section>
