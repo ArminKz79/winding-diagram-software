@@ -170,6 +170,34 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
 .bi{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .f.miss>#gopts,.f.miss>#ggopts{border-color:#dc2626;box-shadow:0 0 0 3px color-mix(in srgb,#dc2626 15%,transparent)}
 .mmsg{display:none;color:#dc2626;font-size:13px;margin-top:6px}.f.miss>.mmsg{display:block}
+#png{display:inline-flex;align-items:center;gap:6px}#png .bi{width:16px;height:16px}
+.xd{margin-top:10px}.xd>summary{cursor:pointer;font-weight:700;font-size:17px}
+.ctw{overflow-x:auto;margin-top:10px}.ctg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.ct{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.ct caption{caption-side:top;text-align:start;font-weight:700;padding:4px 2px 8px}.ct caption .cdot{margin-inline-end:6px;vertical-align:middle}
+.ct th{background:var(--st);font-weight:600;color:var(--mut);padding:6px 4px;border:1px solid var(--bd)}
+.ct td{padding:5px 4px;border:1px solid var(--bd)}.ct tr.g0 td{border-top:2px solid var(--mut)}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+.tbox{border:1px solid var(--bd);border-radius:12px;background:var(--fld);padding:10px;text-align:center}
+.tbox h4{margin:0 0 6px;font-size:15px}.tbox p{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.tbox svg{width:100%;max-width:300px;height:auto}
+#vis{margin-top:0}#vlist>b{display:none}#vlist{margin-top:12px}#cset>.cbody{margin-top:12px}.xd{margin-bottom:0}
+
+.xd>summary{list-style:none;display:flex;align-items:center;gap:10px;user-select:none;-webkit-user-select:none;border-radius:10px;--cvb:#e6e8ec;--cvc:#3a3f47}
+.xd>summary::-webkit-details-marker{display:none}
+.cv{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cvb);display:grid;place-items:center;transition:background .15s}
+.cv svg{width:16px;height:16px;fill:none;stroke:var(--cvc);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.xd>summary:hover{--cvb:#d6d9df}
+.xd[open]>summary{--cvb:#2b2f36;--cvc:#fff}
+.xd[open]>summary .cv svg{transform:rotate(-90deg)}
+:root[data-theme="dark"] .xd>summary{--cvb:#2a2f38;--cvc:#c9ced8}
+:root[data-theme="dark"] .xd>summary:hover{--cvb:#353b46}
+:root[data-theme="dark"] .xd[open]>summary{--cvb:#e3e6eb;--cvc:#15181d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xd>summary{--cvb:#2a2f38;--cvc:#c9ced8}:root:not([data-theme="light"]) .xd>summary:hover{--cvb:#353b46}:root:not([data-theme="light"]) .xd[open]>summary{--cvb:#e3e6eb;--cvc:#15181d}}
+.xd>summary:focus-visible{outline:2px solid var(--mut);outline-offset:3px}
+#cset>#vlist{display:none}
+.cit>.vcb{margin:0;flex:none}
 </style></head><body>
 <main class="wrap">
 <div class="hdr"><h1>طراحی و ترسیم دیاگرام الکتروموتور</h1><button id="theme" class="theme" type="button" aria-label="تغییر تم" aria-haspopup="menu" aria-expanded="false"></button><div id="tmenu" class="tmenu" role="menu" hidden></div></div>
@@ -191,14 +219,15 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
  <div class="btns"><div class="bg"><button id="draw"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>رسم نقشه</button><button id="cc" class="out"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>اتصال کلاف‌ها</button></div><div class="bg"><button id="clr" class="sec"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M10.5 11v5M13.5 11v5"/></svg>پاک کردن</button><button id="pdf"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>دانلود نقشه</button></div></div>
 </section>
 <section id="info" class="card"></section>
-<div id="zb" class="zb" style="display:none"><button type="button" class="out" id="zout" aria-label="کوچک‌نمایی">−</button><span id="zl">۱۰۰٪</span><button type="button" class="out" id="zin" aria-label="بزرگ‌نمایی">+</button><button type="button" class="out" id="zfit">متناسب با عرض</button><button type="button" class="out" id="z11">1:1</button></div>
+<div id="zb" class="zb" style="display:none"><button type="button" class="out" id="zout" aria-label="کوچک‌نمایی">−</button><span id="zl">۱۰۰٪</span><button type="button" class="out" id="zin" aria-label="بزرگ‌نمایی">+</button><button type="button" class="out" id="zfit">متناسب با عرض</button><button type="button" class="out" id="z11">1:1</button><button type="button" class="out" id="png"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01"/></svg>دانلود تصویر</button></div>
 <div id="map"></div>
-<section id="vis" class="card" style="display:none"><div id="vlist"></div>
-<details class="cset" id="cset"><summary><svg class="chv" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.5"/><path d="M15 9L11 13L15 17"/></svg>تنظیمات خطوط دیاگرام</summary>
+<section id="vis" style="display:none">
+<details class="card xd" id="cset"><summary><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 7L9.5 12L14.5 17"/></svg></span>تنظیمات نمایش دیاگرام</summary><div id="vlist"></div>
    <div class="cbody"><div class="crow" id="cg1"></div><div class="crow" id="cg3"></div><div class="crow"><label class="cit lwbox" for="lw">ضخامت خطوط<input type="range" id="lw" min="1" max="5" step="0.1" value="2"><span id="lwv" class="lwv">۲٫۰</span></label></div><div><button type="button" class="sec sm" id="cdef">بازگشت به رنگ‌های پیش‌فرض</button> <button type="button" class="sec sm" id="lwdef">بازگشت به ضخامت پیش‌فرض</button></div></div>
   </details>
 </section>
 <div id="conn" class="card" style="margin-top:10px;display:none"></div>
+<section id="xtra" style="display:none"><details class="card xd" id="ctabw"><summary><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 7L9.5 12L14.5 17"/></svg></span>جدول کلاف‌ها</summary><div id="ctab"></div></details><details class="card xd" id="termw"><summary><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 7L9.5 12L14.5 17"/></svg></span>نمای ترمینال (تخته‌کلم)</summary><div id="term"></div></details></section>
 </main>
 <div id="ddp" class="ddp" hidden><div class="dd-bk" id="ddbk"></div><div class="dd-sh" role="dialog"><div class="dd-hd"><div class="dd-t" id="ddt"></div></div><div class="dd-list" id="ddl" role="listbox"></div></div></div>
 <div id="cpk" class="cpk" hidden role="dialog" aria-label="انتخاب رنگ">
@@ -206,7 +235,7 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
  <div class="cpk-row"><span class="cpk-pv" id="cppv"></span><div class="cpk-hue" id="cphue"><div class="cpk-th" id="cphuet"></div></div></div>
  <div class="cpk-in"><label><input id="cpr" type="text" inputmode="numeric" maxlength="3" autocomplete="off">R</label><label><input id="cpg" type="text" inputmode="numeric" maxlength="3" autocomplete="off">G</label><label><input id="cpb" type="text" inputmode="numeric" maxlength="3" autocomplete="off">B</label><label><input id="cphx" type="text" spellcheck="false" autocomplete="off" maxlength="7">HEX</label></div>
 </div>
-<footer class="foot">طراحی و توسعه با ❤️ توسط آرمین کریم‌زاده</footer>
+<footer class="foot">طراحی و توسعه با ❤️ توسط <b>آرمین کریم زاده</b></footer>
 <script>
 const $=id=>document.getElementById(id),RPM=[3000,1500,1000,750,600,500,375,300,250,200,120,60];
 $('rpm').innerHTML=RPM.map(r=>`<option value="${r}" ${r==1500?'selected':''}>${r} دور (${6000/r} قطب)</option>`).join('');
@@ -562,5 +591,64 @@ card.addEventListener('change',redo);card.addEventListener('input',redo);
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key=='p'||e.key=='P'||e.code=='KeyP')){e.preventDefault();if(!$('pdf').disabled)$('pdf').click();return}
  if(e.key=='Enter'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){const g=e.target;if(g&&(g.tagName=='BUTTON'||g.tagName=='TEXTAREA'||g.isContentEditable||(g.closest&&g.closest('[role=menu]'))))return;e.preventDefault();$('draw').click()}});
+})();</script>
+<script>(()=>{const $=i=>document.getElementById(i);let noAnim=false;
+const fa2=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animate(){if(noAnim||reduce)return;const sv=$('map').querySelector('svg');if(!sv)return;
+ sv.querySelectorAll('path,line,polyline').forEach((e,i)=>{const sk=e.getAttribute('stroke');if(!sk||sk=='none'||/var\(--bd\)/.test(sk))return;let L=0;try{L=e.getTotalLength()}catch(_){}if(!L)return;
+  try{e.animate([{strokeDasharray:L+' '+L,strokeDashoffset:L},{strokeDasharray:L+' '+L,strokeDashoffset:0}],{duration:650,delay:Math.min(i*6,400),easing:'ease-out',fill:'backwards'})}catch(_){}})}
+function table(){const{coils,S,ph}=st,nm=ph==3?N3:N1,col=ph==3?C3:C1;let h='<div class="ctw"><div class="ctg">';
+ for(let p=0;p<(ph==3?3:2);p++){const cs=coils.filter(c=>c.p==p);if(!cs.length)continue;const ks=[...new Set(cs.map(c=>c.k))].sort((a,b)=>a-b);let n=0;
+  h+=`<table class="ct"><caption><span class="cdot" style="background:${col[p]}"></span>${nm[p]} — ${fa2(cs.length)} کلاف</caption><thead><tr><th>کلاف</th><th>گروه</th><th>شیار شروع</th><th>شیار پایان</th><th>گام</th></tr></thead><tbody>`;
+  ks.forEach((k,g)=>{cs.filter(c=>c.k==k).forEach((c,j)=>{n++;const y=((c.b-c.a)%S+S)%S;h+=`<tr${j==0&&g?' class="g0"':''}><td>${fa2(n)}</td><td>${fa2(g+1)}</td><td>${fa2(c.a+1)}</td><td>${fa2(c.b+1)}</td><td>${fa2(y)}</td></tr>`})});
+  h+='</tbody></table>'}
+ $('ctab').innerHTML=h+'</div></div>'}
+const T=(x,y,t,c)=>`<g><circle cx="${x}" cy="${y}" r="13" fill="var(--card)" stroke="${c||'var(--fg)'}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="${c||'var(--fg)'}"/><text x="${x}" y="${y+31}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">${t}</text></g>`;
+const BAR=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b45309" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;
+function term(){const ph=st.ph,col=ph==3?C3:C1;let h='<div class="tgrid">';
+ if(ph==3){const box=(title,links,note)=>{let g=`<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="228" height="138" rx="12" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;
+   const top=[['W2',2],['U2',0],['V2',1]],bot=[['U1',0],['V1',1],['W1',2]],xs=[60,120,180];
+   g+=links;top.forEach(([t,p],i)=>g+=T(xs[i],38,t,col[p]));bot.forEach(([t,p],i)=>g+=T(xs[i],98,t,col[p]));
+   return `<div class="tbox"><h4>${title}</h4>${g}</svg><p>${note}</p></div>`};
+  h+=box('اتصال ستاره (Y)',BAR(60,38,180,38),'سه سر بالا (W2، U2، V2) با یک تسمه به هم وصل می‌شوند؛ برق سه‌فاز به U1، V1 و W1.');
+  h+=box('اتصال مثلث (Δ)',BAR(60,38,60,98)+BAR(120,38,120,98)+BAR(180,38,180,98),'سه تسمه‌ی عمودی: U1–W2، V1–U2، W1–V2؛ برق سه‌فاز به U1، V1 و W1.');
+ }else{let g=`<svg viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="248" height="158" rx="12" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;
+  const xs=[50,110,170,220];
+  // capacitor between U1 and Z1 on top
+  g+=`<path d="M50 30 V18 H95" fill="none" stroke="var(--fg)" stroke-width="2"/><line x1="95" y1="8" x2="95" y2="28" stroke="var(--fg)" stroke-width="2.5"/><line x1="103" y1="8" x2="103" y2="28" stroke="var(--fg)" stroke-width="2.5"/><path d="M103 18 H170 V30" fill="none" stroke="var(--fg)" stroke-width="2"/><text x="99" y="44" text-anchor="middle" font-size="11" fill="var(--mut)" font-family="Vazirmatn,Tahoma">خازن</text>`;
+  g+=BAR(50,110,170,110);
+  g+=T(50,58,'U1',col[0])+T(170,58,'Z1',col[1])+T(50,110,'U2',col[0])+T(170,110,'Z2',col[1]);
+  
+  g+=`<path d="M37 58 H18" stroke="var(--fg)" stroke-width="2"/><text x="14" y="62" font-size="12" font-weight="700" fill="var(--fg)" text-anchor="end" font-family="Vazirmatn,Tahoma"></text><path d="M110 110 V150" stroke="var(--fg)" stroke-width="2"/><text x="118" y="154" font-size="12" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">N (نول)</text><text x="22" y="52" font-size="12" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">L</text>`;
+  h+=`<div class="tbox"><h4>اتصال معمول موتور تک‌فاز خازنی</h4>${g}</svg><p>فاز (L) به U1؛ خازن بین U1 و Z1؛ U2 و Z2 با هم به نول (N). برای چپ‌گرد کردن، جای سرهای Z1 و Z2 عوض می‌شود.</p></div>`}
+ $('term').innerHTML=h+'</div>'}
+const od=window.draw0;
+window.draw0=function(L){od(L);const ok=st&&!st.err&&$('map').innerHTML;$('xtra').style.display=ok?'':'none';if(!ok)return;try{table();term()}catch(e){console.error(e)}animate()};
+const oc=window.clearAll;window.clearAll=function(){oc.apply(this,arguments);$('xtra').style.display='none'};
+$('clr').onclick=window.clearAll;
+// no animation during PDF capture
+const op=$('pdf').onclick;$('pdf').onclick=async e=>{noAnim=true;try{await op(e)}finally{noAnim=false}};
+$('png').onclick=async()=>{if(!$('map').querySelector('svg'))return;const was=cOn;noAnim=true;try{draw(true);if(st.err){draw(was);return}await pngGo()}finally{draw(was);noAnim=false}};
+const pngGo=async()=>{const sv=$('map').querySelector('svg');if(!sv)return;
+ try{await document.fonts.load('bold 13px Vazirmatn')}catch(_){}
+ const W=+sv.getAttribute('width'),H=+sv.getAttribute('height'),k=2,pad=30,head=70;
+ const src=$('map').innerHTML.replace(/^(<svg[^>]*?)\sstyle="[^"]*"/,'$1').replace(/var\(--st\)/g,'#eef0f3').replace(/var\(--bd\)/g,'#999').replace(/var\(--fg\)/g,'#000').replace(/var\(--card\)/g,'#fff').replace(/var\(--mut\)/g,'#5b6577');
+ const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)});
+ const cv=document.createElement('canvas');cv.width=(W+2*pad)*k;cv.height=(H+2*pad+head)*k;const g=cv.getContext('2d');g.scale(k,k);
+ g.fillStyle='#fff';g.fillRect(0,0,W+2*pad,H+2*pad+head);g.direction='rtl';g.textAlign='center';g.fillStyle='#000';g.font='bold 22px Vazirmatn,Tahoma';g.fillText('دیاگرام الکتروموتور',(W+2*pad)/2,pad+18);
+ const ot=id=>{const e=$(id);return e&&e.selectedIndex>=0?e.options[e.selectedIndex].text.trim():''};g.font='14px Vazirmatn,Tahoma';g.fillStyle='#5b6577';g.fillText(['phs','wt','rpm','slots'].map(ot).filter(Boolean).join('  ·  '),(W+2*pad)/2,pad+44);
+ g.drawImage(img,pad,pad+head,W,H);
+ const b=await new Promise(r=>cv.toBlob(r,'image/png'));const fn=`winding-${st.P}pole-${st.S}slot.png`;let dl=null;try{dl=window.claude?await claude.use('downloads'):null}catch(_){}
+  try{if(dl)await dl.save({filename:fn,data:b});else saveBlob(b,fn)}catch(_){}};
+})();</script>
+<script>(()=>{const $=i=>document.getElementById(i);
+function inj(){['cg1','cg3'].forEach(id=>{const g=$(id);if(!g)return;g.querySelectorAll(':scope>.cit').forEach((c,i)=>{let cb=c.querySelector(':scope>.vcb');
+ if(!cb){cb=document.createElement('input');cb.type='checkbox';cb.className='vcb';cb.dataset.i=i;cb.setAttribute('aria-label','نمایش '+c.textContent.trim());c.prepend(cb);
+  cb.addEventListener('change',e=>{e.stopPropagation();const r=$('vlist').querySelector(`input[data-p="${i}"]`);if(r){r.checked=cb.checked;r.dispatchEvent(new Event('change',{bubbles:true}))}});
+  cb.addEventListener('input',e=>e.stopPropagation())}
+ cb.checked=!hid.has(i)})})}
+['cg1','cg3'].forEach(id=>{const g=$(id);if(g)new MutationObserver(inj).observe(g,{childList:true})});
+const od=window.draw0;window.draw0=function(L){od(L);inj()};inj();
 })();</script>
 </body></html>
