@@ -22,6 +22,7 @@ h1{font-size:20px;font-weight:700;margin:0;text-align:center}
 select,input[type=number]{width:100%;background:var(--fld);color:var(--fg);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px}
 select{min-height:45px;appearance:none;-webkit-appearance:none;padding-inline-start:12px;padding-inline-end:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b97b0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center}
 #slotsx{margin-top:8px}
+#slotsx[aria-invalid=true]{border-color:#dc2626;box-shadow:0 0 0 3px color-mix(in srgb,#dc2626 18%,transparent)}
 label.chk{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--fg);cursor:pointer}
 input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--ac);margin:0}
 #gopts,#ggopts{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:1px solid var(--bd);border-radius:14px;background:var(--fld)}
@@ -97,16 +98,21 @@ button.sm{padding:5px 12px;border-radius:10px}
 .dd-bk{position:absolute;inset:0;background:rgba(10,14,25,0);transition:background .22s}
 .ddp.sheet.open .dd-bk{background:rgba(10,14,25,.5)}
 .dd-sh{position:absolute;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--bd);box-shadow:0 14px 44px rgba(0,0,0,.3);overflow:hidden;color:var(--fg)}
-.ddp:not(.sheet) .dd-sh{border-radius:14px;max-height:340px;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s}
+.ddp:not(.sheet) .dd-sh{border-radius:14px;max-height:none;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s}
 .ddp:not(.sheet).open .dd-sh{opacity:1;transform:none}
 .ddp.sheet .dd-sh{left:0;right:0;bottom:0;max-height:78vh;border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .ddp.sheet.open .dd-sh{transform:none}
-.dd-hd{display:none;flex:none;padding:10px 20px 8px;text-align:center}
+.dd-hd{display:none;flex:none;padding:10px 20px 8px;text-align:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.dd-hd:active{cursor:grabbing}
 .ddp.sheet .dd-hd{display:block}
 .dd-hd::before{content:"";display:block;width:40px;height:4px;margin:0 auto 12px;border-radius:2px;background:var(--bd)}
 .dd-t{font-size:17px;font-weight:700}
-.dd-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 8px 10px;display:flex;flex-direction:column;gap:2px}
-.dd-o{display:flex;align-items:center;gap:12px;flex:none;width:100%;min-height:50px;margin:0;padding:10px 14px;border:0;border-radius:12px;background:transparent;color:var(--fg);font:inherit;font-size:16px;text-align:start;cursor:pointer}
+.dd-list{flex:1;min-height:0;max-height:calc(8*46px + 7*2px + 16px);overflow:auto;overscroll-behavior:contain;padding:6px 8px 10px;display:flex;flex-direction:column;gap:2px}
+.dd-list::-webkit-scrollbar{width:12px}
+.dd-list::-webkit-scrollbar-track{background:color-mix(in srgb,var(--mut) 14%,transparent);border-radius:10px;margin:6px 0}
+.dd-list::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mut) 55%,transparent);border-radius:10px;border:3px solid transparent;background-clip:padding-box;min-height:44px}
+@supports not selector(::-webkit-scrollbar){.dd-list{scrollbar-width:auto;scrollbar-color:var(--mut) transparent}}
+.dd-o{display:flex;align-items:center;gap:12px;flex:none;width:100%;min-height:46px;margin:0;padding:9px 14px;border:0;border-radius:12px;background:transparent;color:var(--fg);font:inherit;font-size:16px;text-align:start;cursor:pointer}
 .dd-o span{flex:1;line-height:1.6}
 .dd-o svg{width:20px;height:20px;flex:none;color:var(--ac);opacity:0}
 .dd-o:hover{background:var(--st)}
@@ -148,7 +154,7 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
   <div class="f"><label for="phs">نوع موتور</label><select id="phs"><option value="1">تک فاز</option><option value="3">سه فاز</option></select></div>
   <div class="f"><label for="wt">نوع سیم‌پیچی</label><select id="wt"><option value="1k" selected>یک‌لایه زنجیره‌ای</option><option value="1c">یک‌لایه هم‌مرکز</option><option value="2k">دولایه زنجیره‌ای</option><option value="2c">دولایه هم‌مرکز</option></select></div>
   <div class="f"><label for="rpm">سرعت (تعداد قطب)</label><select id="rpm"></select></div>
-  <div class="f"><label for="slots">تعداد شیار</label><select id="slots"></select><input type="number" id="slotsx" min="1" step="1" placeholder="تعداد شیار" style="display:none"></div>
+  <div class="f"><label for="slots">تعداد شیار</label><select id="slots"></select><input type="number" id="slotsx" min="2" step="2" placeholder="عدد زوج" style="display:none"><div id="slotserr" class="err" role="alert" style="display:none;font-size:14px;margin-top:4px">تعداد شیار دلخواه باید عدد زوج باشد.</div></div>
   <div class="f full" id="optbox"><label id="gtitle"></label><div id="gopts"></div></div>
   <div class="f full" id="gbox"><label>تعداد گروه‌بندی کلاف‌ها</label><div id="ggopts"></div></div>
   <div class="f full" id="custrow"><label for="cust">حالت دستی</label><label class="chk mtog" for="cust"><input type="checkbox" id="cust"><span class="sw" aria-hidden="true"></span><span class="mtx">وارد کردن گام کلاف ها بصورت دستی</span></label></div>
@@ -315,7 +321,9 @@ function conn_old(){
 }
 let curS=24;
 const COM={1:[12,16,18,24,28,32,36,40,48],3:[12,18,24,27,30,36,42,48,54,60,72,90,108]};
-function fillSlots(pick){const s=$('slots'),x=$('slotsx');
+function slotsOK(show){const x=$('slotsx');if(x.style.display=='none'){slotsErr(false);return true}const v=+x.value,ok=x.value!==''&&Number.isInteger(v)&&v>=2&&v%2==0;slotsErr(!ok&&show!==false);return ok}
+function slotsErr(on){const x=$('slotsx');$('slotserr').style.display=on?'':'none';if(on)x.setAttribute('aria-invalid','true');else x.removeAttribute('aria-invalid')}
+function fillSlots(pick){const s=$('slots'),x=$('slotsx');slotsErr(false);
  if(pick){if(s.value=='x'){x.style.display='';x.value=curS;x.focus()}else{curS=+s.value;x.style.display='none'}return}
  const one=rv('ph')=='1',P=6000/+$('rpm').value,m=one?1:3,
   L=[...new Set([1,2,3,4,5,6].map(q=>m*P*q).concat(COM[m]))].sort((a,b)=>a-b),inL=L.includes(curS);
@@ -339,8 +347,9 @@ function connOpts(){const sel=$('cmode'),prev=sel.value||'1',s=calc();let g=1,L=
  const v=O.some(o=>o[0]==prev)?prev:'1';
  sel.innerHTML=O.map(o=>`<option value="${o[0]}" ${o[0]==v?'selected':''}>${o[1]}</option>`).join('')}
 function ui(e){if(e&&e.target&&(e.target.id=='lw'||(e.target.closest&&e.target.closest('#cpk'))))return;if(e&&e.type=='change'&&e.target&&e.target.id!='cmode')clearAll();fillSlots(!!(e&&e.target&&e.target.id=='slots'));const cr=true,p3=rv('ph')=='3';$('suba').style.display=p3?'none':'';$('lblm').textContent=p3?'گام کلاف‌های هر فاز (برای هر سه فاز یکسان)':'سیم‌پیچ اصلی (گام هر کلاف)';$('custrow').style.display=cr?'':'none';$('custf').style.display=cr&&$('cust').checked?'':'none';['optbox','gbox'].forEach(id=>$(id).classList.toggle('off',$('cust').checked));opts();ggo();connOpts();cvis()}
+$('slotsx').addEventListener('change',e=>{if(!slotsOK(true))e.stopImmediatePropagation()});
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',ui));
-$('draw').onclick=()=>{hid.clear();draw()};$('vis').addEventListener('change',e=>{if(e.target.type!='checkbox')return;const p=+e.target.dataset.p;if(e.target.checked)hid.delete(p);else hid.add(p);drawKeep(cOn)});$('slotsx').addEventListener('input',()=>{curS=+$('slotsx').value||curS;clearAll()});$('gopts').addEventListener('change',()=>{clearAll();connOpts()});$('ggopts').addEventListener('change',()=>{clearAll();connOpts()});$('custf').addEventListener('input',clearAll);$('custf').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')clearAll()});$('cmode').addEventListener('change',()=>{if(cOn)draw(true)});$('cc').onclick=conn;
+$('draw').onclick=()=>{if(!slotsOK(true)){$('slotsx').focus();return}hid.clear();draw()};$('vis').addEventListener('change',e=>{if(e.target.type!='checkbox')return;const p=+e.target.dataset.p;if(e.target.checked)hid.delete(p);else hid.add(p);drawKeep(cOn)});$('slotsx').addEventListener('input',()=>{if(slotsOK()){curS=+$('slotsx').value;clearAll()}});$('gopts').addEventListener('change',()=>{clearAll();connOpts()});$('ggopts').addEventListener('change',()=>{clearAll();connOpts()});$('custf').addEventListener('input',clearAll);$('custf').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')clearAll()});$('cmode').addEventListener('change',()=>{if(cOn)draw(true)});$('cc').onclick=conn;
 $('clr').onclick=clearAll;
 function wrap(c,t,m){const L=[];let cur='';for(const w of t.split(' ')){const x=cur?cur+' '+w:w;if(c.measureText(x).width>m&&cur){L.push(cur);cur=w}else cur=x}if(cur)L.push(cur);return L}
 function mkpdf(im,w,h,pw,ph){const en=new TextEncoder(),parts=[],off=[];let len=0;const add=x=>{const b=typeof x=='string'?en.encode(x):x;parts.push(b);len+=b.length};
@@ -454,13 +463,23 @@ function open(s,b,title){clearTimeout(tm);cs=s;cb=b;dt.textContent=title;dl.text
  const sheet=innerWidth<640;ddp.classList.toggle('sheet',sheet);ddp.classList.remove('open');ddp.hidden=false;b.setAttribute('aria-expanded','true');
  if(sheet){document.documentElement.style.overflow='hidden';sh.style.cssText=''}
  else{const r=b.getBoundingClientRect(),w=Math.max(r.width,220);sh.style.width=w+'px';sh.style.left=Math.min(innerWidth-w-8,Math.max(8,r.left))+'px';sh.style.right='auto';sh.style.bottom='auto';let tp=r.bottom+6;const h=sh.offsetHeight;if(tp+h>innerHeight-8&&r.top-6-h>8)tp=r.top-6-h;sh.style.top=Math.max(8,tp)+'px'}
- requestAnimationFrame(()=>{ddp.classList.add('open');const on=dl.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})}
+ requestAnimationFrame(()=>{ddp.classList.add('open');const on=dl.querySelector('.on');dl.scrollTop=0;
+  if(on){const lr=dl.getBoundingClientRect(),or=on.getBoundingClientRect(),top=or.top-lr.top+dl.scrollTop,bot=top+or.height;
+   if(bot>dl.clientHeight)dl.scrollTop=bot-dl.clientHeight+8}})}
 ['phs','wt','rpm','slots','cmode'].forEach(id=>{const s=$(id),b=document.createElement('button'),sp=document.createElement('span');b.type='button';b.className='ddt';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.appendChild(sp);
  s.classList.add('nsel');s.tabIndex=-1;s.setAttribute('aria-hidden','true');s.insertAdjacentElement('afterend',b);
  const L=document.querySelector('label[for='+id+']'),sync=()=>{sp.textContent=lab(s)},title=()=>L?L.textContent.replace(/:$/,''):'';
  sync();new MutationObserver(sync).observe(s,{childList:true,subtree:true});s.addEventListener('change',sync);
  b.onclick=()=>{if(!ddp.hidden&&cb===b)close();else open(s,b,title())};
  if(L)L.addEventListener('click',e=>{e.preventDefault();b.click()})});
+(()=>{const hd=ddp.querySelector('.dd-hd');let y0=0,dy=0,t0=0,on=false,id=null;
+ hd.addEventListener('pointerdown',e=>{if(!ddp.classList.contains('sheet'))return;on=true;id=e.pointerId;y0=e.clientY;dy=0;t0=performance.now();try{hd.setPointerCapture(id)}catch(_){}sh.style.transition='none'});
+ hd.addEventListener('pointermove',e=>{if(!on)return;dy=Math.max(0,e.clientY-y0);sh.style.transform='translateY('+dy+'px)';ddp.querySelector('.dd-bk').style.background='rgba(10,14,25,'+(.5*(1-Math.min(1,dy/sh.offsetHeight)))+')'});
+ const end=()=>{if(!on)return;on=false;try{hd.releasePointerCapture(id)}catch(_){}
+  const v=dy/Math.max(1,performance.now()-t0),bk=ddp.querySelector('.dd-bk');
+  sh.style.transition='';bk.style.background='';
+  if(dy>sh.offsetHeight*.25||v>.6){sh.style.transform='';close()}else sh.style.transform=''};
+ hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end)})();
 $('ddbk').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w0){w0=innerWidth;close()}})})();
 const cpk=$('cpk'),cpsv=$('cpsv'),cphue=$('cphue'),CPI=['cpr','cpg','cpb','cphx'];
 let cpA=null,cpI=0,cpB=null,cH=0,cS=1,cV=1,cpRaf=0;
