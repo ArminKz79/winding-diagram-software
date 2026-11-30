@@ -51,10 +51,10 @@ button.sm{padding:5px 12px;border-radius:10px}
 @media (min-width:760px){.btns{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:65px;row-gap:10px}.bg{display:flex;gap:10px;width:calc(100% - var(--inset))}.bg button{flex:1 1 0;min-width:0}}
 #map{overflow-x:auto;direction:ltr;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:8px 0}
 #map svg{display:block;margin:0 auto}
-.zb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px}
-.zb button{padding:4px 10px;min-width:38px;font-size:14px;line-height:1.6;border-radius:10px;flex:none}
+.zb{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:4px;margin:0 0 8px}
+.zb button{padding:4px 8px;min-width:32px;font-size:14px;line-height:1.6;border-radius:10px;flex:none;white-space:nowrap}
 .zb #zin,.zb #zout{font-size:18px;line-height:1.3}
-.zb #zl{min-width:44px;text-align:center;font-size:15px;font-weight:700;color:var(--fg)}
+.zb #zl{min-width:0;padding:0 2px;text-align:center;font-size:15px;font-weight:700;color:var(--fg);white-space:nowrap}
 #info,#conn{font-size:14px;line-height:1.9}
 #conn>b{font-size:17px}
 .f>label:not(.chk)::after,.sub>label::after,#vlist>b::after,#conn>b::after{content:":"}
@@ -138,6 +138,7 @@ button.sm{padding:5px 12px;border-radius:10px}
 .cpk-in input{display:block;width:100%;min-width:0;height:44px;margin:0;padding:var(--pt,5px) 4px var(--pb,0px);box-sizing:border-box;text-align:center;font-size:16px;line-height:normal;font-family:inherit;font-variant-numeric:tabular-nums;background:var(--fld);color:var(--fg);border:1px solid var(--bd);border-radius:10px;outline:0;-webkit-appearance:none;appearance:none}
 .cpk-in input:focus{border-color:var(--ac)}
 .lwbox{flex:1 1 320px;max-width:460px}
+.shbox{flex:1 1 320px;max-width:460px}.shbox select{flex:1;min-width:0;width:auto}
 .lwbox input[type=range]{flex:1;min-width:120px;height:28px;margin:0;accent-color:var(--ac);cursor:pointer;direction:ltr;touch-action:pan-y}
 .lwv{min-width:34px;text-align:center;font-weight:700;color:var(--fg)}
 #cdef,#lwdef{margin:2px 3px}
@@ -178,6 +179,7 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
 .ct th{background:var(--st);font-weight:600;color:var(--mut);padding:6px 4px;border:1px solid var(--bd)}
 .ct td{padding:5px 4px;border:1px solid var(--bd)}.ct tr.g0 td{border-top:2px solid var(--mut)}
 .cdot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.rsel{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:14px;font-weight:700}.rsel button{padding:4px 14px;font-size:14px;border-radius:10px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
 .tbox{border:1px solid var(--bd);border-radius:12px;background:var(--fld);padding:10px;text-align:center}
 .tbox h4{margin:0 0 6px;font-size:15px}.tbox p{margin:6px 0 0;font-size:13px;color:var(--mut)}
@@ -190,7 +192,7 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
 .cv svg{width:16px;height:16px;fill:none;stroke:var(--cvc);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .xd>summary:hover{--cvb:#d6d9df}
 .xd[open]>summary{--cvb:#2b2f36;--cvc:#fff}
-.xd[open]>summary .cv svg{transform:rotate(-90deg)}
+.xd[open]>summary .cv svg{transform:translateY(1px) rotate(-90deg)}
 :root[data-theme="dark"] .xd>summary{--cvb:#2a2f38;--cvc:#c9ced8}
 :root[data-theme="dark"] .xd>summary:hover{--cvb:#353b46}
 :root[data-theme="dark"] .xd[open]>summary{--cvb:#e3e6eb;--cvc:#15181d}
@@ -219,11 +221,11 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
  <div class="btns"><div class="bg"><button id="draw"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>رسم نقشه</button><button id="cc" class="out"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>اتصال کلاف‌ها</button></div><div class="bg"><button id="clr" class="sec"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M10.5 11v5M13.5 11v5"/></svg>پاک کردن</button><button id="pdf"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>دانلود نقشه</button></div></div>
 </section>
 <section id="info" class="card"></section>
-<div id="zb" class="zb" style="display:none"><button type="button" class="out" id="zout" aria-label="کوچک‌نمایی">−</button><span id="zl">۱۰۰٪</span><button type="button" class="out" id="zin" aria-label="بزرگ‌نمایی">+</button><button type="button" class="out" id="zfit">متناسب با عرض</button><button type="button" class="out" id="z11">1:1</button><button type="button" class="out" id="png"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01"/></svg>دانلود تصویر</button></div>
+<div id="zb" class="zb" style="display:none"><button type="button" class="out" id="zout" aria-label="کوچک‌نمایی">−</button><span id="zl">۱۰۰٪</span><button type="button" class="out" id="zin" aria-label="بزرگ‌نمایی">+</button><button type="button" class="out" id="zfit">پیش‌فرض</button><button type="button" class="out" id="z11">1:1</button><button type="button" class="out" id="png"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01"/></svg>دانلود تصویر</button></div>
 <div id="map"></div>
 <section id="vis" style="display:none">
 <details class="card xd" id="cset"><summary><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 7L9.5 12L14.5 17"/></svg></span>تنظیمات نمایش دیاگرام</summary><div id="vlist"></div>
-   <div class="cbody"><div class="crow" id="cg1"></div><div class="crow" id="cg3"></div><div class="crow"><label class="cit lwbox" for="lw">ضخامت خطوط<input type="range" id="lw" min="1" max="5" step="0.1" value="2"><span id="lwv" class="lwv">۲٫۰</span></label></div><div><button type="button" class="sec sm" id="cdef">بازگشت به رنگ‌های پیش‌فرض</button> <button type="button" class="sec sm" id="lwdef">بازگشت به ضخامت پیش‌فرض</button></div></div>
+   <div class="cbody"><div class="crow" id="cg1"></div><div class="crow" id="cg3"></div><div class="crow" id="shrow"><label class="cit shbox" for="shsel">شکل کلاف<select id="shsel"><option value="def" selected>پیش‌فرض</option><option value="tri">مثلثی</option><option value="rnd">گرد</option><option value="hex">شش‌ضلعی</option><option value="rcn">گوشه‌گرد</option></select></label></div><div class="crow"><label class="cit lwbox" for="lw">ضخامت خطوط<input type="range" id="lw" min="1" max="5" step="0.1" value="2"><span id="lwv" class="lwv">۲٫۰</span></label></div><div><button type="button" class="sec sm" id="cdef">بازگشت به رنگ‌های پیش‌فرض</button> <button type="button" class="sec sm" id="lwdef">بازگشت به ضخامت پیش‌فرض</button></div></div>
   </details>
 </section>
 <div id="conn" class="card" style="margin-top:10px;display:none"></div>
@@ -310,8 +312,12 @@ function draw0(L){
  let s='';
  const X=i=>M+i*sw+sw/2;
 const GM={};coils.forEach(c=>{const s=(c.b-c.a+S)%S||S,k=c.p+','+c.k;GM[k]=Math.max(GM[k]||0,s)});
-for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,a=X(c.a-dd),b=X(c.b+dd),sp=(c.b-c.a+S)%S||S,T=cy-38,Y0=cy-12,ay=T-112*sp/gm,k1=`fill="none" stroke="${col[c.p]}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round"`;
- if(c.b<c.a)s+=`<polyline points="${a},${Y0} ${a},${T} ${a+sp*sw/2},${ay}" ${k1}/><polyline points="${b-sp*sw/2},${ay} ${b},${T} ${b},${Y0}" ${k1}/>`;
+let PO=20;const GL={};coils.forEach(c=>{const sp=(c.b-c.a+S)%S||S,k=c.p+','+c.k+','+sp;(GL[k]=GL[k]||[]).push(c)});Object.values(GL).forEach(g=>{g.sort((u,v)=>u.a-v.a);const q=g.length,stp=q>1?LW+7:0;if(q>1)PO=Math.max(PO,q*stp);g.forEach((c,j)=>{c.lv=stp*j})});
+for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,a=X(c.a-dd),b=X(c.b+dd),sp=(c.b-c.a+S)%S||S,Y0=cy-12,T=CSH=='def'?cy-38:Y0,ay=T-112*sp/gm,k1=`fill="none" stroke="${col[c.p]}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round"`;
+ if(CSH=='rcn'){const h=Math.max(24+88*sp/gm-PO*c.p-(c.lv||0),16),tp=Y0-h,wd=sp*sw,r=Math.min(10,wd/4,h/2),A=`A${r},${r} 0 0 1 `;if(c.b<c.a)s+=`<path d="M${a},${Y0} L${a},${tp+r} ${A}${a+r},${tp} L${a+wd/2},${tp}" ${k1}/><path d="M${b-wd/2},${tp} L${b-r},${tp} ${A}${b},${tp+r} L${b},${Y0}" ${k1}/>`;else s+=`<path d="M${a},${Y0} L${a},${tp+r} ${A}${a+r},${tp} L${b-r},${tp} ${A}${b},${tp+r} L${b},${Y0}" ${k1}/>`;continue}
+  if(CSH=='hex'){const h=Math.max(24+88*sp/gm-PO*c.p-(c.lv||0),16),tp=Y0-h,wd=sp*sw,cc=Math.min(h*.4,wd/4);if(c.b<c.a)s+=`<polyline points="${a},${Y0} ${a},${tp+cc} ${a+cc},${tp} ${a+wd/2},${tp}" ${k1}/><polyline points="${b-wd/2},${tp} ${b-cc},${tp} ${b},${tp+cc} ${b},${Y0}" ${k1}/>`;else s+=`<polyline points="${a},${Y0} ${a},${tp+cc} ${a+cc},${tp} ${b-cc},${tp} ${b},${tp+cc} ${b},${Y0}" ${k1}/>`;continue}
+  if(CSH=='rnd'){const ry=Y0-ay;if(c.b<c.a){const rx=sp*sw/2;s+=`<path d="M${a},${Y0} A${rx},${ry} 0 0 1 ${a+rx},${ay}" ${k1}/><path d="M${b-rx},${ay} A${rx},${ry} 0 0 1 ${b},${Y0}" ${k1}/>`}else s+=`<path d="M${a},${Y0} A${(b-a)/2},${ry} 0 0 1 ${b},${Y0}" ${k1}/>`;continue}
+  if(c.b<c.a)s+=`<polyline points="${a},${Y0} ${a},${T} ${a+sp*sw/2},${ay}" ${k1}/><polyline points="${b-sp*sw/2},${ay} ${b},${T} ${b},${Y0}" ${k1}/>`;
  else s+=`<polyline points="${a},${Y0} ${a},${T} ${(a+b)/2},${ay} ${b},${T} ${b},${Y0}" ${k1}/>`}
  for(let i=0;i<S;i++)s+=`<rect x="${M+i*sw}" y="${cy-12}" width="${sw}" height="24" fill="var(--st)" stroke="var(--bd)"/><text x="${X(i)}" y="${cy+5}" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">${i+1}</text>`;
  if(L){const d=two?.13:0,nph=ph==3?3:2,names=ph==3?[['U1','U2'],['V1','V2'],['W1','W2']]:[['U1','U2'],['Z1','Z2']],links=[],ends=[],grp=[];
@@ -335,17 +341,19 @@ for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,
   const R=6,GP=+(LW+2.2).toFixed(2),Y=cy+12,legs=[],hp=[],hopP=(x,yl,k)=>`<path d="M${x-R-3},${yl} L${x-R},${yl} A${R},${R} 0 0 1 ${x+R},${yl} L${x+R+3},${yl}" ${k}/>`;
   links.forEach(l=>{l.yl=y0+l.ln*LY;const lo=Math.min(...l.xs),hi=Math.max(...l.xs);(l.wrap?[hi,lo]:l.xs).forEach(x=>legs.push({x:X(x),y2:l.yl,id:l}))});
   names.forEach((n,p)=>{if(ends[p])ends[p].forEach(i=>legs.push({x:X(i),y2:ly,id:'L'+p+'_'+i}))});
+  const hs=[];links.forEach(l=>{const lo=Math.min(...l.xs),hi=Math.max(...l.xs);if(l.wrap)hs.push({x1:X(hi),x2:M+S*sw,y:l.yl,id:l},{x1:M,x2:X(lo),y:l.yl,id:l});else hs.push({x1:X(lo),x2:X(hi),y:l.yl,id:l})});
+  const vs=(x,ya,yb,own,s0)=>{const lo=Math.min(ya,yb),hi=Math.max(ya,yb),gp=[];hs.filter(g=>g.id!==own&&g.y>lo&&g.y<hi&&x>g.x1+1&&x<g.x2-1).map(g=>g.y).sort((u,v)=>u-v).forEach(y=>{const q=gp[gp.length-1];if(q&&y-GP<=q[1]+1)q[1]=y+GP;else gp.push([y-GP,y+GP])});if(ya>yb)gp.reverse();let o=s0?'M'+x+','+ya:'';gp.forEach(g=>{o+=ya<yb?' L'+x+','+g[0]+' M'+x+','+g[1]:' L'+x+','+g[1]+' M'+x+','+g[0]});return o+' L'+x+','+yb};
   const crs=(x1,x2,yl,own)=>{const r=[];legs.filter(g=>g.id!==own&&g.y2>yl&&g.x>x1+GP+1&&g.x<x2-GP-1).map(g=>g.x).sort((u,v)=>u-v).forEach(x=>{if(!r.length||x-r[r.length-1]>2*GP+1)r.push(x)});return r},crx=(x1,x2,yl,own)=>{const r=[];legs.filter(g=>g.id!==own&&g.y2>yl&&g.x>x1&&g.x<x2).map(g=>g.x).sort((u,v)=>u-v).forEach(x=>{if(!r.length||x-r[r.length-1]>1)r.push(x)});return r};
   const hd=(x2,yl,cr)=>cr.map(x=>' L'+(x-GP)+','+yl+' M'+(x+GP)+','+yl).join('')+' L'+x2+','+yl;
   const arw=(x1,x2,yl,dr,c,own)=>{const bd=[x1+4].concat(...crx(x1,x2,yl,own).map(x=>[x-GP-3,x+GP+3]),[x2-4]),sg=[];for(let i=0;i<bd.length;i+=2)sg.push([bd[i],bd[i+1]]);const ak=LW/2,hl=6*ak,hw=4.5*(.5+.5*ak),vs=sg.filter(g=>g[1]-g[0]>=2*hl+12),ok=vs.length>1?[vs[0],vs[vs.length-1]]:vs;return ok.map(g=>{const m=(g[0]+g[1])/2;return `<polygon points="${m-hl*dr},${yl-hw} ${m-hl*dr},${yl+hw} ${m+hl*dr},${yl}" fill="${c}"/>`}).join('')};
   links.forEach(l=>{const yl=l.yl,lo=Math.min(...l.xs),hi=Math.max(...l.xs),k2=`fill="none" stroke="${col[l.p]}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round"`;
-   if(l.wrap){const e1=M+S*sw,c1=crs(X(hi),e1,yl,l),c2=crs(M,X(lo),yl,l);
+   if(l.wrap){const e1=M+S*sw;
     
-    s+=`<path d="M${X(hi)},${Y} L${X(hi)},${yl}${hd(e1,yl,c1)}" ${k2}/><path d="M${M},${yl}${hd(X(lo),yl,c2)} L${X(lo)},${Y}" ${k2}/>`;if(l.xs.length==2){const wd=l.xs[0]>l.xs[1]?1:-1;s+=arw(X(hi),e1,yl,wd,col[l.p],l)+arw(M,X(lo),yl,wd,col[l.p],l)}return}
-   const x1=X(lo),x2=X(hi),cr=crs(x1,x2,yl,l);
-   s+=`<path d="M${x1},${Y} L${x1},${yl}${hd(x2,yl,cr)} L${x2},${Y}" ${k2}/>`+l.xs.filter(x=>x!==lo&&x!==hi).map(x=>`<path d="M${X(x)},${Y} L${X(x)},${yl}" ${k2}/>`).join('');
+    s+=`<path d="${vs(X(hi),Y,yl,l,1)} L${e1},${yl}" ${k2}/><path d="M${M},${yl} L${X(lo)},${yl}${vs(X(lo),yl,Y,l,0)}" ${k2}/>`;if(l.xs.length==2){const wd=l.xs[0]>l.xs[1]?1:-1;s+=arw(X(hi),e1,yl,wd,col[l.p],l)+arw(M,X(lo),yl,wd,col[l.p],l)}return}
+   const x1=X(lo),x2=X(hi);
+   s+=`<path d="${vs(x1,Y,yl,l,1)} L${x2},${yl}${vs(x2,yl,Y,l,0)}" ${k2}/>`+l.xs.filter(x=>x!==lo&&x!==hi).map(x=>`<path d="${vs(X(x),Y,yl,l,1)}" ${k2}/>`).join('');
    if(l.xs.length==2)s+=arw(x1,x2,yl,l.xs[1]>l.xs[0]?1:-1,col[l.p],l);else if(l.t!==undefined){const u=[...new Set(l.xs)].sort((a,b)=>a-b);for(let i=0;i+1<u.length;i++){const aw=(u[i]+u[i+1])/2>l.t?1:-1;s+=arw(X(u[i]),X(u[i+1]),yl,l.bus?-aw:aw,col[l.p],l)}}});
-  names.forEach((n,p)=>{if(!ends[p])return;[[ends[p][0],n[0],0],[ends[p][1],n[1],1]].forEach(([i,t,e])=>{const ax=X(i),ak=LW/2,th=5*ak,tw=4.5*(.5+.5*ak),ay=ly-8-th;s+=`<line x1="${ax}" y1="${Y}" x2="${ax}" y2="${ly}" stroke="${col[p]}" stroke-width="${LW}" stroke-linecap="round"/><polygon points="${e?`${ax-tw},${ay-th} ${ax+tw},${ay-th} ${ax},${ay+th}`:`${ax-tw},${ay+th} ${ax+tw},${ay+th} ${ax},${ay-th}`}" fill="${col[p]}"/><text x="${ax}" y="${ly+22}" text-anchor="middle" font-size="16" font-weight="bold" fill="${col[p]}">${t}</text>`})});s+=hp.join('')}
+  names.forEach((n,p)=>{if(!ends[p])return;[[ends[p][0],n[0],0],[ends[p][1],n[1],1]].forEach(([i,t,e])=>{const ax=X(i),ak=LW/2,th=5*ak,tw=4.5*(.5+.5*ak),ay=ly-8-th;s+=`<path d="${vs(ax,Y,ly,'L'+p+'_'+i,1)}" fill="none" stroke="${col[p]}" stroke-width="${LW}" stroke-linecap="round"/><polygon points="${e?`${ax-tw},${ay-th} ${ax+tw},${ay-th} ${ax},${ay+th}`:`${ax-tw},${ay+th} ${ax+tw},${ay+th} ${ax},${ay-th}`}" fill="${col[p]}"/><text x="${ax}" y="${ly+22}" text-anchor="middle" font-size="16" font-weight="bold" fill="${col[p]}">${t}</text>`})});s+=hp.join('')}
  st.h=H;st.w=W;$('map').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn,Tahoma,sans-serif">`+s+'</svg>';$('zb').style.display='flex';zoomApply();
  $('vlist').innerHTML='<b>نمایش سیم‌پیچ‌ها</b>'+nm.slice(0,ph==3?3:2).map((n,p)=>`<label class="chk"><input type="checkbox" data-p="${p}" ${hid.has(p)?'':'checked'}><span class="dot" style="background:${col[p]}"></span>${n}</label>`).join('');$('vis').style.display='';
  const leg=nm.slice(0,ph==3?3:2).map((n,i)=>`<span class="dot" style="background:${col[i]}"></span>${n}`).join(' &nbsp; ');
@@ -356,7 +364,7 @@ for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,
  st.ipl=ipl;st.ip=ipl.map(([l,v])=>l+': '+v).join(' | ');
  $('info').innerHTML=ipl.map(([l,v])=>l+': <b>'+v+'</b>').join(' | ')+`<br>${leg}${cOn&&st.cm?' | سربندی: <b>'+st.cm+'</b>'+(st.ct?' | '+st.ct:''):''}${st.warn?'<br><span class="err">'+st.warn+'</span>':''}${st.emp&&st.emp.length?'<br><span class="err">⚠ شیارهای خالی: '+st.emp.join('، ')+'</span>':''}`;
 }
-let LW=2;let cOn=false;const hid=new Set(),vis=p=>!hid.has(p);
+let LW=2;let CSH='def';let cOn=false;const hid=new Set(),vis=p=>!hid.has(p);
 function clearAll(){st=null;zfit=true;$('zb').style.display='none';cOn=false;hid.clear();$('map').innerHTML='';$('info').innerHTML='';$('vis').style.display='none';$('conn').style.display='none';$('cc').classList.remove('on')}
 function conn(){draw(!cOn)}
 function conn_old(){
@@ -399,7 +407,7 @@ function connOpts(){const sel=$('cmode'),prev=sel.value||'1',s=calc();let g=1,L=
  const O=[];L.forEach(a=>{if(a==1||a==g)O.push([String(a),a==1?'سری (۱ مسیر)':'پارالل ('+a+' مسیر)']);else{O.push([String(a),'ترکیبی سری-موازی ('+a+' مسیر، هر مسیر '+(g/a)+' گروه مجاور)']);O.push([a+':h','نیمه‌پارالل '+a+' پایه (پل‌کشی، هر مسیر '+(g/a)+' گروه هم‌فاصله)'])}});
  const v=O.some(o=>o[0]==prev)?prev:'1';
  sel.innerHTML=O.map(o=>`<option value="${o[0]}" ${o[0]==v?'selected':''}>${o[1]}</option>`).join('')}
-function ui(e){if(e&&e.target&&(e.target.id=='lw'||(e.target.closest&&e.target.closest('#cpk'))))return;if(e&&e.type=='change'&&e.target&&e.target.id!='cmode')clearAll();fillSlots(!!(e&&e.target&&e.target.id=='slots'));const cr=true,p3=rv('ph')=='3';$('suba').style.display=p3?'none':'';$('lblm').textContent=p3?'گام کلاف‌های هر فاز (برای هر سه فاز یکسان)':'سیم‌پیچ اصلی (گام هر کلاف)';$('custrow').style.display=cr?'':'none';$('custf').style.display=cr&&$('cust').checked?'':'none';['optbox','gbox'].forEach(id=>$(id).classList.toggle('off',$('cust').checked));opts();ggo();connOpts();cvis()}
+function ui(e){if(e&&e.target&&(e.target.id=='lw'||e.target.id=='shsel'||(e.target.closest&&e.target.closest('#cpk'))))return;if(e&&e.type=='change'&&e.target&&e.target.id!='cmode')clearAll();fillSlots(!!(e&&e.target&&e.target.id=='slots'));const cr=true,p3=rv('ph')=='3';$('suba').style.display=p3?'none':'';$('lblm').textContent=p3?'گام کلاف‌های هر فاز (برای هر سه فاز یکسان)':'سیم‌پیچ اصلی (گام هر کلاف)';$('custrow').style.display=cr?'':'none';$('custf').style.display=cr&&$('cust').checked?'':'none';['optbox','gbox'].forEach(id=>$(id).classList.toggle('off',$('cust').checked));opts();ggo();connOpts();cvis()}
 $('slotsx').addEventListener('change',e=>{if(!slotsOK(true))e.stopImmediatePropagation()});
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',ui));
 $('draw').onclick=()=>{if(!slotsOK(true)){$('slotsx').focus();return}hid.clear();draw()};$('vis').addEventListener('change',e=>{if(e.target.type!='checkbox')return;const p=+e.target.dataset.p;if(e.target.checked)hid.delete(p);else hid.add(p);drawKeep(cOn)});$('slotsx').addEventListener('input',()=>{if(slotsOK()){curS=+$('slotsx').value;clearAll()}});$('gopts').addEventListener('change',()=>{clearAll();connOpts()});$('ggopts').addEventListener('change',()=>{clearAll();connOpts()});$('custf').addEventListener('input',clearAll);$('custf').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')clearAll()});$('cmode').addEventListener('change',()=>{if(cOn)draw(true)});$('cc').onclick=conn;
@@ -426,7 +434,7 @@ async function encodeCanvas(cv){
  const b=atob(cv.toDataURL('image/jpeg',.98).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  return{data:u,filter:'DCTDecode'}}
 function saveBlob(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000)}
-async function pdf(){
+async function pdf(asPng){asPng=asPng===true;
  if(!st||st.err||!$('map').innerHTML){$('info').innerHTML='<span class="err">نقشه‌ای رسم نشده است.</span>';return}
  const was=cOn;draw(true);if(st.err){draw(was);return}
  let dl=null;try{dl=window.claude?await claude.use('downloads'):null}catch(_){}
@@ -436,45 +444,44 @@ async function pdf(){
   const svg0=$('map').innerHTML.replace(/^(<svg[^>]*?)\sstyle="[^"]*"/,'$1').replace(/var\(--st\)/g,'#eef0f3').replace(/var\(--bd\)/g,'#999').replace(/var\(--fg\)/g,'#000');
   let bb={x:0,y:0,width:W,height:H};
   try{const r=$('map').querySelector('svg').getBBox();if(r.width>0&&r.height>0)bb={x:r.x-4,y:r.y-4,width:r.width+8,height:r.height+8}}catch(_){}
-  const mc=document.createElement('canvas').getContext('2d');mc.font='12px '+FN;
-  const T=M+26,I0=T+48;
-  const pad=14,LH=22,cardY=T+46,col=st.ph==3?C3:C1,nm=st.ph==3?N3:N1;
-  const aw=a=>{if(a.dot)return 13;mc.font=(a.b?'bold ':'')+'12px '+FN;return mc.measureText(a.t).width};
+  const mc=document.createElement('canvas').getContext('2d');mc.font='10px '+FN;
+    const pad=11,LH=16,col=st.ph==3?C3:C1,nm=st.ph==3?N3:N1;
+  const aw=a=>{if(a.dot)return 13;mc.font=(a.b?'bold ':'')+'10px '+FN;return mc.measureText(a.t).width};
   const rich=maxW=>{const parts=[];(st.ipl||[]).forEach(([l,v],i)=>{if(i)parts.push({t:' | '});parts.push({t:l+': '},{t:String(v),b:1})});
-   parts.push({nl:1});nm.forEach((n,i)=>{parts.push({dot:col[i],pre:i?14:0},{t:n})});
+   parts.push({t:' | '});nm.forEach((n,i)=>{parts.push({dot:col[i],pre:i?12:4},{t:n})});
    if(st.cm){parts.push({t:' | سربندی: '},{t:st.cm,b:1});if(st.ct)parts.push({t:' | '+st.ct})}
    if(st.warn)parts.push({nl:1},{t:st.warn,c:'#dc2626'});
    if(st.emp&&st.emp.length)parts.push({nl:1},{t:'⚠ شیارهای خالی: '+st.emp.join('، '),c:'#dc2626'});
    const atoms=[];let ps=false;
    parts.forEach(q=>{if(q.nl){atoms.push({nl:1});ps=false;return}if(q.dot){atoms.push({dot:q.dot,pre:q.pre});ps=false;return}
     q.t.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){ps=true;return}atoms.push({t:w,b:q.b,c:q.c,sp:ps});ps=false})});
-   mc.font='12px '+FN;const spW=mc.measureText(' ').width,L=[[]];let cx=0;
+   mc.font='10px '+FN;const spW=mc.measureText(' ').width,L=[[]];let cx=0;
    atoms.forEach(a=>{if(a.nl){L.push([]);cx=0;return}const ln=L[L.length-1];a.w=aw(a);const gp=ln.length?(a.sp?spW:0)+(a.pre||0):0;
     if(ln.length&&cx+gp+a.w>maxW){L.push([a]);a.gap=0;cx=a.w}else{a.gap=gp;ln.push(a);cx+=gp+a.w}});
    return L};
-  const lay=(PW,PH)=>{const cw=PW-2*M,Li=rich(cw-2*pad),cardH=Li.length*LH+2*pad-6,top=cardY+cardH+24,bot=PH-M;
-   const s=Math.max(.05,Math.min(cw/bb.width,(bot-top)/bb.height,1.5));
-   return{PW,PH,Li,cardH,s,x:PW/2-(bb.x+bb.width/2)*s,y:(top+bot)/2-(bb.y+bb.height/2)*s}};
+  const lay=(PW,PH)=>{const cw=PW-2*M,Li=rich(cw-2*pad),cardH=Li.length*LH+2*pad-4,hdr=20+28+18,gap=28,avail=PH-2*M-hdr-cardH-gap;
+   const s=Math.max(.05,Math.min(cw/bb.width,avail/bb.height,1.5)),tot=hdr+cardH+gap+bb.height*s,oy=Math.max(M,(PH-tot)/2),T=oy+20,cardY=oy+hdr,top=cardY+cardH+gap;
+   return{PW,PH,Li,cardH,s,T,cardY,x:PW/2-(bb.x+bb.width/2)*s,y:top-bb.y*s}};
   const la=lay(841.89,595.28),lb=lay(595.28,841.89),Lo=lb.s>la.s*1.15?lb:la;
-  const{PW,PH,Li,cardH,s}=Lo,dw=W*s,dh=H*s;
+  const{PW,PH,Li,cardH,s,T,cardY}=Lo,dw=W*s,dh=H*s;
   let enc=null,cw=0,ch=0;
   for(const dpi of[300,200,150]){try{
    const k=dpi/72;cw=Math.round(PW*k);ch=Math.round(PH*k);
    const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg0.replace(/^<svg width="[^"]*" height="[^"]*"/,'<svg width="'+Math.round(dw*k)+'" height="'+Math.round(dh*k)+'"'))});
    const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');
    g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.fillStyle='#000';g.direction='rtl';
-   g.textAlign='center';g.font='bold 26px '+FN;g.fillText('دیاگرام الکتروموتور',PW/2,T);{const ot=id=>{const e=$(id);return e&&e.selectedIndex>=0?e.options[e.selectedIndex].text.trim():''};const sub=['phs','wt','rpm','slots'].map(ot).filter(Boolean).join('  ·  ');g.font='14px '+FN;g.fillStyle='#5b6577';g.fillText(sub,PW/2,T+24);g.fillStyle='#000'}
+   g.textAlign='center';g.font='bold 20px '+FN;g.fillText('دیاگرام الکتروموتور',PW/2,T);{const ot=id=>{const e=$(id);return e&&e.selectedIndex>=0?e.options[e.selectedIndex].text.trim():''};const sub=['phs','wt','rpm','slots'].map(ot).filter(Boolean).join('  ·  ');g.font='13px '+FN;g.fillStyle='#5b6577';g.fillText(sub,PW/2,T+28);g.fillStyle='#000'}
    {const rx=M,ry=cardY,rw=PW-2*M,r=10;g.beginPath();g.moveTo(rx+r,ry);g.arcTo(rx+rw,ry,rx+rw,ry+cardH,r);g.arcTo(rx+rw,ry+cardH,rx,ry+cardH,r);g.arcTo(rx,ry+cardH,rx,ry,r);g.arcTo(rx,ry,rx+rw,ry,r);g.closePath();g.fillStyle='#fff';g.fill();g.strokeStyle='#d5dbe7';g.lineWidth=1;g.stroke();
-   g.textAlign='right';Li.forEach((ln,i)=>{let x=PW-M-pad;const by=cardY+pad+i*LH+LH/2-1;ln.forEach(a=>{x-=a.gap;if(a.dot){g.fillStyle=a.dot;g.beginPath();g.arc(x-4.5,by-4,4.5,0,7);g.fill()}else{g.font=(a.b?'bold ':'')+'12px '+FN;g.fillStyle=a.c||'#161a22';g.fillText(a.t,x,by)}x-=a.w})})}
+   g.textAlign='right';Li.forEach((ln,i)=>{let x=PW-M-pad;const by=cardY+pad+i*LH+LH/2-1;ln.forEach(a=>{x-=a.gap;if(a.dot){g.fillStyle=a.dot;g.beginPath();g.arc(x-4.5,by-4,4.5,0,7);g.fill()}else{g.font=(a.b?'bold ':'')+'10px '+FN;g.fillStyle=a.c||'#161a22';g.fillText(a.t,x,by)}x-=a.w})})}
    g.drawImage(img,Lo.x,Lo.y,dw,dh);
    
-   enc=await encodeCanvas(cv);break}catch(_){enc=null}}
+   if(asPng){enc={png:await new Promise(r=>cv.toBlob(r,'image/png'))};if(!enc.png)throw 0}else enc=await encodeCanvas(cv);break}catch(_){enc=null}}
   if(!enc)throw new Error('encode');
-  const blob=mkpdf(enc,cw,ch,+PW.toFixed(2),+PH.toFixed(2));
-  const fn=`winding-${P}pole-${S}slot.pdf`;if(dl)await dl.save({filename:fn,data:blob});else saveBlob(blob,fn);
+  const blob=asPng?enc.png:mkpdf(enc,cw,ch,+PW.toFixed(2),+PH.toFixed(2));
+  const fn=`winding-${P}pole-${S}slot.`+(asPng?'png':'pdf');if(dl)await dl.save({filename:fn,data:blob});else saveBlob(blob,fn);
  }catch(e){if(!e||e.code!=='declined')alert('ساخت PDF ناموفق بود.')}finally{draw(was)}
 }
-$('pdf').onclick=pdf;
+$('pdf').onclick=()=>pdf(false);
 function addRow(id,v){const r=document.createElement('span');r.className='cr';r.innerHTML='۱ به <input type="number" min="2" value="'+v+'"><button type="button" class="sec sm x">×</button>';r.querySelector('.x').onclick=()=>{if($(id).children.length>1)r.remove()};$(id).appendChild(r)}
 addRow('mrows','');addRow('arows','');
 $('madd').onclick=()=>{const l=$('mrows').lastElementChild;addRow('mrows',l?l.querySelector('input').value:'')};
@@ -505,6 +512,7 @@ $('cset').addEventListener('input',e=>{const t=e.target;if(t.type!='color')retur
 $('cdef').onclick=()=>{DEF1.forEach((c,i)=>C1[i]=c);DEF3.forEach((c,i)=>C3[i]=c);cpClose();buildCols();if(st&&!st.err)drawKeep(cOn)};
 const LW0=LW,lwShow=()=>{$('lwv').textContent=(+$('lw').value).toLocaleString('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1})};
 $('lw').addEventListener('input',()=>{LW=+$('lw').value;lwShow();if(st&&!st.err)drawKeep(cOn)});
+$('shsel').addEventListener('change',()=>{CSH=$('shsel').value;if(st&&!st.err)drawKeep(cOn)});
 $('lwdef').onclick=()=>{LW=LW0;$('lw').value=LW0;lwShow();if(st&&!st.err)drawKeep(cOn)};
 (()=>{const ddp=$('ddp'),sh=ddp.querySelector('.dd-sh'),dl=$('ddl'),dt=$('ddt');let cs=null,cb=null,tm=0;
 const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -606,11 +614,14 @@ function table(){const{coils,S,ph}=st,nm=ph==3?N3:N1,col=ph==3?C3:C1;let h='<div
  $('ctab').innerHTML=h+'</div></div>'}
 const T=(x,y,t,c)=>`<g><circle cx="${x}" cy="${y}" r="13" fill="var(--card)" stroke="${c||'var(--fg)'}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="${c||'var(--fg)'}"/><text x="${x}" y="${y+31}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">${t}</text></g>`;
 const BAR=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b45309" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;
-function term(){const ph=st.ph,col=ph==3?C3:C1;let h='<div class="tgrid">';
- if(ph==3){const box=(title,links,note)=>{let g=`<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="228" height="138" rx="12" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;
+let rot='r';const RN={r:'راست‌گرد',l:'چپ‌گرد'};
+function term(){const ph=st.ph,col=ph==3?C3:C1,rn=RN[rot];let h=`<div class="rsel" role="group" aria-label="جهت گردش"><span>جهت گردش:</span>${['r','l'].map(k=>`<button type="button" class="out${rot==k?' on':''}" data-rot="${k}" aria-pressed="${rot==k}">${RN[k]}</button>`).join('')}</div><div class="tgrid">`;
+ if(ph==3){const box=(title,links,note)=>{let g=`<svg viewBox="0 0 240 172" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="228" height="160" rx="12" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;
    const top=[['W2',2],['U2',0],['V2',1]],bot=[['U1',0],['V1',1],['W1',2]],xs=[60,120,180];
    g+=links;top.forEach(([t,p],i)=>g+=T(xs[i],38,t,col[p]));bot.forEach(([t,p],i)=>g+=T(xs[i],98,t,col[p]));
-   return `<div class="tbox"><h4>${title}</h4>${g}</svg><p>${note}</p></div>`};
+   (rot=='l'?['L1','L3','L2']:['L1','L2','L3']).forEach((t,i)=>g+=`<text x="${xs[i]}" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="${rot=='l'&&i>0?'var(--ac)':'var(--fg)'}" font-family="Vazirmatn,Tahoma">${t}</text>`);
+   const rnote=rot=='l'?'چپ‌گرد: جای دو فاز شبکه عوض شده؛ L1 به U1، L3 به V1 و L2 به W1.':'راست‌گرد: فازهای شبکه به ترتیب L1 به U1، L2 به V1 و L3 به W1.';
+   return `<div class="tbox"><h4>${title} — ${rn}</h4>${g}</svg><p>${note}</p><p>${rnote}</p></div>`};
   h+=box('اتصال ستاره (Y)',BAR(60,38,180,38),'سه سر بالا (W2، U2، V2) با یک تسمه به هم وصل می‌شوند؛ برق سه‌فاز به U1، V1 و W1.');
   h+=box('اتصال مثلث (Δ)',BAR(60,38,60,98)+BAR(120,38,120,98)+BAR(180,38,180,98),'سه تسمه‌ی عمودی: U1–W2، V1–U2، W1–V2؛ برق سه‌فاز به U1، V1 و W1.');
  }else{let g=`<svg viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="248" height="158" rx="12" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;
@@ -618,18 +629,19 @@ function term(){const ph=st.ph,col=ph==3?C3:C1;let h='<div class="tgrid">';
   // capacitor between U1 and Z1 on top
   g+=`<path d="M50 30 V18 H95" fill="none" stroke="var(--fg)" stroke-width="2"/><line x1="95" y1="8" x2="95" y2="28" stroke="var(--fg)" stroke-width="2.5"/><line x1="103" y1="8" x2="103" y2="28" stroke="var(--fg)" stroke-width="2.5"/><path d="M103 18 H170 V30" fill="none" stroke="var(--fg)" stroke-width="2"/><text x="99" y="44" text-anchor="middle" font-size="11" fill="var(--mut)" font-family="Vazirmatn,Tahoma">خازن</text>`;
   g+=BAR(50,110,170,110);
-  g+=T(50,58,'U1',col[0])+T(170,58,'Z1',col[1])+T(50,110,'U2',col[0])+T(170,110,'Z2',col[1]);
+  g+=T(50,58,'U1',col[0])+T(170,58,rot=='l'?'Z2':'Z1',col[1])+T(50,110,'U2',col[0])+T(170,110,rot=='l'?'Z1':'Z2',col[1]);
   
   g+=`<path d="M37 58 H18" stroke="var(--fg)" stroke-width="2"/><text x="14" y="62" font-size="12" font-weight="700" fill="var(--fg)" text-anchor="end" font-family="Vazirmatn,Tahoma"></text><path d="M110 110 V150" stroke="var(--fg)" stroke-width="2"/><text x="118" y="154" font-size="12" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">N (نول)</text><text x="22" y="52" font-size="12" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">L</text>`;
-  h+=`<div class="tbox"><h4>اتصال معمول موتور تک‌فاز خازنی</h4>${g}</svg><p>فاز (L) به U1؛ خازن بین U1 و Z1؛ U2 و Z2 با هم به نول (N). برای چپ‌گرد کردن، جای سرهای Z1 و Z2 عوض می‌شود.</p></div>`}
+  h+=`<div class="tbox"><h4>اتصال معمول موتور تک‌فاز خازنی — ${rn}</h4>${g}</svg><p>${rot=='l'?'فاز (L) به U1؛ خازن بین U1 و Z2؛ U2 و Z1 با هم به نول (N). برای چپ‌گرد شدن، جای سرهای Z1 و Z2 نسبت به حالت راست‌گرد عوض شده است.':'فاز (L) به U1؛ خازن بین U1 و Z1؛ U2 و Z2 با هم به نول (N). برای چپ‌گرد کردن، جای سرهای Z1 و Z2 عوض می‌شود.'}</p></div>`}
  $('term').innerHTML=h+'</div>'}
+$('term').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rot]');if(!b||b.dataset.rot==rot||!st||st.err)return;rot=b.dataset.rot;term()});
 const od=window.draw0;
 window.draw0=function(L){od(L);const ok=st&&!st.err&&$('map').innerHTML;$('xtra').style.display=ok?'':'none';if(!ok)return;try{table();term()}catch(e){console.error(e)}animate()};
 const oc=window.clearAll;window.clearAll=function(){oc.apply(this,arguments);$('xtra').style.display='none'};
 $('clr').onclick=window.clearAll;
 // no animation during PDF capture
-const op=$('pdf').onclick;$('pdf').onclick=async e=>{noAnim=true;try{await op(e)}finally{noAnim=false}};
-$('png').onclick=async()=>{if(!$('map').querySelector('svg'))return;const was=cOn;noAnim=true;try{draw(true);if(st.err){draw(was);return}await pngGo()}finally{draw(was);noAnim=false}};
+const op=$('pdf').onclick;$('pdf').onclick=async e=>{noAnim=true;try{await op()}finally{noAnim=false}};
+$('png').onclick=async()=>{noAnim=true;try{await pdf(true)}finally{noAnim=false}};
 const pngGo=async()=>{const sv=$('map').querySelector('svg');if(!sv)return;
  try{await document.fonts.load('bold 13px Vazirmatn')}catch(_){}
  const W=+sv.getAttribute('width'),H=+sv.getAttribute('height'),k=2,pad=30,head=70;
