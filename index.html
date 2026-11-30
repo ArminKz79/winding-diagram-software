@@ -173,8 +173,8 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
 .mmsg{display:none;color:#dc2626;font-size:13px;margin-top:6px}.f.miss>.mmsg{display:block}
 #png{display:inline-flex;align-items:center;gap:6px}#png .bi{width:16px;height:16px}
 .xd{margin-top:10px}.xd>summary{cursor:pointer;font-weight:700;font-size:17px}
-.ctw{overflow-x:auto;margin-top:10px}.ctg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
-.ct{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.ctw{overflow-x:auto;margin-top:10px}.ctg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}
+.ct{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;text-align:center}.ct th,.ct td{white-space:nowrap}
 .ct caption{caption-side:top;text-align:start;font-weight:700;padding:4px 2px 8px}.ct caption .cdot{margin-inline-end:6px;vertical-align:middle}
 .ct th{background:var(--st);font-weight:600;color:var(--mut);padding:6px 4px;border:1px solid var(--bd)}
 .ct td{padding:5px 4px;border:1px solid var(--bd)}.ct tr.g0 td{border-top:2px solid var(--mut)}
@@ -313,7 +313,7 @@ function draw0(L){
  const X=i=>M+i*sw+sw/2;
 const GM={};coils.forEach(c=>{const s=(c.b-c.a+S)%S||S,k=c.p+','+c.k;GM[k]=Math.max(GM[k]||0,s)});
 let PO=20;const GL={};coils.forEach(c=>{const sp=(c.b-c.a+S)%S||S,k=c.p+','+c.k+','+sp;(GL[k]=GL[k]||[]).push(c)});Object.values(GL).forEach(g=>{g.sort((u,v)=>u.a-v.a);const q=g.length,stp=q>1?10:0;if(q>1)PO=Math.max(PO,q*stp);g.forEach((c,j)=>{c.lv=stp*j})});
-for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,a=X(c.a-dd),b=X(c.b+dd),sp=(c.b-c.a+S)%S||S,Y0=cy-12,T=CSH=='def'?cy-38:Y0,ay=T-112*sp/gm,k1=`fill="none" stroke="${col[c.p]}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round"`;
+for(const c of coils.filter(c=>vis(c.p))){const gm=GM[c.p+','+c.k],dd=two?.13:0,a=X(c.a-dd),b=X(c.b+dd),sp=(c.b-c.a+S)%S||S,Y0=cy-12,T=CSH=='def'?cy-38:Y0,ay=T-112*sp/gm,k1=`data-ci="${coils.indexOf(c)}" fill="none" stroke="${col[c.p]}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round"`;
  if(CSH=='rcn'){const h=Math.max(24+88*sp/gm-PO*(ph==3?[0,2,1][c.p]:c.p)-(c.lv||0),16),tp=Y0-h,wd=sp*sw,r=Math.min(10,wd/4,h/2),A=`A${r},${r} 0 0 1 `;if(c.b<c.a)s+=`<path d="M${a},${Y0} L${a},${tp+r} ${A}${a+r},${tp} L${a+wd/2},${tp}" ${k1}/><path d="M${b-wd/2},${tp} L${b-r},${tp} ${A}${b},${tp+r} L${b},${Y0}" ${k1}/>`;else s+=`<path d="M${a},${Y0} L${a},${tp+r} ${A}${a+r},${tp} L${b-r},${tp} ${A}${b},${tp+r} L${b},${Y0}" ${k1}/>`;continue}
   if(CSH=='hex'){const h=Math.max(24+88*sp/gm-PO*(ph==3?[0,2,1][c.p]:c.p)-(c.lv||0),16),tp=Y0-h,wd=sp*sw,cc=Math.min(h*.4,wd/4);if(c.b<c.a)s+=`<polyline points="${a},${Y0} ${a},${tp+cc} ${a+cc},${tp} ${a+wd/2},${tp}" ${k1}/><polyline points="${b-wd/2},${tp} ${b-cc},${tp} ${b},${tp+cc} ${b},${Y0}" ${k1}/>`;else s+=`<polyline points="${a},${Y0} ${a},${tp+cc} ${a+cc},${tp} ${b-cc},${tp} ${b},${tp+cc} ${b},${Y0}" ${k1}/>`;continue}
   if(CSH=='rnd'){const ry=Y0-ay;if(c.b<c.a){const rx=sp*sw/2;s+=`<path d="M${a},${Y0} A${rx},${ry} 0 0 1 ${a+rx},${ay}" ${k1}/><path d="M${b-rx},${ay} A${rx},${ry} 0 0 1 ${b},${Y0}" ${k1}/>`}else s+=`<path d="M${a},${Y0} A${(b-a)/2},${ry} 0 0 1 ${b},${Y0}" ${k1}/>`;continue}
@@ -609,30 +609,29 @@ function animate(){if(noAnim||reduce)return;const sv=$('map').querySelector('svg
   try{e.animate([{strokeDasharray:L+' '+L,strokeDashoffset:L},{strokeDasharray:L+' '+L,strokeDashoffset:0}],{duration:650,delay:Math.min(i*6,400),easing:'ease-out',fill:'backwards'})}catch(_){}})}
 function table(){const{coils,S,ph}=st,nm=ph==3?N3:N1,col=ph==3?C3:C1;let h='<div class="ctw"><div class="ctg">';
  for(let p=0;p<(ph==3?3:2);p++){const cs=coils.filter(c=>c.p==p);if(!cs.length)continue;const ks=[...new Set(cs.map(c=>c.k))].sort((a,b)=>a-b);let n=0;
-  h+=`<table class="ct"><caption><span class="cdot" style="background:${col[p]}"></span>${nm[p]} — ${fa2(cs.length)} کلاف</caption><thead><tr><th>کلاف</th><th>گروه</th><th>شیار شروع</th><th>شیار پایان</th><th>گام</th></tr></thead><tbody>`;
-  ks.forEach((k,g)=>{cs.filter(c=>c.k==k).forEach((c,j)=>{n++;const y=((c.b-c.a)%S+S)%S;h+=`<tr${j==0&&g?' class="g0"':''}><td>${fa2(n)}</td><td>${fa2(g+1)}</td><td>${fa2(c.a+1)}</td><td>${fa2(c.b+1)}</td><td>${fa2(y)}</td></tr>`})});
+  h+=`<table class="ct"><caption><span class="cdot" style="background:${col[p]}"></span>${nm[p]} — ${fa2(cs.length)} کلاف</caption><thead><tr><th>کلاف</th><th>گروه</th><th>شیار شروع</th><th>شیار پایان</th><th>گام کلاف</th><th>گام</th></tr></thead><tbody>`;
+  ks.forEach((k,g)=>{cs.filter(c=>c.k==k).forEach((c,j)=>{n++;const y=((c.b-c.a)%S+S)%S;h+=`<tr${j==0&&g?' class="g0"':''} data-ci="${coils.indexOf(c)}"><td>${fa2(n)}</td><td>${fa2(g+1)}</td><td>${fa2(c.a+1)}</td><td>${fa2(c.b+1)}</td><td>${fa2(c.a+1)} به ${fa2(c.b+1)}</td><td>${fa2(y)}</td></tr>`})});
   h+='</tbody></table>'}
  $('ctab').innerHTML=h+'</div></div>'}
-const T=(x,y,t,c)=>`<g><circle cx="${x}" cy="${y}" r="13" fill="var(--card)" stroke="${c||'var(--fg)'}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="${c||'var(--fg)'}"/><text x="${x}" y="${y+31}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">${t}</text></g>`;
-const BAR=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b45309" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;
+const T=(x,y,t,c,up)=>`<g><circle cx="${x}" cy="${y}" r="13" fill="var(--card)" stroke="${c||'var(--fg)'}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="${c||'var(--fg)'}"/><text x="${x}" y="${up?y-19:y+31}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">${t}</text></g>`;
+const BAR=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/>`;
 let rot='r';const RN={r:'راست‌گرد',l:'چپ‌گرد'};
 function term(){const ph=st.ph,col=ph==3?C3:C1,rn=RN[rot];let h=`<div class="rsel" role="group" aria-label="جهت گردش"><span>جهت گردش:</span>${['r','l'].map(k=>`<button type="button" class="out${rot==k?' on':''}" data-rot="${k}" aria-pressed="${rot==k}">${RN[k]}</button>`).join('')}</div><div class="tgrid">`;
- if(ph==3){const box=(title,links,note)=>{let g=`<svg viewBox="0 0 240 172" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="228" height="160" rx="12" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;
+ if(ph==3){const box=(title,links,note)=>{let g=`<svg viewBox="0 0 240 192" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="228" height="180" rx="12" fill="none" stroke="var(--bd)" stroke-width="1.5"/><g transform="translate(0,20)">`;
    const top=[['W2',2],['U2',0],['V2',1]],bot=[['U1',0],['V1',1],['W1',2]],xs=[60,120,180];
-   g+=links;top.forEach(([t,p],i)=>g+=T(xs[i],38,t,col[p]));bot.forEach(([t,p],i)=>g+=T(xs[i],98,t,col[p]));
+   g+=links;top.forEach(([t,p],i)=>g+=T(xs[i],38,t,col[p],1));bot.forEach(([t,p],i)=>g+=T(xs[i],98,t,col[p]));
    (rot=='l'?['L1','L3','L2']:['L1','L2','L3']).forEach((t,i)=>g+=`<text x="${xs[i]}" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="${rot=='l'&&i>0?'var(--ac)':'var(--fg)'}" font-family="Vazirmatn,Tahoma">${t}</text>`);
    const rnote=rot=='l'?'چپ‌گرد: جای دو فاز شبکه عوض شده؛ L1 به U1، L3 به V1 و L2 به W1.':'راست‌گرد: فازهای شبکه به ترتیب L1 به U1، L2 به V1 و L3 به W1.';
-   return `<div class="tbox"><h4>${title} — ${rn}</h4>${g}</svg><p>${note}</p><p>${rnote}</p></div>`};
+   return `<div class="tbox"><h4>${title} — ${rn}</h4>${g}</g></svg><p>${note}</p><p>${rnote}</p></div>`};
   h+=box('اتصال ستاره (Y)',BAR(60,38,180,38),'سه سر بالا (W2، U2، V2) با یک تسمه به هم وصل می‌شوند؛ برق سه‌فاز به U1، V1 و W1.');
   h+=box('اتصال مثلث (Δ)',BAR(60,38,60,98)+BAR(120,38,120,98)+BAR(180,38,180,98),'سه تسمه‌ی عمودی: U1–W2، V1–U2، W1–V2؛ برق سه‌فاز به U1، V1 و W1.');
- }else{let g=`<svg viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="248" height="158" rx="12" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;
-  const xs=[50,110,170,220];
-  // capacitor between U1 and Z1 on top
-  g+=`<path d="M50 30 V18 H95" fill="none" stroke="var(--fg)" stroke-width="2"/><line x1="95" y1="8" x2="95" y2="28" stroke="var(--fg)" stroke-width="2.5"/><line x1="103" y1="8" x2="103" y2="28" stroke="var(--fg)" stroke-width="2.5"/><path d="M103 18 H170 V30" fill="none" stroke="var(--fg)" stroke-width="2"/><text x="99" y="44" text-anchor="middle" font-size="11" fill="var(--mut)" font-family="Vazirmatn,Tahoma">خازن</text>`;
-  g+=BAR(50,110,170,110);
-  g+=T(50,58,'U1',col[0])+T(170,58,rot=='l'?'Z2':'Z1',col[1])+T(50,110,'U2',col[0])+T(170,110,rot=='l'?'Z1':'Z2',col[1]);
-  
-  g+=`<path d="M37 58 H18" stroke="var(--fg)" stroke-width="2"/><text x="14" y="62" font-size="12" font-weight="700" fill="var(--fg)" text-anchor="end" font-family="Vazirmatn,Tahoma"></text><path d="M110 110 V150" stroke="var(--fg)" stroke-width="2"/><text x="118" y="154" font-size="12" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">N (نول)</text><text x="22" y="52" font-size="12" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">L</text>`;
+ }else{let g=`<svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="248" height="188" rx="12" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;
+  const xs=[75,185],cx=130;
+  // capacitor centered between U1 and Z1
+  g+=`<path d="M75 65 V34 H${cx-4}" fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="${cx-4}" y1="24" x2="${cx-4}" y2="44" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/><line x1="${cx+4}" y1="24" x2="${cx+4}" y2="44" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/><path d="M${cx+4} 34 H185 V65" fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="${cx}" y="62" text-anchor="middle" font-size="11" fill="var(--mut)" font-family="Vazirmatn,Tahoma">خازن</text>`;
+  g+=`<line x1="75" y1="130" x2="185" y2="130" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/>`;
+  g+=T(75,78,'U1',col[0])+T(185,78,rot=='l'?'Z2':'Z1',col[1])+T(75,130,'U2',col[0])+T(185,130,rot=='l'?'Z1':'Z2',col[1]);
+  g+=`<path d="M62 78 H16" stroke="var(--fg)" stroke-width="2.5"/><text x="36" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">L (فاز)</text><path d="M${cx} 130 V158" stroke="var(--fg)" stroke-width="2.5"/><text x="${cx}" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)" font-family="Vazirmatn,Tahoma">N (نول)</text>`;
   h+=`<div class="tbox"><h4>اتصال معمول موتور تک‌فاز خازنی — ${rn}</h4>${g}</svg><p>${rot=='l'?'فاز (L) به U1؛ خازن بین U1 و Z2؛ U2 و Z1 با هم به نول (N). برای چپ‌گرد شدن، جای سرهای Z1 و Z2 نسبت به حالت راست‌گرد عوض شده است.':'فاز (L) به U1؛ خازن بین U1 و Z1؛ U2 و Z2 با هم به نول (N). برای چپ‌گرد کردن، جای سرهای Z1 و Z2 عوض می‌شود.'}</p></div>`}
  $('term').innerHTML=h+'</div>'}
 $('term').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rot]');if(!b||b.dataset.rot==rot||!st||st.err)return;rot=b.dataset.rot;term()});
