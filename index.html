@@ -474,12 +474,16 @@ function mkpdf(im,w,h,pw,ph){const en=new TextEncoder(),parts=[],off=[];let len=
  return new Blob(parts,{type:'application/pdf'})}
 async function encodeCanvas(cv){
  if(typeof CompressionStream!='undefined'){try{
-  const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,n=cv.width*cv.height,rgb=new Uint8Array(n*3);
-  for(let i=0,j=0,q=0;i<n;i++,q+=4){rgb[j++]=d[q];rgb[j++]=d[q+1];rgb[j++]=d[q+2]}
-  const cs=new CompressionStream('deflate'),wr=cs.writable.getWriter();wr.write(rgb);wr.close();
-  return{data:new Uint8Array(await new Response(cs.readable).arrayBuffer()),filter:'FlateDecode'}
+  const g=cv.getContext('2d'),w=cv.width,h=cv.height,BH=128,cs=new CompressionStream('deflate'),wr=cs.writable.getWriter(),chunks=[];
+  const rd=(async()=>{const r=cs.readable.getReader();for(;;){const{done,value}=await r.read();if(done)break;chunks.push(value)}})();
+  for(let y=0;y<h;y+=BH){const bh=Math.min(BH,h-y),d=g.getImageData(0,y,w,bh).data,n=w*bh,rgb=new Uint8Array(n*3);
+   for(let i=0,j=0,q=0;i<n;i++,q+=4){rgb[j++]=d[q];rgb[j++]=d[q+1];rgb[j++]=d[q+2]}
+   await wr.write(rgb)}
+  await wr.close();await rd;
+  let L=0;chunks.forEach(c=>L+=c.length);const out=new Uint8Array(L);let o=0;chunks.forEach(c=>{out.set(c,o);o+=c.length});
+  return{data:out,filter:'FlateDecode'}
  }catch(_){}}
- const b=atob(cv.toDataURL('image/jpeg',.98).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+ const b=atob(cv.toDataURL('image/jpeg',1).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  return{data:u,filter:'DCTDecode'}}
 function fname(ext){let d='',t='';try{const g=(o,l)=>{const m={};new Intl.DateTimeFormat(l,Object.assign({timeZone:'Asia/Tehran'},o)).formatToParts(new Date()).forEach(x=>m[x.type]=x.value);return m};const a=g({year:'numeric',month:'2-digit',day:'2-digit'},'en-US-u-ca-persian-nu-latn'),b=g({hour:'2-digit',minute:'2-digit',hourCycle:'h23'},'en-US-u-nu-latn');d=a.year+'-'+a.month+'-'+a.day;t=b.hour+'-'+b.minute}catch(_){const n=new Date(),z=v=>String(v).padStart(2,'0');d=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate());t=z(n.getHours())+'-'+z(n.getMinutes())}return 'Winding-Diagram_'+d+'_'+t+'.'+ext}
 function saveBlob(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000)}
@@ -541,10 +545,10 @@ async function pdf(asPng,bw){asPng=asPng===true;bw=bw===true;
     g.restore();xr-=(TW+BG)*sc});
    g.restore()};
   let enc=null,cw=0,ch=0;
-  for(const dpi of[300,200,150]){try{
+  for(const dpi of(asPng?[300,200,150]:[600,450,300,200,150])){try{
    const k=dpi/72;cw=Math.round(PW*k);ch=Math.round(PH*k);
    const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg0.replace(/^<svg width="[^"]*" height="[^"]*"/,'<svg width="'+Math.round(dw*k)+'" height="'+Math.round(dh*k)+'"'))});
-   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');
+   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');if(!g)throw 0;g.fillStyle='#010203';g.fillRect(cw-1,ch-1,1,1);{const p=g.getImageData(cw-1,ch-1,1,1).data;if(p[0]!=1||p[1]!=2||p[2]!=3)throw 0}
    g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,PW,PH);{const fr=20,rr=10;g.beginPath();g.moveTo(fr+rr,fr);g.arcTo(PW-fr,fr,PW-fr,PH-fr,rr);g.arcTo(PW-fr,PH-fr,fr,PH-fr,rr);g.arcTo(fr,PH-fr,fr,fr,rr);g.arcTo(fr,fr,PW-fr,fr,rr);g.closePath();g.strokeStyle='#000';g.lineWidth=1.6;g.setLineDash([]);g.stroke()}g.save();g.translate(0,Lo.dy||0);g.fillStyle='#000';g.direction='rtl';
    g.textAlign='center';g.font='bold 16px '+FN;g.fillText('دیاگرام الکتروموتور',PW/2,T);{const ot=id=>{const e=$(id);return e&&e.selectedIndex>=0?e.options[e.selectedIndex].text.trim():''};const sub=['phs','wt','rpm','slots'].map(ot).filter(Boolean).join('  ·  ');g.font='11px '+FN;g.fillStyle='#5b6577';g.fillText(sub,PW/2,T+22);g.fillStyle='#000'}
    {const rx=M,ry=cardY,rw=PW-2*M,r=10;g.beginPath();g.moveTo(rx+r,ry);g.arcTo(rx+rw,ry,rx+rw,ry+cardH,r);g.arcTo(rx+rw,ry+cardH,rx,ry+cardH,r);g.arcTo(rx,ry+cardH,rx,ry,r);g.arcTo(rx,ry,rx+rw,ry,r);g.closePath();g.fillStyle='#fff';g.fill();g.strokeStyle='#d5dbe7';g.lineWidth=1;g.stroke();
