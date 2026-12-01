@@ -1,14 +1,6 @@
 طراحی و ترسیم دیاگرام سیم‌پیچی الکتروموتور
 
 <p align="center">
-  <a href="https://arminkz79.github.io/winding-diagram-software/">
-    <img src="https://img.shields.io/badge/🌐_OPEN_ONLINE-16875D?style=for-the-badge&logoColor=white" alt="Open Online">
-  </a>
-</p><p align="center">
-  <a href="https://arminkz79.github.io/winding-diagram-software/">
-    <strong>مشاهده و اجرای آنلاین برنامه ←</strong>
-  </a>
-</p><p align="center">
   <img src="https://img.shields.io/badge/Language-JavaScript-yellow?style=flat-square" alt="JavaScript">
   <img src="https://img.shields.io/badge/Interface-Persian-blue?style=flat-square" alt="Persian">
   <img src="https://img.shields.io/badge/RTL-Supported-green?style=flat-square" alt="RTL">
@@ -17,7 +9,17 @@
 
 ✨ قابلیت‌ها
 
-- پشتیبانی از سیم‌پیچی یک‌لایه و دولایه
+<p align="center">
+  <br>
+  <a href="https://arminkz79.github.io/winding-diagram-software/">
+    <img src="https://img.shields.io/badge/🌐_OPEN_ONLINE-16875D?style=for-the-badge&logoColor=white" alt="Open Online">
+  </a>
+  <br><br>
+  <a href="https://arminkz79.github.io/winding-diagram-software/">
+    <strong>مشاهده و اجرای آنلاین برنامه ←</strong>
+  </a>
+  <br><br>
+</p>- پشتیبانی از سیم‌پیچی یک‌لایه و دولایه
 - آرایش زنجیره‌ای و هم‌مرکز
 - محاسبه خودکار کلاف‌ها، گام و گروه‌بندی
 - پشتیبانی از سیم‌پیچی کسری‌شیار
