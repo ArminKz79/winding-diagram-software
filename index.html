@@ -3,6 +3,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#5140e6">
+<script>(function(){var K="accent-color",OK=["mono","cyan","ocean","emerald","violet","amber","rose","red"];
+function rd(){var v=null;try{v=localStorage.getItem(K)}catch(e){}
+if(!v){var m=document.cookie.match(/(?:^|; )accent-color=([^;]*)/);if(m)v=m[1]}
+if(!v){var n=window.name.match(/accent-color=(\w+)/);if(n)v=n[1]}
+return OK.indexOf(v)>=0?v:"ocean"}
+window.__accRead=rd;
+window.__accSave=function(v){try{localStorage.setItem(K,v)}catch(e){}
+try{document.cookie=K+"="+v+"; path=/; max-age=31536000; SameSite=Lax"}catch(e){}
+try{window.name=(window.name||"").replace(/accent-color=\w+;?/,"")+"accent-color="+v+";"}catch(e){}};
+document.documentElement.setAttribute("data-accent",rd())})()</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +24,7 @@
 <style>@font-face{font-family:'Vazirmatn';src:local('Vazirmatn'),url('fonts/Vazirmatn-Variable.woff2') format('woff2-variations'),url('fonts/Vazirmatn-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}</style>
 <title>طراحی و ترسیم دیاگرام الکتروموتور</title>
 <style>
-:root{--inset:0px;color-scheme:light;--bg:#f3f5fa;--fg:#161a22;--mut:#5b6577;--card:#fff;--bd:#d5dbe7;--ac:#2563eb;--st:#eaeef6;--fld:#f4f6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--inset:0px;color-scheme:light;--bg:#f3f5fa;--fg:#161a22;--mut:#5b6577;--card:#fff;--bd:#d5dbe7;--ac:#2563eb;--acf:#fff;--st:#eaeef6;--fld:#f4f6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0b1020;--fg:#e9edf6;--mut:#9aa7c0;--card:#141b2e;--bd:#2a3550;--ac:#6ea0ff;--st:#1b2540;--fld:#0d1424}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1020;--fg:#e9edf6;--mut:#9aa7c0;--card:#141b2e;--bd:#2a3550;--ac:#6ea0ff;--st:#1b2540;--fld:#0d1424}}
 @media (max-width:759px){:root{--inset:0px}}
@@ -49,10 +59,10 @@ input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(-
 .sub{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--fld);margin-bottom:8px}
 .sub>label{display:block;font-size:17px;font-weight:700;color:var(--fg);margin-bottom:8px}
 .cr{display:inline-flex;gap:4px;align-items:center;margin:2px 0 2px 8px}.cr input{width:70px;padding:8px 10px}
-button{font:inherit;font-size:16px;cursor:pointer;border-radius:12px;padding:11px 16px;border:1.5px solid transparent;background:var(--ac);color:#fff}
+button{font:inherit;font-size:16px;cursor:pointer;border-radius:12px;padding:11px 16px;border:1.5px solid transparent;background:var(--ac);color:var(--acf)}
 button.sec{background:var(--st);color:var(--fg);border-color:var(--bd)}
 button.out{background:transparent;color:var(--ac);border-color:var(--ac)}
-button.out.on{background:var(--ac);color:#fff}
+button.out.on{background:var(--ac);color:var(--acf)}
 button.sm{padding:5px 12px;border-radius:10px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;width:calc(100% - var(--inset))}
 .btns button{flex:1 1 130px;min-height:45px;padding-top:6px;padding-bottom:6px}
@@ -82,9 +92,34 @@ button.sm{padding:5px 12px;border-radius:10px}
 .tmenu[hidden]{display:none}
 .tmenu button{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--fg);font:inherit;font-size:16px;font-weight:400;text-align:start;cursor:pointer}
 .tmenu button:hover{background:var(--st)}
+.tmenu button[data-m]{padding:7px 12px;line-height:1.5}
 .tmenu button.on{font-weight:700}
 .tmenu svg{width:20px;height:20px;flex:none}
 .tmenu .ck{margin-inline-start:auto;color:var(--ac)}
+:root[data-accent="cyan"]{--ac:#0891b2;--acf:#fff}
+:root[data-theme="dark"][data-accent="cyan"]{--ac:#22d3ee;--acf:#0b1020}
+:root[data-accent="mono"]{--ac:#0a0a0a;--acf:#fff}
+:root[data-theme="dark"][data-accent="mono"]{--ac:#f1f5f9;--acf:#0a0a0a}
+:root[data-accent="ocean"]{--ac:#2563eb;--acf:#fff}
+:root[data-theme="dark"][data-accent="ocean"]{--ac:#6ea0ff;--acf:#0b1020}
+:root[data-accent="emerald"]{--ac:#059669;--acf:#fff}
+:root[data-theme="dark"][data-accent="emerald"]{--ac:#34d399;--acf:#0b1020}
+:root[data-accent="violet"]{--ac:#7c3aed;--acf:#fff}
+:root[data-theme="dark"][data-accent="violet"]{--ac:#a78bfa;--acf:#0b1020}
+:root[data-accent="amber"]{--ac:#d97706;--acf:#fff}
+:root[data-theme="dark"][data-accent="amber"]{--ac:#fb923c;--acf:#0b1020}
+:root[data-accent="rose"]{--ac:#db2777;--acf:#fff}
+:root[data-theme="dark"][data-accent="rose"]{--ac:#f472b6;--acf:#0b1020}
+:root[data-accent="red"]{--ac:#dc2626;--acf:#fff}
+:root[data-theme="dark"][data-accent="red"]{--ac:#f87171;--acf:#0b1020}
+.tmenu{min-width:250px}
+.tsep{height:1px;background:var(--bd);margin:6px 4px}
+.tlab{padding:4px 12px 6px;font-size:14px;color:var(--mut)}
+.tac{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 2px 2px}
+.tmenu button.ac{gap:8px;padding:8px 10px;border:1.5px solid var(--bd);border-radius:12px;font-size:15px}
+.tmenu button.ac.on{border-color:var(--fg)}
+.tmenu button.ac:hover{background:var(--st)}
+.tdot{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid color-mix(in srgb,#000 18%,transparent)}
 .cset>summary{list-style:none;cursor:pointer;color:var(--ac);font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;padding:2px 0;user-select:none;-webkit-user-select:none;position:relative;border-radius:10px}
 .cset>summary::-webkit-details-marker{display:none}
 .cset>summary .chv{flex:none;width:26px;height:26px;display:block;overflow:visible}
@@ -166,7 +201,7 @@ label.mtog:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2
 /* segmented options */
 #gopts input,#ggopts input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 #gopts label,#ggopts label,#gopts.r3 label{justify-content:center;font-weight:400}
-#gopts label:has(input:checked),#ggopts label:has(input:checked){background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700;box-shadow:0 2px 6px color-mix(in srgb,var(--ac) 30%,transparent)}
+#gopts label:has(input:checked),#ggopts label:has(input:checked){background:var(--ac);border-color:var(--ac);color:var(--acf);font-weight:700;box-shadow:0 2px 6px color-mix(in srgb,var(--ac) 30%,transparent)}
 #gopts label:has(input:focus-visible),#ggopts label:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
 #gopts label,#ggopts label{position:relative}
 /* danger clear button */
@@ -536,13 +571,16 @@ const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 const MONITOR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',CHECK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const TMK='theme-mode',TM=[['system','سیستم',MONITOR],['light','روشن',SUN],['dark','تاریک',MOON]];
 let tmode='system';
+const ACK='accent-color',AC=[['ocean','اقیانوسی','#3b82f6'],['emerald','زمردی','#10b981'],['violet','بنفش','#8b5cf6'],['amber','کهربایی','#f97316'],['rose','صورتی','#ec4899'],['red','قرمز','#ef4444'],['cyan','فیروزه‌ای','#06b6d4'],['mono','مونو','#0a0a0a']];
+let amode=window.__accRead?window.__accRead():'ocean';
+
 try{const v=localStorage.getItem(TMK);if(v=='light'||v=='dark'||v=='system')tmode=v}catch(_){}
 const sysTheme=()=>MQ&&MQ.matches?'dark':'light';
-function buildMenu(){$('tmenu').innerHTML=TM.map(([k,t,ic])=>`<button type="button" role="menuitemradio" aria-checked="${k==tmode}" data-m="${k}"${k==tmode?' class="on"':''}>${ic}<span>${t}</span>${k==tmode?CHECK:''}</button>`).join('')}
-function applyTheme(){const m=tmode=='system'?sysTheme():tmode;document.documentElement.setAttribute('data-theme',m);$('theme').innerHTML=m=='dark'?MOON:SUN;$('theme').title='تم: '+TM.find(x=>x[0]==tmode)[1];buildMenu()}
+function buildMenu(){$('tmenu').innerHTML=TM.map(([k,t,ic])=>`<button type="button" role="menuitemradio" aria-checked="${k==tmode}" data-m="${k}"${k==tmode?' class="on"':''}>${ic}<span>${t}</span>${k==tmode?CHECK:''}</button>`).join('')+'<div class="tsep"></div><div class="tlab">تم</div><div class="tac">'+AC.map(([k,t,c])=>`<button type="button" role="menuitemradio" aria-checked="${k==amode}" data-ac="${k}" class="ac${k==amode?' on':''}"><span class="tdot" style="background:${c}"></span><span>${t}</span></button>`).join('')+'</div>'}
+function applyTheme(){const m=tmode=='system'?sysTheme():tmode;document.documentElement.setAttribute('data-theme',m);document.documentElement.setAttribute('data-accent',amode);$('theme').innerHTML=m=='dark'?MOON:SUN;$('theme').title='تم: '+TM.find(x=>x[0]==tmode)[1];buildMenu()}
 function menuOpen(o){$('tmenu').hidden=!o;$('theme').setAttribute('aria-expanded',o)}
 $('theme').onclick=e=>{e.stopPropagation();menuOpen($('tmenu').hidden)};
-$('tmenu').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;e.stopPropagation();tmode=b.dataset.m;try{localStorage.setItem(TMK,tmode)}catch(_){}applyTheme();menuOpen(false)};
+$('tmenu').onclick=e=>{const a=e.target.closest('button[data-ac]');if(a){e.stopPropagation();amode=a.dataset.ac;window.__accSave(amode);applyTheme();return}const b=e.target.closest('button[data-m]');if(!b)return;e.stopPropagation();tmode=b.dataset.m;try{localStorage.setItem(TMK,tmode)}catch(_){}applyTheme();menuOpen(false)};
 document.addEventListener('click',()=>menuOpen(false));
 document.addEventListener('keydown',e=>{if(e.key=='Escape')menuOpen(false)});
 const syncTheme=()=>{if(tmode=='system')applyTheme()};
