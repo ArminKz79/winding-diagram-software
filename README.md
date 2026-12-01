@@ -2,13 +2,17 @@
 
 <p align="center">
   <a href="https://arminkz79.github.io/winding-diagram-software/">
-    <img src="https://img.shields.io/badge/🌐_اجرای_آنلاین-شروع_برنامه-16875D?style=for-the-badge" alt="اجرای آنلاین">
+    <img src="https://img.shields.io/badge/🌐_OPEN_ONLINE-16875D?style=for-the-badge&logoColor=white" alt="Open Online">
   </a>
 </p><p align="center">
-  <img src="https://img.shields.io/badge/Language-JavaScript-yellow?style=flat-square">
-  <img src="https://img.shields.io/badge/Interface-Persian-blue?style=flat-square">
-  <img src="https://img.shields.io/badge/RTL-Supported-green?style=flat-square">
-  <img src="https://img.shields.io/badge/PWA-Supported-purple?style=flat-square">
+  <a href="https://arminkz79.github.io/winding-diagram-software/">
+    <strong>مشاهده و اجرای آنلاین برنامه ←</strong>
+  </a>
+</p><p align="center">
+  <img src="https://img.shields.io/badge/Language-JavaScript-yellow?style=flat-square" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Interface-Persian-blue?style=flat-square" alt="Persian">
+  <img src="https://img.shields.io/badge/RTL-Supported-green?style=flat-square" alt="RTL">
+  <img src="https://img.shields.io/badge/PWA-Supported-purple?style=flat-square" alt="PWA">
 </p>ابزاری تحت وب برای محاسبه، طراحی و ترسیم دیاگرام سیم‌پیچی الکتروموتورهای تک‌فاز و سه‌فاز با رابط کاربری فارسی و پشتیبانی از موبایل و دسکتاپ.
 
 ✨ قابلیت‌ها
@@ -43,26 +47,33 @@
 - امکان نصب روی دستگاه
 - پشتیبانی از استفاده آفلاین
 - Service Worker و Web App Manifest
-- ذخیره تنظیمات و درخواست فضای ذخیره‌سازی پایدار
+- درخواست فضای ذخیره‌سازی پایدار
+- ذخیره تنظیمات با LocalStorage، Cookie و Window.name
 
-⌨️ میانبرها
+⌨️ میانبرهای صفحه‌کلید
 
-کلید| عملکرد
+میانبر| عملکرد
 "Enter"| ترسیم دیاگرام
 "Ctrl + P"| دریافت خروجی
 
-🚀 استفاده
+🚀 نحوه استفاده
 
-برای استفاده از برنامه، وارد لینک زیر شوید:
+۱. وارد "نسخه آنلاین برنامه" (https://arminkz79.github.io/winding-diagram-software/) شوید.
 
-"اجرای آنلاین برنامه" (https://arminkz79.github.io/winding-diagram-software/)
+۲. نوع موتور و مشخصات سیم‌پیچی را انتخاب کنید.
+
+۳. تنظیمات موردنظر را انجام دهید و دیاگرام را رسم کنید.
+
+۴. در صورت نیاز، سربندی و ظاهر نقشه را تغییر دهید.
+
+۵. خروجی نهایی را با فرمت PDF یا PNG دریافت کنید.
 
 👨‍💻 توسعه‌دهنده
 
 آرمین کریم‌زاده (Armin Karim Zadeh)
 
-- "GitHub" (https://github.com/arminkz79)
-- "وب‌سایت و سایر برنامه‌ها" (https://arminkz79.github.io/)
+- GitHub: "@arminkz79" (https://github.com/arminkz79)
+- وب‌سایت و سایر برنامه‌ها: "arminkz79.github.io" (https://arminkz79.github.io/)
 
 ---
 
