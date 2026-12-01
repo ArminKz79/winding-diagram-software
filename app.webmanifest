@@ -1,0 +1,21 @@
+{
+  "name": "طراحی و ترسیم دیاگرام الکتروموتور",
+  "short_name": "دیاگرام سیم‌پیچی",
+  "description": "ترسیم دیاگرام گسترده سیم‌پیچی الکتروموتور — کاملاً آفلاین",
+  "lang": "fa",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1420",
+  "theme_color": "#5140e6",
+  "categories": ["utilities", "education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

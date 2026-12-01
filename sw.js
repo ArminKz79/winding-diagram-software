@@ -1,10 +1,10 @@
 // نسخه را با هر تغییر در فایل‌ها یک واحد بالا ببرید تا کاربران نسخه جدید را بگیرند
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'winding-' + VERSION;
 const ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './app.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-192.png',
@@ -32,13 +32,14 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
 
   // صفحه اصلی: اول شبکه (برای گرفتن نسخه جدید)، در حالت آفلاین از کش
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' || url.pathname.endsWith('.webmanifest')) {
+    const key = req.mode === 'navigate' ? './index.html' : req;
     e.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put('./index.html', copy));
+        caches.open(CACHE).then(c => c.put(key, copy));
         return res;
-      }).catch(() => caches.match('./index.html', { ignoreSearch: true }))
+      }).catch(() => caches.match(key, { ignoreSearch: true }))
     );
     return;
   }
