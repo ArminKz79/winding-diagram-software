@@ -2,7 +2,16 @@
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#5140e6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دیاگرام موتور">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Vazirmatn';src:local('Vazirmatn'),url('fonts/Vazirmatn-Variable.woff2') format('woff2-variations'),url('fonts/Vazirmatn-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}</style>
 <title>طراحی و ترسیم دیاگرام الکتروموتور</title>
 <style>
 :root{--inset:0px;color-scheme:light;--bg:#f3f5fa;--fg:#161a22;--mut:#5b6577;--card:#fff;--bd:#d5dbe7;--ac:#2563eb;--st:#eaeef6;--fld:#f4f6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -698,4 +707,5 @@ function inj(){['cg1','cg3'].forEach(id=>{const g=$(id);if(!g)return;g.querySele
 ['cg1','cg3'].forEach(id=>{const g=$(id);if(g)new MutationObserver(inj).observe(g,{childList:true})});
 const od=window.draw0;window.draw0=function(L){od(L);inj()};inj();
 })();</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW',e));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()})}</script>
 </body></html>
