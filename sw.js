@@ -1,5 +1,5 @@
 // نسخه را با هر تغییر در فایل‌ها یک واحد بالا ببرید تا کاربران نسخه جدید را بگیرند
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'winding-' + VERSION;
 const ASSETS = [
   './',
