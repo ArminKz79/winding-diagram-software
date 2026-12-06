@@ -761,6 +761,43 @@ function inj(){['cg1','cg3'].forEach(id=>{const g=$(id);if(!g)return;g.querySele
 const od=window.draw0;window.draw0=function(L){od(L);inj()};inj();
 })();</script>
 <script>(()=>{
+const $=i=>document.getElementById(i),K='motor-form-state',card=$('draw').closest('.card');
+/* ذخیره و بازیابی انتخاب‌ها: با رفرش صفحه یا برنامه چیزی پاک نمی‌شود */
+const rd=()=>{let v=null;try{v=localStorage.getItem(K)}catch(e){}
+ if(!v){const m=(window.name||'').match(/wstate=([^;]*)/);if(m){try{v=decodeURIComponent(m[1])}catch(e){}}}
+ try{return v?JSON.parse(v):null}catch(e){return null}};
+const wr=s=>{const j=JSON.stringify(s);try{localStorage.setItem(K,j)}catch(e){}
+ try{window.name=(window.name||'').replace(/wstate=[^;]*;?/,'')+'wstate='+encodeURIComponent(j)+';'}catch(e){}};
+const rows=id=>[...document.querySelectorAll('#'+id+' input')].map(e=>e.value);
+const pick=n=>{const e=document.querySelector('[name='+n+']:checked');return e?e.value:''};
+const hasOpt=(s,v)=>[...s.options].some(o=>o.value==v);
+let ready=false;
+function save(){if(!ready)return;
+ wr({ph:$('phs').value,wt:$('wt').value,rpm:$('rpm').value,S:curS,gp:pick('gp'),gg:pick('gg'),cust:$('cust').checked,m:rows('mrows'),a:rows('arows'),cm:$('cmode').value,drawn:!!(st&&!st.err&&$('map').innerHTML),conn:!!cOn})}
+['change','input','click'].forEach(t=>card.addEventListener(t,()=>setTimeout(save,80)));
+addEventListener('pagehide',save);
+/* دکمه پاک کردن: گزینه‌های انتخاب‌شده‌ی «نسبت کلاف‌ها» و «گروه‌بندی» هم برداشته شود */
+$('clr').addEventListener('click',()=>{
+ document.querySelectorAll('#gopts input,#ggopts input').forEach(r=>r.checked=false);
+ ['optbox','gbox'].forEach(id=>$(id).classList.remove('miss'));
+ try{connOpts()}catch(e){}});
+const S=rd();
+if(S){try{
+ if(hasOpt($('phs'),S.ph))$('phs').value=S.ph;
+ if(hasOpt($('wt'),S.wt))$('wt').value=S.wt;
+ if(hasOpt($('rpm'),S.rpm))$('rpm').value=S.rpm;
+ if(S.S>=2)curS=+S.S;
+ $('cust').checked=!!S.cust;
+ [['mrows',S.m],['arows',S.a]].forEach(([id,v])=>{if(Array.isArray(v)&&v.length){$(id).innerHTML='';v.forEach(x=>addRow(id,/^\d*$/.test(x)?x:''))}});
+ ui();
+ ['gp','gg'].forEach(n=>{if(!S[n])return;const e=document.querySelector('[name='+n+'][value="'+S[n]+'"]');if(e)e.checked=true});
+ connOpts();
+ if(S.cm&&hasOpt($('cmode'),S.cm))$('cmode').value=S.cm;
+ if(S.drawn&&slotsOK(false)){$('draw').click();if(S.conn&&st&&!st.err)conn()}
+}catch(e){console.error(e)}}
+ready=true;
+})();</script>
+<script>(()=>{
 /* بنر نصب PWA: تا وقتی برنامه نصب نشده، روزی یک بار نمایش داده می‌شود */
 const K='install-banner-day';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
