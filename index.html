@@ -288,7 +288,7 @@ dialog.mdlg::backdrop{background:rgba(0,0,0,.45)}
   </details>
 </section>
 <div id="conn" class="card" style="margin-top:10px;display:none"></div>
-<section id="xtra" style="display:none"><details class="card xd" id="ctabw"><summary><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 7L9.5 12L14.5 17"/></svg></span>جدول کلاف‌ها</summary><div id="ctab"></div></details><details class="card xd" id="termw"><summary><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 7L9.5 12L14.5 17"/></svg></span>نمای ترمینال (تخته‌کلم)</summary><div id="term"></div></details></section>
+<section id="xtra" style="display:none"><details class="card xd" id="ctabw"><summary><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 7L9.5 12L14.5 17"/></svg></span>جدول کلاف‌ها</summary><div id="ctab"></div></details><details class="card xd" id="termw"><summary><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 7L9.5 12L14.5 17"/></svg></span>نمای ترمینال (تخته‌کلم)</summary><div id="term"></div></details><details class="card xd" id="specw"><summary><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 7L9.5 12L14.5 17"/></svg></span>جدول مشخصات فنی</summary><div id="spec"></div></details></section>
 </main>
 <div id="ddp" class="ddp" hidden><div class="dd-bk" id="ddbk"></div><div class="dd-sh" role="dialog"><div class="dd-hd"><div class="dd-t" id="ddt"></div></div><div class="dd-list" id="ddl" role="listbox"></div></div></div>
 <div id="cpk" class="cpk" hidden role="dialog" aria-label="انتخاب رنگ">
@@ -472,16 +472,17 @@ document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change'
 $('draw').onclick=()=>{if(!slotsOK(true)){$('slotsx').focus();return}hid.clear();draw()};$('vis').addEventListener('change',e=>{if(e.target.type!='checkbox')return;const p=+e.target.dataset.p;if(e.target.checked)hid.delete(p);else hid.add(p);drawKeep(cOn)});$('slotsx').addEventListener('input',()=>{if(slotsOK()){curS=+$('slotsx').value;clearAll()}});$('gopts').addEventListener('change',()=>{clearAll();connOpts()});$('ggopts').addEventListener('change',()=>{clearAll();connOpts()});$('custf').addEventListener('input',clearAll);$('custf').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')clearAll()});$('cmode').addEventListener('change',()=>{if(cOn)draw(true)});$('cc').onclick=conn;
 $('clr').onclick=clearAll;
 function wrap(c,t,m){const L=[];let cur='';for(const w of t.split(' ')){const x=cur?cur+' '+w:w;if(c.measureText(x).width>m&&cur){L.push(cur);cur=w}else cur=x}if(cur)L.push(cur);return L}
-function mkpdf(im,w,h,pw,ph){const en=new TextEncoder(),parts=[],off=[];let len=0;const add=x=>{const b=typeof x=='string'?en.encode(x):x;parts.push(b);len+=b.length};
+function mkpdf(im,w,h,pw,ph,more){const en=new TextEncoder(),parts=[],off=[];let len=0;const add=x=>{const b=typeof x=='string'?en.encode(x):x;parts.push(b);len+=b.length};
  const obj=(n,body,s)=>{off[n]=len;add(n+' 0 obj\n'+body+'\n');if(s){add('stream\n');add(s);add('\nendstream\n')}add('endobj\n')};
- const ct='q '+pw+' 0 0 '+ph+' 0 0 cm /Im0 Do Q';
+ const pg=[{im,w,h,pw,ph}].concat(more||[]),N=2+3*pg.length;
  add('%PDF-1.4\n');
  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
- obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
- obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
- obj(4,'<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /'+im.filter+' /Length '+im.data.length+' >>',im.data);
- obj(5,'<< /Length '+ct.length+' >>',ct);
- const xo=len;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(off[n]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+ obj(2,'<< /Type /Pages /Kids ['+pg.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+pg.length+' >>');
+ pg.forEach((p,i)=>{const a=3+3*i,ct='q '+p.pw+' 0 0 '+p.ph+' 0 0 cm /Im0 Do Q';
+  obj(a,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+p.pw+' '+p.ph+'] /Resources << /XObject << /Im0 '+(a+1)+' 0 R >> >> /Contents '+(a+2)+' 0 R >>');
+  obj(a+1,'<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /'+p.im.filter+' /Length '+p.im.data.length+' >>',p.im.data);
+  obj(a+2,'<< /Length '+ct.length+' >>',ct)});
+ const xo=len;add('xref\n0 '+(N+1)+'\n0000000000 65535 f \n'+Array.from({length:N},(_,i)=>String(off[i+1]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(N+1)+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
  return new Blob(parts,{type:'application/pdf'})}
 async function encodeCanvas(cv){
  if(typeof CompressionStream!='undefined'){try{
@@ -555,7 +556,7 @@ async function pdf(asPng,bw){asPng=asPng===true;bw=bw===true;
      if(rw.sep){g.strokeStyle='#5b6577';g.lineWidth=1.3;g.beginPath();g.moveTo(-TW,y);g.lineTo(0,y);g.stroke()}});
     g.restore();xr-=(TW+BG)*sc});
    g.restore()};
-  let enc=null,cw=0,ch=0;
+  let enc=null,cw=0,ch=0,enc2=null,c2w=0,c2h=0;
   for(const dpi of(asPng?[300,200,150]:[600,450,300,200,150])){try{
    const k=dpi/72;cw=Math.round(PW*k);ch=Math.round(PH*k);
    const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg0.replace(/^<svg width="[^"]*" height="[^"]*"/,'<svg width="'+Math.round(dw*k)+'" height="'+Math.round(dh*k)+'"'))});
@@ -566,9 +567,9 @@ async function pdf(asPng,bw){asPng=asPng===true;bw=bw===true;
    g.textAlign='right';Li.forEach((ln,i)=>{let x=PW-M-pad;const by=cardY+pad+i*LH+LH/2-1;ln.forEach(a=>{x-=a.gap;if(a.dot){if(bw){const pi=col.indexOf(a.dot);g.save();g.strokeStyle='#000';g.lineWidth=2;g.lineCap='round';g.setLineDash(pi==1?[4,3]:pi==2?[0.1,4]:[]);g.beginPath();g.moveTo(x-12,by-4);g.lineTo(x,by-4);g.stroke();g.restore()}else{g.fillStyle=a.dot;g.beginPath();g.arc(x-4.5,by-4,4.5,0,7);g.fill()}}else{g.font=(a.b?'bold ':'')+'10px '+FN;g.fillStyle=bw?'#000':(a.c||'#161a22');g.fillText(a.t,x,by)}x-=a.w})})}
    g.save();g.strokeStyle=bw?'#444':'#8f99ad';g.lineWidth=1;[Lo.l1,Lo.l2].forEach(y=>{g.beginPath();g.moveTo(M,y);g.lineTo(PW-M,y);g.stroke()});g.restore();g.drawImage(img,Lo.x,Lo.y,dw,dh);drawTabs(g);g.restore();
    
-   if(asPng){enc={png:await new Promise(r=>cv.toBlob(r,'image/png'))};if(!enc.png)throw 0}else enc=await encodeCanvas(cv);break}catch(_){enc=null}}
+   if(asPng){enc={png:await new Promise(r=>cv.toBlob(r,'image/png'))};if(!enc.png)throw 0}else{enc=await encodeCanvas(cv);if(document.getElementById('spinc').checked){const c2=specCanvas(k,bw);enc2=await encodeCanvas(c2);c2w=c2.width;c2h=c2.height}}break}catch(_){enc=null;enc2=null}}
   if(!enc)throw new Error('encode');
-  const blob=asPng?enc.png:mkpdf(enc,cw,ch,+PW.toFixed(2),+PH.toFixed(2));
+  const blob=asPng?enc.png:mkpdf(enc,cw,ch,+PW.toFixed(2),+PH.toFixed(2),enc2?[{im:enc2,w:c2w,h:c2h,pw:595.28,ph:841.89}]:[]);
   const fn=fname(asPng?'png':'pdf').replace('Winding-Diagram_',bw?'Winding-Diagram_BW_':'Winding-Diagram_');if(dl)await dl.save({filename:fn,data:blob});else saveBlob(blob,fn);
  }catch(e){if(!e||e.code!=='declined')alert('ساخت PDF ناموفق بود.')}finally{draw(was)}
 }
@@ -759,6 +760,108 @@ function inj(){['cg1','cg3'].forEach(id=>{const g=$(id);if(!g)return;g.querySele
  cb.checked=!hid.has(i)})})}
 ['cg1','cg3'].forEach(id=>{const g=$(id);if(g)new MutationObserver(inj).observe(g,{childList:true})});
 const od=window.draw0;window.draw0=function(L){od(L);inj()};inj();
+})();</script>
+<style>
+#spec{padding-top:12px}
+.sp-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.sp-top label{display:block;font-weight:700;margin-bottom:4px;font-size:15px}
+.sp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.sp-col{border:1px solid var(--bd);border-radius:14px;padding:14px;background:var(--fld)}
+.sp-col>h4{margin:0 0 4px;font-size:16px;padding-inline-start:10px;border-inline-start:4px solid var(--ac);line-height:1.4}
+.sp-g{margin-top:14px}
+.sp-gt{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--mut)}
+.sp-gt::after{content:"";flex:1;height:1px;background:var(--bd)}
+.sp-fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.sp-f{display:block;min-width:0}
+.sp-l{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:13.5px;line-height:1.5;color:var(--fg)}
+.sp-auto{display:none;font-size:11px;font-weight:700;padding:0 6px;border-radius:8px;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.sp-f:has(input[data-a]:not([data-man]):not(:placeholder-shown)) .sp-auto{display:inline}
+.sp-in{position:relative;display:block}
+.sp-u{position:absolute;top:0;bottom:0;left:10px;display:flex;align-items:center;font-style:normal;font-size:12px;color:var(--mut);pointer-events:none;direction:ltr}
+#spec .sp-in.u input[type=text]{padding-inline-end:46px}
+#spec input[type=text]{width:100%;min-width:0;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:5px 10px;font:inherit;font-size:15px;min-height:38px;transition:border-color .12s,box-shadow .12s}
+#spec input[type=text]:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.sp-pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8px}
+.sp-pair input:first-child{background:transparent!important;border-style:dashed!important}
+.sp-act{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:16px;align-items:center}
+.sp-hint{font-size:13px;color:var(--mut)}
+.sp-cnt{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--mut)}
+@media (max-width:1100px){.sp-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.sp-cols{grid-template-columns:1fr}}
+@media (max-width:520px){.sp-top{grid-template-columns:1fr}.sp-fs{grid-template-columns:1fr 1fr;gap:8px}}
+</style>
+<script>(()=>{
+const q=i=>document.getElementById(i),host=q('spec'),KS='motor-spec-state';
+const TT=['مشخصات پلاک','مشخصات سیم‌پیچی','مشخصات کلاف‌بندی'];
+/* [عنوان، کلید پر شدن خودکار]؛ ردیف خالی = عنوان را کاربر می‌نویسد */
+const SPEC=[
+[['برند'],['سازنده'],['تک‌فاز / سه‌فاز','ph'],['نوع کارکرد (S)'],['درجه‌حفاظت (IP)'],['کلاس عایقی'],['توان (kW)'],['توان (HP)'],['فرکانس (Hz)'],['سرعت (RPM)','rpm'],['ولتاژ نامی (V)'],['جریان نامی (A)'],['ضریب‌توان (cos φ)'],['روش نصب (IM)'],['جنس بدنه'],['وزن (kg)'],['شدت صدا (dB)'],['دبی (Q)'],['راندمان'],['حداقل ارتفاع پمپاژ'],['حداکثر ارتفاع پمپاژ'],['حداکثر دمای سیال'],[],[],[]],
+[['کارخانه / دست‌پیچ'],['سربندی اصلی'],['سربندی کمکی'],['ستاره - مثلث'],['طول شیار'],['قطر دهانه استاتور'],['تعداد شیارها','slots'],['تعداد قطب‌ها','poles'],['راست‌گرد / چپ‌گرد'],['مقاومت اهمی (Ω)'],['مقاومت سلفی (Ω)'],['وزن سیم‌لاکی (kg)'],['نوع راه اندازی'],['خازن دائم (μF)'],['خازن راه‌انداز (μF)'],['پروانه'],['جنس پروانه'],['قطر پروانه'],[],[],[]],
+[['سیم‌پیچ اصلی'],[],[],[],['طول قالب (cm)'],['سیم‌پیچ کمکی'],[],[],[],['طول قالب (cm)'],['نوع قالب کلاف‌پیچ'],['فاصله قطبی'],['گام کامل / کسری'],['تعداد کلاف اصلی','cm'],['تعداد کلاف کمکی','ca'],[],['بلبرینگ'],[],[]]];
+let GR;
+host.innerHTML=(()=>{
+ /* گروه‌بندی منطقی فقط برای نمایش؛ ردیف‌های خروجی PDF همان ترتیب فرم کاغذی می‌ماند */
+ GR=[
+  [['شناسنامه موتور',[0,1,2,3]],['مشخصات الکتریکی',[6,7,8,9,10,11,12,18]],['مشخصات مکانیکی',[4,5,13,14,15,16]],['مشخصات پمپ (در صورت وجود)',[17,19,20,21]],['موارد دلخواه',[22,23,24]]],
+  [['استاتور',[0,4,5,6,7,8]],['سربندی',[1,2,3]],['مقاومت و سیم',[9,10,11]],['راه‌اندازی و خازن',[12,13,14]],['پروانه',[15,16,17]],['موارد دلخواه',[18,19,20]]],
+  [['سیم و قالب اصلی',[0,1,2,3,4]],['سیم و قالب کمکی',[5,6,7,8,9]],['کلاف‌بندی',[10,11,12,13,14]],['بلبرینگ و موارد دلخواه',[16,15,17,18]]]];
+ const DL={'0_2':['تک‌فاز','سه‌فاز'],'0_3':['S1','S2','S3','S6'],'0_4':['IP44','IP54','IP55','IP65'],'0_5':['B','F','H'],'0_8':['50','60'],'0_13':['IM B3','IM B5','IM B14','IM B35'],'0_14':['چدن','آلومینیوم','فولاد'],
+  '1_0':['کارخانه','دست‌پیچ'],'1_3':['ستاره','مثلث'],'1_8':['راست‌گرد','چپ‌گرد'],'1_12':['مستقیم','ستاره-مثلث','خازنی'],'1_16':['برنج','برنز','چدن','پلاستیک','استنلس‌استیل'],'2_12':['کامل','کسری']};
+ const SG={'2_1':'مثلاً قطر سیم','2_2':'مثلاً تعداد دور','2_3':'مثلاً تعداد رشته','2_6':'مثلاً قطر سیم','2_7':'مثلاً تعداد دور','2_8':'مثلاً تعداد رشته'};
+ const fld=(c,i,r)=>{const m=/^(.*?)\s*\(([^)]+)\)\s*$/.exec(r[0]),nm=m?m[1]:r[0],u=m?m[2]:'',k=c+'_'+i;
+  return '<label class="sp-f"><span class="sp-l">'+nm+(r[1]?'<small class="sp-auto">از نقشه</small>':'')+'</span><span class="sp-in'+(u?' u':'')+'"><input type="text" id="sp'+k+'v" placeholder=" " autocomplete="off" enterkeyhint="next"'+(r[1]?' data-a="'+r[1]+'"':'')+(DL[k]?' list="spdl'+k+'"':'')+'>'+(u?'<i class="sp-u">'+u+'</i>':'')+'</span></label>'};
+ const pair=(c,i)=>{const k=c+'_'+i;return '<div class="sp-pair"><input type="text" id="sp'+k+'l" placeholder="'+(SG[k]||'عنوان')+'" autocomplete="off"><input type="text" id="sp'+k+'v" placeholder="مقدار" autocomplete="off"></div>'};
+ return '<label class="chk mtog" for="spinc" style="margin-bottom:14px"><input type="checkbox" id="spinc"><span class="sw" aria-hidden="true"></span><span class="mtx">درج جدول مشخصات فنی در خروجی (صفحه‌ی دوم PDF)</span></label>'
+ +'<div class="sp-top"><div><label for="sp-name">نام</label><input type="text" id="sp-name" autocomplete="off"></div><div><label for="sp-model">مدل</label><input type="text" id="sp-model" autocomplete="off"></div></div>'
+ +'<div class="sp-cols">'+SPEC.map((rows,c)=>'<div class="sp-col"><h4>'+TT[c]+'</h4>'+GR[c].map(([t,ix])=>'<div class="sp-g"><div class="sp-gt">'+t+'</div><div class="sp-fs">'+ix.map(i=>rows[i].length?fld(c,i,rows[i]):pair(c,i)).join('')+'</div></div>').join('')+'</div>').join('')+'</div>'
+ +Object.keys(DL).map(k=>'<datalist id="spdl'+k+'">'+DL[k].map(o=>'<option value="'+o+'">').join('')+'</datalist>').join('')
+ +'<div class="sp-act"><button type="button" class="sec sm" id="spclr">پاک کردن جدول</button><span class="sp-hint">موارد «از نقشه» خودکار پر می‌شوند و قابل ویرایش‌اند. ردیف‌های خط‌چین عنوان دلخواه می‌گیرند.</span><span class="sp-cnt" id="spcnt"></span></div>'})();
+function cnt(){const n=[...host.querySelectorAll('input[type=text]')].filter(e=>e.value&&!/l$/.test(e.id)).length;q('spcnt').textContent=n?fa(n)+' مورد پر شده':''}
+function saveS(){const o={v:{},man:{}};try{localStorage.setItem(KS+'-inc2',q('spinc').checked?'1':'0')}catch(e){}host.querySelectorAll('input[type=text]').forEach(e=>{if(e.value)o.v[e.id]=e.value;if(e.dataset.man)o.man[e.id]=1});try{localStorage.setItem(KS,JSON.stringify(o))}catch(e){}cnt()}
+function auto(){if(!(st&&!st.err))return;
+ const A={ph:st.ph==3?'سه‌فاز':'تک‌فاز',rpm:q('rpm').value,slots:st.S,poles:st.P};
+ if(st.ph==1){A.cm=st.coils.filter(c=>c.p==0).length;A.ca=st.coils.filter(c=>c.p==1).length}
+ host.querySelectorAll('input[data-a]').forEach(e=>{const k=e.dataset.a;if(!k||e.dataset.man||!(k in A))return;e.value=A[k]});saveS()}
+host.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.a){if(t.value)t.dataset.man='1';else delete t.dataset.man}saveS()});
+q('spclr').onclick=()=>{if(!confirm('همه‌ی موارد جدول مشخصات فنی پاک شود؟'))return;host.querySelectorAll('input[type=text]').forEach(e=>{e.value='';delete e.dataset.man});saveS();auto()};
+try{q('spinc').checked=localStorage.getItem(KS+'-inc2')==='1'}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KS)||'null');if(o){Object.keys(o.v||{}).forEach(id=>{const e=q(id);if(e)e.value=o.v[id]});Object.keys(o.man||{}).forEach(id=>{const e=q(id);if(e&&e.dataset.a!==undefined&&e.value)e.dataset.man='1'})}}catch(e){}
+cnt();
+const od=window.draw0;window.draw0=function(L){od(L);try{auto()}catch(e){console.error(e)}};
+function vals(){return{name:q('sp-name').value,model:q('sp-model').value,cols:SPEC.map((rows,c)=>rows.map((r,i)=>{const l=q('sp'+c+'_'+i+'l'),v=q('sp'+c+'_'+i+'v');return{l:r[0]||(l?l.value:''),v:v?v.value:''}}))}}
+/* صفحه‌ی دوم PDF: جدول مشخصات فنی (A4 عمودی) */
+window.specCanvas=function(k,bw){
+ const PW=595.28,PH=841.89,FN='Vazirmatn, Tahoma, sans-serif',cv=document.createElement('canvas');
+ cv.width=Math.round(PW*k);cv.height=Math.round(PH*k);const g=cv.getContext('2d');if(!g)throw 0;
+ g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,PW,PH);
+ const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+ g.setLineDash([]);rr(20,20,PW-40,PH-40,10);g.strokeStyle='#000';g.lineWidth=1.6;g.stroke();
+ g.direction='rtl';g.textBaseline='middle';
+ const X0=40,W=PW-2*X0,R=X0+W,V=vals(),AC=bw?'#444':'#2563eb',LN='#e1e5ec',BD='#b9c0cd';
+ const T=(t,x,y,px,o)=>{o=o||{};let s=px;const f=()=>{g.font=(o.b?'bold ':'')+s+'px '+FN};f();if(o.w)while(s>5&&g.measureText(t).width>o.w){s-=.4;f()}g.fillStyle=o.c||'#111';g.textAlign=o.a||'right';g.fillText(t,x,y+.5);return g.measureText(t).width};
+ const ln=(x1,y1,x2,y2,c,w)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ T('جدول مشخصات فنی',PW/2,50,18,{b:1,a:'center'});
+ const ot=id=>{const e=q(id);return e&&e.selectedIndex>=0?e.options[e.selectedIndex].text.trim():''};
+ T(['phs','wt','rpm','slots'].map(ot).filter(Boolean).join('  ·  '),PW/2,70,9.5,{a:'center',c:'#5b6577',w:W});
+ rr(X0,84,W,26,8);g.fillStyle='#fafbfc';g.fill();g.strokeStyle=BD;g.lineWidth=.8;g.stroke();ln(X0+W/2,84,X0+W/2,110,LN,.8);
+ [['نام:',V.name,R],['مدل:',V.model,X0+W/2]].forEach(([l,v,x])=>{const w1=T(l,x-12,97,9.5,{b:1,c:'#5b6577'});T(v,x-12-w1-6,97,10.5,{b:1,w:W/2-w1-34})});
+ const gap=12,cw=(W-2*gap)/3,lw=cw*.62,vw=cw-lw,y0=124,AV=PH-46-y0,HH=24,GH=17;
+ const cols=V.cols.map((rows,c)=>GR[c].map(([t,ix])=>({t,rs:ix.map(i=>rows[i]).filter((e,j)=>SPEC[c][ix[j]].length||e.l||e.v)})).filter(gp=>gp.rs.length));
+ const RH=Math.max(12,Math.min(21,Math.min(...cols.map(gs=>(AV-HH-gs.length*GH-6)/Math.max(1,gs.reduce((a,gp)=>a+gp.rs.length,0))))));
+ cols.forEach((gs,c)=>{const x=R-c*(cw+gap);let y=y0+HH;
+  g.save();rr(x-cw,y0,cw,AV,8);g.fillStyle='#fff';g.fill();g.clip();
+  g.fillStyle='#eef1f6';g.fillRect(x-cw,y0,cw,HH);ln(x-cw,y,x,y,BD,.8);
+  T(TT[c],x-cw/2,y0+HH/2,11,{b:1,a:'center'});
+  const row=e=>{const m=/^(.*?)\s*\(([^)]+)\)\s*$/.exec(e.l),nm=m?m[1]:e.l,u=m?m[2]:'';
+   ln(x-lw,y,x-lw,y+RH,LN,.6);if(nm)T(nm,x-8,y+RH/2,9,{c:'#1f2937',w:lw-14});
+   let uw=0;if(u){g.direction='ltr';uw=T(u,x-cw+6,y+RH/2,7.4,{a:'left',c:'#8a93a5'})+6;g.direction='rtl'}
+   if(e.v)T(e.v,(x-lw+x-cw+uw)/2,y+RH/2,9.2,{a:'center',w:vw-uw-8});
+   y+=RH;ln(x-cw,y,x,y,LN,.6)};
+  gs.forEach(gp=>{g.fillStyle='#f6f7fa';g.fillRect(x-cw,y,cw,GH);g.fillStyle=AC;g.fillRect(x-9,y+4,2.6,GH-8);
+   T(gp.t,x-15,y+GH/2,8.4,{b:1,c:'#5b6577',w:cw-24});y+=GH;ln(x-cw,y,x,y,LN,.6);gp.rs.forEach(row)});
+  while(y+RH<=y0+AV-1)row({l:'',v:''});
+  g.restore();rr(x-cw,y0,cw,AV,8);g.strokeStyle=BD;g.lineWidth=.9;g.stroke()});
+ return cv};
 })();</script>
 <script>(()=>{
 const $=i=>document.getElementById(i),K='motor-form-state',card=$('draw').closest('.card');
